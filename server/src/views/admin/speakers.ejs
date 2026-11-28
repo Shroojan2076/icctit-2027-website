@@ -1,0 +1,54 @@
+<%- include('_header') %>
+
+<div class="card">
+  <h2>Add Speaker</h2>
+  <form method="POST" action="/admin/speakers">
+    <div class="row">
+      <div><label>Name</label><input type="text" name="name" required /></div>
+      <div><label>Role</label><input type="text" name="role" value="Keynote Speaker" /></div>
+      <div><label>Title</label><input type="text" name="title" /></div>
+      <div><label>Affiliation</label><input type="text" name="affiliation" required /></div>
+      <div><label>Topic / Talk Title</label><input type="text" name="topic" /></div>
+      <div><label>Photo URL</label><input type="text" name="photoUrl" /></div>
+      <div><label>Scholar URL</label><input type="text" name="scholarUrl" /></div>
+      <div><label>Order</label><input type="number" name="displayOrder" value="<%= speakers.length + 1 %>" /></div>
+    </div>
+    <div style="margin-bottom:10px;"><label>Bio</label><textarea name="bio" required></textarea></div>
+    <label style="display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;">
+      <input type="checkbox" name="isKeynote" checked style="width:auto;" /> Keynote Speaker
+    </label><br/>
+    <button class="btn" type="submit">Add Speaker</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Speakers (<%= speakers.length %>)</h2>
+  <% speakers.forEach(s => { %>
+    <div style="border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px;">
+      <form method="POST" action="/admin/speakers/<%= s.id %>/update">
+        <div class="row">
+          <div><label>Name</label><input type="text" name="name" value="<%= s.name %>" required /></div>
+          <div><label>Role</label><input type="text" name="role" value="<%= s.role %>" /></div>
+          <div><label>Title</label><input type="text" name="title" value="<%= s.title || '' %>" /></div>
+          <div><label>Affiliation</label><input type="text" name="affiliation" value="<%= s.affiliation %>" required /></div>
+          <div><label>Topic</label><input type="text" name="topic" value="<%= s.topic || s.talkTitle || '' %>" /></div>
+          <div><label>Photo URL</label><input type="text" name="photoUrl" value="<%= s.photoUrl || s.imageUrl || '' %>" /></div>
+          <div><label>Scholar URL</label><input type="text" name="scholarUrl" value="<%= s.scholarUrl || '' %>" /></div>
+          <div><label>Order</label><input type="number" name="displayOrder" value="<%= s.displayOrder %>" /></div>
+        </div>
+        <div style="margin-bottom:10px;"><label>Bio</label><textarea name="bio"><%= s.bio %></textarea></div>
+        <label style="display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;">
+          <input type="checkbox" name="isKeynote" <%= s.isKeynote ? 'checked' : '' %> style="width:auto;" /> Keynote Speaker
+        </label>
+        <div class="inline-actions">
+          <button class="btn sm" type="submit">Save Speaker</button>
+      </form>
+          <form method="POST" action="/admin/speakers/<%= s.id %>/delete" onsubmit="return confirm('Delete speaker?');">
+            <button class="btn del sm" type="submit">Delete</button>
+          </form>
+        </div>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('_footer') %>

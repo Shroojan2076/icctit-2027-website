@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <title>ICSCSD 2026 — Backend Admin</title>
+  <style>
+    :root { --navy:#0b2a6b; --teal:#087a80; --ink:#101828; --mute:#475467; --bg:#f5f7fa; --card:#ffffff; --line:#dbe3ec; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); font-size:14px; line-height:1.5; }
+    .topbar { background:var(--navy); color:#fff; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .topbar h1 { margin:0; font-size:16px; font-weight:700; letter-spacing:-0.01em; }
+    .topbar .right { display:flex; align-items:center; gap:12px; font-size:13px; color:#cbd5e1; }
+    .nav { background:#fff; border-bottom:1px solid var(--line); padding:0 24px; display:flex; gap:4px; overflow-x:auto; }
+    .nav a { padding:11px 14px; text-decoration:none; color:var(--mute); font-weight:600; font-size:13px; border-bottom:2px solid transparent; white-space:nowrap; }
+    .nav a:hover { color:var(--navy); }
+    .nav a.active { color:var(--navy); border-bottom-color:var(--teal); }
+    .wrap { max-width:1180px; margin:24px auto; padding:0 20px; }
+    .alert { padding:10px 14px; border-radius:8px; margin-bottom:16px; font-size:13px; font-weight:600; }
+    .alert.ok { background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; }
+    .alert.err { background:#fef2f2; color:#991b1b; border:1px solid #fecaca; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:18px; }
+    .card h2 { margin:0 0 12px; font-size:16px; color:var(--navy); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+    .stat { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; }
+    .stat b { display:block; font-size:24px; color:var(--navy); }
+    .stat span { font-size:12px; color:var(--mute); }
+    label { display:block; font-size:12px; font-weight:600; color:var(--mute); margin-bottom:4px; }
+    input[type=text], input[type=number], input[type=email], input[type=password], select, textarea {
+      width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; font-size:13px; background:#fff; color:var(--ink);
+    }
+    textarea { min-height:74px; resize:vertical; }
+    .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-bottom:12px; }
+    .btn { display:inline-block; padding:7px 14px; border-radius:6px; border:1px solid var(--navy); background:var(--navy); color:#fff; font:inherit; font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; }
+    .btn:hover { background:var(--teal); border-color:var(--teal); }
+    .btn.sec { background:#fff; color:var(--navy); }
+    .btn.sec:hover { background:#f1f5f9; }
+    .btn.del { background:#fff; color:#dc2626; border-color:#fecaca; }
+    .btn.del:hover { background:#fef2f2; }
+    .btn.sm { padding:5px 10px; font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { font-size:12px; color:var(--mute); font-weight:700; background:#f8fafc; }
+    .inline-actions { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:#e7f2f3; color:var(--teal); }
+    .badge.ok { background:#ecfdf5; color:#059669; }
+    .badge.warn { background:#fef3c7; color:#b45309; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>ICSCSD 2026 — Backend Admin</h1>
+    <div class="right">
+      <span><%= adminEmail || 'Admin' %></span>
+      <form method="POST" action="/admin/logout" style="margin:0;">
+        <button class="btn sec sm" type="submit">Logout</button>
+      </form>
+    </div>
+  </header>
+  <nav class="nav">
+    <a href="/admin" class="<%= activeTab === 'overview' ? 'active' : '' %>">Overview</a>
+    <a href="/admin/config" class="<%= activeTab === 'config' ? 'active' : '' %>">Conference Config</a>
+    <a href="/admin/dates" class="<%= activeTab === 'dates' ? 'active' : '' %>">Important Dates</a>
+    <a href="/admin/tracks" class="<%= activeTab === 'tracks' ? 'active' : '' %>">Tracks & Topics</a>
+    <a href="/admin/committee" class="<%= activeTab === 'committee' ? 'active' : '' %>">Committee</a>
+    <a href="/admin/tiers" class="<%= activeTab === 'tiers' ? 'active' : '' %>">Registration Tiers</a>
+    <a href="/admin/speakers" class="<%= activeTab === 'speakers' ? 'active' : '' %>">Speakers</a>
+    <a href="/admin/travel" class="<%= activeTab === 'travel' ? 'active' : '' %>">Hotels & Attractions</a>
+    <a href="/admin/submissions" class="<%= activeTab === 'submissions' ? 'active' : '' %>">Submissions</a>
+  </nav>
+  <main class="wrap">
+    <% if (typeof msg !== 'undefined' && msg) { %>
+      <div class="alert ok"><%= msg %></div>
+    <% } %>
+    <% if (typeof err !== 'undefined' && err) { %>
+      <div class="alert err"><%= err %></div>
+    <% } %>

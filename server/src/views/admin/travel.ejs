@@ -1,0 +1,92 @@
+<%- include('_header') %>
+
+<div class="card">
+  <h2>Add Hotel</h2>
+  <form method="POST" action="/admin/hotels">
+    <div class="row">
+      <div><label>Name</label><input type="text" name="name" required /></div>
+      <div><label>Location</label><input type="text" name="location" /></div>
+      <div><label>Distance (km)</label><input type="number" step="0.1" name="distanceKm" value="0" /></div>
+      <div><label>Distance Label</label><input type="text" name="distanceLabel" placeholder="VIT Campus ~5 km" /></div>
+      <div><label>Google Maps URL</label><input type="text" name="mapUrl" required /></div>
+      <div><label>Rating</label><input type="text" name="rating" /></div>
+      <div><label>Photo URL</label><input type="text" name="photoUrl" /></div>
+      <div><label>Order</label><input type="number" name="displayOrder" value="<%= hotels.length + 1 %>" /></div>
+    </div>
+    <button class="btn" type="submit">Add Hotel</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Accommodation Hotels (<%= hotels.length %>)</h2>
+  <table>
+    <thead><tr><th>Order</th><th>Name</th><th>Location</th><th>Distance Label</th><th>Map URL</th><th>Actions</th></tr></thead>
+    <tbody>
+      <% hotels.forEach(h => { %>
+        <tr>
+          <form method="POST" action="/admin/hotels/<%= h.id %>/update">
+            <td style="width:60px;"><input type="number" name="displayOrder" value="<%= h.displayOrder %>" /></td>
+            <td><input type="text" name="name" value="<%= h.name %>" required /></td>
+            <td><input type="text" name="location" value="<%= h.location || h.locationArea || '' %>" /></td>
+            <td><input type="text" name="distanceLabel" value="<%= h.distanceLabel || '' %>" /></td>
+            <td><input type="text" name="mapUrl" value="<%= h.mapUrl %>" required /></td>
+            <input type="hidden" name="distanceKm" value="<%= h.distanceKm %>" />
+            <input type="hidden" name="rating" value="<%= h.rating || '' %>" />
+            <input type="hidden" name="photoUrl" value="<%= h.photoUrl || '' %>" />
+            <td class="inline-actions">
+              <button class="btn sm" type="submit">Save</button>
+          </form>
+              <form method="POST" action="/admin/hotels/<%= h.id %>/delete" onsubmit="return confirm('Delete hotel?');">
+                <button class="btn del sm" type="submit">Delete</button>
+              </form>
+            </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Add Pune Attraction</h2>
+  <form method="POST" action="/admin/attractions">
+    <div class="row">
+      <div><label>Title</label><input type="text" name="title" required /></div>
+      <div><label>Distance (km)</label><input type="number" step="0.1" name="distanceKm" value="0" /></div>
+      <div><label>Distance Label</label><input type="text" name="distanceLabel" placeholder="VIT Campus ~5 km" /></div>
+      <div><label>Photo URL</label><input type="text" name="photoUrl" /></div>
+      <div><label>Photo Author</label><input type="text" name="photoAuthor" /></div>
+      <div><label>License</label><input type="text" name="license" value="CC BY-SA 3.0" /></div>
+      <div><label>Order</label><input type="number" name="displayOrder" value="<%= attractions.length + 1 %>" /></div>
+    </div>
+    <div style="margin-bottom:10px;"><label>Description</label><textarea name="description" required></textarea></div>
+    <button class="btn" type="submit">Add Attraction</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Attractions (<%= attractions.length %>)</h2>
+  <% attractions.forEach(a => { %>
+    <div style="border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px;">
+      <form method="POST" action="/admin/attractions/<%= a.id %>/update">
+        <div class="row">
+          <div><label>Title</label><input type="text" name="title" value="<%= a.title %>" required /></div>
+          <div><label>Distance (km)</label><input type="number" step="0.1" name="distanceKm" value="<%= a.distanceKm %>" /></div>
+          <div><label>Distance Label</label><input type="text" name="distanceLabel" value="<%= a.distanceLabel || '' %>" /></div>
+          <div><label>Photo URL</label><input type="text" name="photoUrl" value="<%= a.photoUrl || '' %>" /></div>
+          <div><label>Order</label><input type="number" name="displayOrder" value="<%= a.displayOrder %>" /></div>
+        </div>
+        <div style="margin-bottom:8px;"><label>Description</label><textarea name="description"><%= a.description %></textarea></div>
+        <input type="hidden" name="photoAuthor" value="<%= a.photoAuthor || '' %>" />
+        <input type="hidden" name="license" value="<%= a.license || '' %>" />
+        <div class="inline-actions">
+          <button class="btn sm" type="submit">Save Attraction</button>
+      </form>
+          <form method="POST" action="/admin/attractions/<%= a.id %>/delete" onsubmit="return confirm('Delete attraction?');">
+            <button class="btn del sm" type="submit">Delete</button>
+          </form>
+        </div>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('_footer') %>

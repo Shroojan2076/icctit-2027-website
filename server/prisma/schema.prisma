@@ -7,37 +7,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum DateCategory {
-  PAPER
-  TUTORIAL
-  SPECIAL_SESSION
-  REGISTRATION
-  CONFERENCE
-}
-
-enum CommitteeCategory {
-  PATRON
-  GENERAL_CHAIR
-  GENERAL_CO_CHAIR
-  ADVISORY_COMMITTEE
-  TECHNICAL_PROGRAM_COMMITTEE
-  TUTORIAL_COMMITTEE
-  PUBLICATION_COMMITTEE
-  TREASURER
-}
-
-enum ProposalType {
-  TUTORIAL
-  SPECIAL_SESSION
-}
-
-enum ProposalStatus {
-  SUBMITTED
-  UNDER_REVIEW
-  APPROVED
-  REJECTED
-}
-
 model ConferenceConfig {
   id                  Int      @id @default(1)
   conferenceName      String   @default("International Conference on Smart Computing for Sustainable Development")
@@ -47,8 +16,8 @@ model ConferenceConfig {
   instituteName       String   @default("Vishwakarma Institute of Technology, Pune")
   instituteSubtitle   String   @default("(Autonomous Institute affiliated to Savitribai Phule Pune University)")
   conferenceDatesText String   @default("25th to 27th November 2026")
-  startDate           DateTime @default("2026-11-25T09:00:00Z")
-  endDate             DateTime @default("2026-11-27T18:00:00Z")
+  startDate           DateTime @default(dbgenerated("'2026-11-25 09:00:00'::timestamp without time zone"))
+  endDate             DateTime @default(dbgenerated("'2026-11-27 18:00:00'::timestamp without time zone"))
   cmtSubmissionUrl    String   @default("https://cmt3.research.microsoft.com/ICSCSD2026")
   cmtGuidelinesUrl    String   @default("https://cmt3.research.microsoft.com/ICSCSD2026")
   authorGuidelinesUrl String   @default("https://www.ieee.org/conferences/publishing/templates.html")
@@ -83,17 +52,17 @@ model Track {
   title       String
   slug        String       @unique
   iconName    String       @default("Cpu")
-  topics      TrackTopic[]
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
+  topics      TrackTopic[]
 }
 
 model TrackTopic {
   id           Int    @id @default(autoincrement())
   trackId      Int
-  track        Track  @relation(fields: [trackId], references: [id], onDelete: Cascade)
   topicText    String
   displayOrder Int    @default(0)
+  track        Track  @relation(fields: [trackId], references: [id], onDelete: Cascade)
 }
 
 model CommitteeMember {
@@ -166,4 +135,142 @@ model AdminUser {
   passwordHash String
   role         String   @default("ADMIN")
   createdAt    DateTime @default(now())
+}
+
+model AccommodationHotel {
+  id            Int      @id @default(autoincrement())
+  name          String
+  location      String?
+  locationArea  String?
+  distanceKm    Float    @default(0)
+  distanceLabel String?
+  mapUrl        String
+  description   String?
+  rating        String?
+  photoUrl      String?
+  attribution   String?
+  displayOrder  Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime
+}
+
+model Attraction {
+  id            Int      @id @default(autoincrement())
+  name          String?
+  title         String
+  description   String
+  distanceKm    Float    @default(0)
+  distanceLabel String?
+  photoUrl      String?
+  photoAuthor   String?
+  photoCredit   String?
+  license       String?
+  licenseType   String?
+  displayOrder  Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime
+}
+
+model CameraReadySubmission {
+  id                 Int      @id @default(autoincrement())
+  cmtPaperId         String
+  registrationNumber String?
+  authors            String?
+  sourceFormat       String
+  similarityIndex    Float    @default(0)
+  zipFilename        String
+  zipPath            String
+  pdfFilename        String?
+  pageCount          Int
+  validationResult   Json?
+  status             String   @default("VERIFIED")
+  ecfStatus          String   @default("COMPLETED")
+  submittedAt        DateTime @default(now())
+
+  @@index([cmtPaperId])
+}
+
+model ContactInquiry {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model RazorpayOrder {
+  id                   Int       @id @default(autoincrement())
+  registrationId       String    @unique
+  razorpayOrderId      String    @unique
+  razorpayPaymentId    String?
+  fullName             String
+  email                String
+  phone                String?
+  affiliation          String?
+  category             String
+  delegateType         String
+  cmtPaperId           String?
+  paperTitle           String?
+  ieeeMembershipNumber String?
+  coAuthorCount        Int       @default(0)
+  currency             String
+  totalPayable         Float
+  pricing              Json
+  status               String    @default("CREATED")
+  verifiedAt           DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime
+
+  @@index([cmtPaperId])
+  @@index([email])
+}
+
+model Speaker {
+  id           Int      @id @default(autoincrement())
+  name         String
+  role         String   @default("Keynote Speaker")
+  title        String?
+  affiliation  String
+  talkTitle    String?
+  topic        String?
+  bio          String
+  imageUrl     String?
+  photoUrl     String?
+  scholarUrl   String?
+  isKeynote    Boolean  @default(true)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime
+}
+
+enum DateCategory {
+  PAPER
+  TUTORIAL
+  SPECIAL_SESSION
+  REGISTRATION
+  CONFERENCE
+}
+
+enum CommitteeCategory {
+  PATRON
+  GENERAL_CHAIR
+  GENERAL_CO_CHAIR
+  ADVISORY_COMMITTEE
+  TECHNICAL_PROGRAM_COMMITTEE
+  TUTORIAL_COMMITTEE
+  PUBLICATION_COMMITTEE
+  TREASURER
+}
+
+enum ProposalType {
+  TUTORIAL
+  SPECIAL_SESSION
+}
+
+enum ProposalStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
 }

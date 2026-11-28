@@ -1,0 +1,102 @@
+<%- include('_header') %>
+
+<div class="card">
+  <h2>Conference Configuration</h2>
+  <form method="POST" action="/admin/config">
+    <div class="row">
+      <div>
+        <label>Conference Name</label>
+        <input type="text" name="conferenceName" value="<%= config?.conferenceName || '' %>" required />
+      </div>
+      <div>
+        <label>Short Name</label>
+        <input type="text" name="shortName" value="<%= config?.shortName || '' %>" required />
+      </div>
+      <div>
+        <label>IEEE Record Number</label>
+        <input type="text" name="ieeeRecordNumber" value="<%= config?.ieeeRecordNumber || '' %>" required />
+      </div>
+      <div>
+        <label>ISBN</label>
+        <input type="text" name="isbn" value="<%= config?.isbn || '' %>" required />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Institute Name</label>
+        <input type="text" name="instituteName" value="<%= config?.instituteName || '' %>" />
+      </div>
+      <div>
+        <label>Institute Subtitle</label>
+        <input type="text" name="instituteSubtitle" value="<%= config?.instituteSubtitle || '' %>" />
+      </div>
+      <div>
+        <label>Conference Dates Text</label>
+        <input type="text" name="conferenceDatesText" value="<%= config?.conferenceDatesText || '' %>" />
+      </div>
+      <div>
+        <label>Contact Email</label>
+        <input type="email" name="contactEmail" value="<%= config?.contactEmail || '' %>" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>CMT Submission URL</label>
+        <input type="text" name="cmtSubmissionUrl" value="<%= config?.cmtSubmissionUrl || '' %>" />
+      </div>
+      <div>
+        <label>CMT Guidelines URL</label>
+        <input type="text" name="cmtGuidelinesUrl" value="<%= config?.cmtGuidelinesUrl || '' %>" />
+      </div>
+      <div>
+        <label>Author Guidelines URL</label>
+        <input type="text" name="authorGuidelinesUrl" value="<%= config?.authorGuidelinesUrl || '' %>" />
+      </div>
+      <div>
+        <label>Tutorial Form URL</label>
+        <input type="text" name="tutorialFormUrl" value="<%= config?.tutorialFormUrl || '' %>" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Special Session Form URL</label>
+        <input type="text" name="specialSessionUrl" value="<%= config?.specialSessionUrl || '' %>" />
+      </div>
+      <div>
+        <label>Reviewer Form URL</label>
+        <input type="text" name="reviewerFormUrl" value="<%= config?.reviewerFormUrl || '' %>" />
+      </div>
+      <div>
+        <label>VIERP Student URL</label>
+        <input type="text" name="vierpStudentUrl" value="<%= config?.vierpStudentUrl || '' %>" />
+      </div>
+      <div>
+        <label>VIERP External URL</label>
+        <input type="text" name="vierpExternalUrl" value="<%= config?.vierpExternalUrl || '' %>" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>About Conference (one paragraph per line)</label>
+        <textarea name="aboutConference"><%= (config?.aboutConference || []).join('\n') %></textarea>
+      </div>
+      <div>
+        <label>About Institute (one paragraph per line)</label>
+        <textarea name="aboutInstitute"><%= (config?.aboutInstitute || []).join('\n') %></textarea>
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <label>Microsoft CMT Acknowledgment</label>
+      <textarea name="cmtAcknowledgment"><%= config?.cmtAcknowledgment || '' %></textarea>
+    </div>
+
+    <button class="btn" type="submit">Save Configuration</button>
+  </form>
+</div>
+
+<%- include('_footer') %>

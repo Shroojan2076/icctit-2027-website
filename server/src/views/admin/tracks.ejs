@@ -1,0 +1,46 @@
+<%- include('_header') %>
+
+<div class="card">
+  <h2>Add Research Track</h2>
+  <form method="POST" action="/admin/tracks">
+    <div class="row">
+      <div><label>Track #</label><input type="number" name="trackNumber" value="<%= tracks.length + 1 %>" required /></div>
+      <div><label>Title</label><input type="text" name="title" required /></div>
+      <div><label>Slug</label><input type="text" name="slug" placeholder="track-10" /></div>
+      <div><label>Icon Name</label><input type="text" name="iconName" value="Cpu" /></div>
+    </div>
+    <div style="margin-bottom:12px;">
+      <label>Topics (one per line)</label>
+      <textarea name="topics" placeholder="Topic 1&#10;Topic 2"></textarea>
+    </div>
+    <button class="btn" type="submit">Add Track</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Research Tracks (<%= tracks.length %>)</h2>
+  <% tracks.forEach(t => { %>
+    <div style="border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px;">
+      <form method="POST" action="/admin/tracks/<%= t.id %>/update">
+        <div class="row">
+          <div><label>Track #</label><input type="number" name="trackNumber" value="<%= t.trackNumber %>" required /></div>
+          <div><label>Title</label><input type="text" name="title" value="<%= t.title %>" required /></div>
+          <div><label>Slug</label><input type="text" name="slug" value="<%= t.slug %>" required /></div>
+          <div><label>Icon Name</label><input type="text" name="iconName" value="<%= t.iconName %>" /></div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Topics (one per line)</label>
+          <textarea name="topics"><%= t.topics.map(tp => tp.topicText).join('\n') %></textarea>
+        </div>
+        <div class="inline-actions">
+          <button class="btn sm" type="submit">Save Track</button>
+      </form>
+          <form method="POST" action="/admin/tracks/<%= t.id %>/delete" onsubmit="return confirm('Delete this track?');">
+            <button class="btn del sm" type="submit">Delete</button>
+          </form>
+        </div>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('_footer') %>

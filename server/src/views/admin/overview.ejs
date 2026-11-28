@@ -1,0 +1,27 @@
+<%- include('_header') %>
+
+<div class="card">
+  <h2>Database Status</h2>
+  <p style="margin:0;">
+    Prisma / Neon PostgreSQL:
+    <% if (isDbConnected) { %>
+      <span class="badge ok">Connected</span>
+    <% } else { %>
+      <span class="badge warn">Disconnected</span>
+    <% } %>
+  </p>
+</div>
+
+<div class="grid">
+  <a href="/admin/dates" class="stat" style="text-decoration:none;"><b><%= counts.dates %></b><span>Important Dates</span></a>
+  <a href="/admin/tracks" class="stat" style="text-decoration:none;"><b><%= counts.tracks %></b><span>Research Tracks</span></a>
+  <a href="/admin/committee" class="stat" style="text-decoration:none;"><b><%= counts.committee %></b><span>Committee Members</span></a>
+  <a href="/admin/tiers" class="stat" style="text-decoration:none;"><b><%= counts.tiers %></b><span>Registration Tiers</span></a>
+  <a href="/admin/speakers" class="stat" style="text-decoration:none;"><b><%= counts.speakers %></b><span>Speakers</span></a>
+  <a href="/admin/travel" class="stat" style="text-decoration:none;"><b><%= counts.hotels %> / <%= counts.attractions %></b><span>Hotels / Attractions</span></a>
+  <a href="/admin/submissions" class="stat" style="text-decoration:none;"><b><%= counts.proposals %></b><span>Proposals</span></a>
+  <a href="/admin/submissions" class="stat" style="text-decoration:none;"><b><%= counts.verifications %></b><span>Payment Proofs</span></a>
+  <a href="/admin/submissions" class="stat" style="text-decoration:none;"><b><%= counts.inquiries %></b><span>Contact Inquiries</span></a>
+</div>
+
+<%- include('_footer') %>

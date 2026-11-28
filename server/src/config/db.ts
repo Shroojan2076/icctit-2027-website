@@ -86,3 +86,35 @@ export async function testDbConnection(): Promise<boolean> {
     return false;
   }
 }
+
+const isTransientDbError = (err: unknown): boolean => {
+  const anyErr = err as { code?: string; message?: string };
+  const msg = anyErr?.message || '';
+  return (
+    anyErr?.code === 'P1001' ||
+    anyErr?.code === 'P1017' ||
+    msg.includes('Closed') ||
+    msg.includes("Can't reach database") ||
+    msg.includes('Server has closed')
+  );
+};
+
+/** Reconnect and retry transient Neon/Prisma connection errors up to 2 times. */
+export async function withDbRetry<T>(fn: () => Promise<T>, retries = 2): Promise<T> {
+  let lastErr: unknown;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      if (attempt < retries && isTransientDbError(err)) {
+        await prisma.$disconnect().catch(() => {});
+        await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+        await prisma.$connect().catch(() => {});
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr;
+}

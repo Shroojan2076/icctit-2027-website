@@ -1,0 +1,58 @@
+<%- include('_header') %>
+
+<div class="card">
+  <h2>Add Committee Member</h2>
+  <form method="POST" action="/admin/committee">
+    <div class="row">
+      <div><label>Full Name</label><input type="text" name="fullName" required /></div>
+      <div><label>Role / Affiliation</label><input type="text" name="roleOrAffiliation" required /></div>
+      <div>
+        <label>Category</label>
+        <select name="category">
+          <% ['PATRON','GENERAL_CHAIR','GENERAL_CO_CHAIR','ADVISORY_COMMITTEE','TECHNICAL_PROGRAM_COMMITTEE','TUTORIAL_COMMITTEE','PUBLICATION_COMMITTEE','TREASURER'].forEach(c => { %>
+            <option value="<%= c %>"><%= c %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div><label>Category Label</label><input type="text" name="categoryLabel" required placeholder="Advisory Committee" /></div>
+      <div><label>Order</label><input type="number" name="displayOrder" value="<%= members.length + 1 %>" /></div>
+    </div>
+    <button class="btn" type="submit">Add Member</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Committee Members (<%= members.length %>)</h2>
+  <table>
+    <thead>
+      <tr><th>Order</th><th>Full Name</th><th>Role / Affiliation</th><th>Category</th><th>Category Label</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% members.forEach(m => { %>
+        <tr>
+          <form method="POST" action="/admin/committee/<%= m.id %>/update">
+            <td style="width:65px;"><input type="number" name="displayOrder" value="<%= m.displayOrder %>" /></td>
+            <td><input type="text" name="fullName" value="<%= m.fullName %>" required /></td>
+            <td><input type="text" name="roleOrAffiliation" value="<%= m.roleOrAffiliation %>" required /></td>
+            <td>
+              <select name="category">
+                <% ['PATRON','GENERAL_CHAIR','GENERAL_CO_CHAIR','ADVISORY_COMMITTEE','TECHNICAL_PROGRAM_COMMITTEE','TUTORIAL_COMMITTEE','PUBLICATION_COMMITTEE','TREASURER'].forEach(c => { %>
+                  <option value="<%= c %>" <%= m.category === c ? 'selected' : '' %>><%= c %></option>
+                <% }) %>
+              </select>
+            </td>
+            <td><input type="text" name="categoryLabel" value="<%= m.categoryLabel %>" required /></td>
+            <td class="inline-actions">
+              <button class="btn sm" type="submit">Save</button>
+          </form>
+              <form method="POST" action="/admin/committee/<%= m.id %>/delete" onsubmit="return confirm('Delete member?');">
+                <button class="btn del sm" type="submit">Delete</button>
+              </form>
+            </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('_footer') %>

@@ -1,0 +1,72 @@
+<%- include('_header') %>
+
+  <div class="card">
+    <h2>Add Registration Tier</h2>
+    <form method="POST" action="/admin/tiers">
+      <div class="row">
+        <div><label>Member Category</label><input type="text" name="memberCategory" required /></div>
+        <div><label>Indian Fee Display</label><input type="text" name="indianFeeDisplay" placeholder="7500 + 18% GST" />
+        </div>
+        <div><label>Base INR</label><input type="number" name="indianBaseFeeInr" required /></div>
+        <div><label> GST % </label><input type="number" name="gstPercent" value="18" /></div>
+        <div><label>Total INR</label><input type="number" name="indianTotalFeeInr" /></div>
+        <div><label>Foreign USD</label><input type="number" name="foreignFeeUsd" required /></div>
+        <div><label>Participant Type</label><input type="text" name="participantType" value="PROFESSIONAL" /></div>
+        <div><label>Order</label><input type="number" name="displayOrder" value="<%= tiers.length + 1 %>" /></div>
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;">
+        <input type="checkbox" name="isIeeeMember" style="width:auto;" /> IEEE Member
+      </label><br />
+      <button class="btn" type="submit">Add Tier</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Registration Tiers (<%= tiers.length %>)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Category</th>
+          <th>Display</th>
+          <th>Base INR</th>
+          <th>GST%</th>
+          <th>Total INR</th>
+          <th>USD</th>
+          <th>Type</th>
+          <th>IEEE</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% tiers.forEach(t=> { %>
+          <tr>
+            <form method="POST" action="/admin/tiers/<%= t.id %>/update">
+              <td style="width:55px;"><input type="number" name="displayOrder" value="<%= t.displayOrder %>" /></td>
+              <td><input type="text" name="memberCategory" value="<%= t.memberCategory %>" required /></td>
+              <td><input type="text" name="indianFeeDisplay" value="<%= t.indianFeeDisplay %>" required /></td>
+              <td style="width:85px;"><input type="number" name="indianBaseFeeInr" value="<%= t.indianBaseFeeInr %>"
+                  required /></td>
+              <td style="width: 80px;"><input type="number" name="gstPercent" value="<%= t.gstPercent %>" /></td>
+              <td style="width:85px;"><input type="number" name="indianTotalFeeInr" value="<%= t.indianTotalFeeInr %>"
+                  required /></td>
+              <td style="width:70px;"><input type="number" name="foreignFeeUsd" value="<%= t.foreignFeeUsd %>"
+                  required /></td>
+              <td style="width:110px;"><input type="text" name="participantType" value="<%= t.participantType %>" />
+              </td>
+              <td><input type="checkbox" name="isIeeeMember" <%=t.isIeeeMember ? 'checked' : '' %> style="width:auto;"
+                /></td>
+              <td class="inline-actions">
+                <button class="btn sm" type="submit">Save</button>
+            </form>
+            <form method="POST" action="/admin/tiers/<%= t.id %>/delete" onsubmit="return confirm('Delete tier?');">
+              <button class="btn del sm" type="submit">Delete</button>
+            </form>
+            </td>
+          </tr>
+          <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <%- include('_footer') %>
