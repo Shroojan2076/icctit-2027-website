@@ -133,14 +133,16 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
 
           {/* Right Action: Register CTA Button */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Link
-              to="/registration"
+            <a
+              href="https://cmt3.research.microsoft.com/ICSCSD2026"
+              target="_blank"
+              rel="noopener noreferrer"
               className="navbar__cta-btn"
-              onClick={onOpenQuickRegister}
             >
-              <span>Register</span>
+
+              <span>Submit Manuscript</span>
               <ArrowRight size={13} />
-            </Link>
+            </a>
 
             {/* Mobile Hamburger Button */}
             <button
