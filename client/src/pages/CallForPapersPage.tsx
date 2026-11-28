@@ -52,7 +52,7 @@ export const CallForPapersPage: React.FC = () => {
               className="btn btn--gold"
             >
               <Send size={15} />
-              <span>Submit Manuscript via Microsoft CMT</span>
+              <span>Submit Manuscript</span>
               <ExternalLink size={13} />
             </a>
           </div>
@@ -68,10 +68,10 @@ export const CallForPapersPage: React.FC = () => {
                 Explore 9 Research Tracks & 36 Sub-Topics
               </h2>
               <p style={{
-  fontSize: 'var(--text-xs)',
-  color: 'var(--color-text-secondary)',
-  fontWeight: 700,
-}}>
+                fontSize: 'var(--text-xs)',
+                color: 'var(--color-text-secondary)',
+                fontWeight: 700,
+              }}>
                 Filter research domains or search for key technologies like AI, 6G, IoT, smart grid, or biomedical robotics.
               </p>
             </div>

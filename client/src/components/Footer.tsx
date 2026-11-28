@@ -1,6 +1,7 @@
-  import React from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { VitLogo, BractLogo, IeeeLogo } from './LogoSvg';
+import { useBootstrap } from '../api/client';
 import {
   ChevronUp,
   MapPin,
@@ -14,6 +15,9 @@ import {
 } from 'lucide-react';
 
 export const Footer: React.FC = () => {
+  const { data } = useBootstrap();
+  const config = data!.config;
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -61,8 +65,8 @@ export const Footer: React.FC = () => {
                 color: 'var(--color-emerald-50)'
               }}
             >
-              <div>IEEE Conference Record: <strong>#67723</strong></div>
-              <div>IEEE Xplore ISBN: <strong>979-8-3315-8953-0</strong></div>
+              <div>IEEE Conference Record: <strong>#{config.ieeeRecordNumber}</strong></div>
+              <div>IEEE Xplore ISBN: <strong>{config.isbn}</strong></div>
               <div>Mode: <strong>Hybrid (In-Person & Online)</strong></div>
             </div>
           </div>
@@ -111,8 +115,8 @@ export const Footer: React.FC = () => {
             </p>
             <p style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
               <Mail size={16} style={{ color: 'var(--color-accent-gold)', flexShrink: 0 }} />
-              <a href="mailto:viticscsd@gmail.com" style={{ color: 'var(--color-border-strong)' }}>
-                viticscsd@gmail.com
+              <a href={`mailto:${config.contactEmail}`} style={{ color: 'var(--color-border-strong)' }}>
+                {config.contactEmail}
               </a>
             </p>
             <p style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
@@ -122,7 +126,7 @@ export const Footer: React.FC = () => {
               </a>
             </p>
             <div style={{ marginTop: '12px', fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>
-              Acknowledge: The Microsoft CMT service was used for managing the peer-reviewing process for this conference, provided for free by Microsoft.
+              Acknowledge: {config.cmtAcknowledgment}
             </div>
           </div>
         </div>

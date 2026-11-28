@@ -5,20 +5,22 @@ interface TopBarProps {
   ieeeRecordNumber?: string;
   isbn?: string;
   datesText?: string;
+  contactEmail?: string;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
   ieeeRecordNumber = '67723',
   isbn = '979-8-3315-8953-0',
-  datesText = 'November 25–27, 2026 · VIT, Pune'
+  datesText = 'November 25–27, 2026 · VIT, Pune',
+  contactEmail = 'viticscsd@gmail.com'
 }) => {
   return (
     <div className="topbar">
       <div className="container topbar__container">
         <div className="topbar__left">
-          <a href="mailto:viticscsd@gmail.com" className="topbar__link">
+          <a href={`mailto:${contactEmail}`} className="topbar__link">
             <Mail size={13} />
-            <span>viticscsd@gmail.com</span>
+            <span>{contactEmail}</span>
           </a>
           <span style={{ opacity: 0.4 }}>|</span>
           <a

@@ -1,7 +1,11 @@
 import React from 'react';
 import { Building, Award, ShieldCheck, ExternalLink, Globe, BookOpen, CheckCircle } from 'lucide-react';
+import { useBootstrap } from '../api/client';
 
 export const AboutPage: React.FC = () => {
+  const { data } = useBootstrap();
+  const config = data.config;
+
   return (
     <div className="section">
       <div className="container">
@@ -21,7 +25,7 @@ export const AboutPage: React.FC = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '16px' }}>
             <img
               className="about-institution__logo"
-              src="/images/bract-building.webp"
+              src="/images/hero-campus.jpg"
               alt="Building on the BRACT campus"
               loading="lazy"
             />
@@ -41,7 +45,7 @@ export const AboutPage: React.FC = () => {
 
             </p>
             <p>
-             Over five decades, BRACT has developed a diverse network of institutes spanning engineering, technology, management, and research, collectively known as the <b>Vishwakarma Institutes & University</b>. Its institutions are recognized for academic excellence, advanced research facilities, global industry collaborations, and commitment to ethics and societal development.
+              Over five decades, BRACT has developed a diverse network of institutes spanning engineering, technology, management, and research, collectively known as the <b>Vishwakarma Institutes & University</b>. Its institutions are recognized for academic excellence, advanced research facilities, global industry collaborations, and commitment to ethics and societal development.
 
             </p>
           </div>
@@ -75,21 +79,21 @@ export const AboutPage: React.FC = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', lineHeight: '1.75' }}>
             <p>
               <strong>Vishwakarma Institute of Technology (VIT), Pune</strong>, established
-  in 1983 under BRACT, is a premier autonomous engineering institute
-  permanently affiliated with <strong>Savitribai Phule Pune University (SPPU)</strong>,
-  recognized by <strong>AICTE</strong>, and accredited with
-  <strong>NAAC 'A++' Grade</strong>.
+              in 1983 under BRACT, is a premier autonomous engineering institute
+              permanently affiliated with <strong>Savitribai Phule Pune University (SPPU)</strong>,
+              recognized by <strong>AICTE</strong>, and accredited with
+              <strong>NAAC 'A++' Grade</strong>.
             </p>
             <p>
               Offering 12 undergraduate, postgraduate, and doctoral programs, VIT Pune
-  features NBA-accredited eligible undergraduate programs and a 17.5-acre
-  campus equipped with advanced research laboratories, AI facilities, and
-  IoT and robotics infrastructure.
+              features NBA-accredited eligible undergraduate programs and a 17.5-acre
+              campus equipped with advanced research laboratories, AI facilities, and
+              IoT and robotics infrastructure.
             </p>
             <p>
               Consistently ranked among India's leading private engineering institutions
-  under <strong>NIRF</strong>, VIT Pune also maintains international research
-  collaborations with universities worldwide.
+              under <strong>NIRF</strong>, VIT Pune also maintains international research
+              collaborations with universities worldwide.
             </p>
           </div>
 
@@ -135,25 +139,25 @@ export const AboutPage: React.FC = () => {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', lineHeight: '1.75' }}>
             <p>
-               The <strong>Institute of Electrical and Electronics Engineers (IEEE)</strong>
-  is the world's largest technical professional organization dedicated to
-  advancing technology for humanity. Established in June 2010, the
-  <strong>IEEE Pune Section</strong> supports professionals, researchers, and
-  students across Pune and surrounding regions of Maharashtra.
+              The <strong>Institute of Electrical and Electronics Engineers (IEEE)</strong>
+              is the world's largest technical professional organization dedicated to
+              advancing technology for humanity. Established in June 2010, the
+              <strong>IEEE Pune Section</strong> supports professionals, researchers, and
+              students across Pune and surrounding regions of Maharashtra.
             </p>
             <p>
               Through conferences, research workshops, technical events, and industry
-  collaborations, IEEE Pune Section promotes technological advancement.
-  <strong>ICSCSD 2026</strong> is technically co-sponsored by the section under
-  IEEE Conference Record <strong>#67723</strong>, with peer-reviewed proceedings
-  to be submitted for inclusion in IEEE Xplore, subject to IEEE's scope and
-  quality requirements.
+              collaborations, IEEE Pune Section promotes technological advancement.
+              <strong>{config.shortName}</strong> is technically co-sponsored by the section under
+              IEEE Conference Record <strong>#{config.ieeeRecordNumber}</strong>, with peer-reviewed proceedings
+              to be submitted for inclusion in IEEE Xplore, subject to IEEE's scope and
+              quality requirements.
             </p>
           </div>
 
           <div style={{ marginTop: '20px', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-            <span className="badge badge--primary">IEEE Conference Record #67723</span>
-            <span className="badge badge--warning">ISBN: 979-8-3315-8953-0</span>
+            <span className="badge badge--primary">IEEE Conference Record #{config.ieeeRecordNumber}</span>
+            <span className="badge badge--warning">ISBN: {config.isbn}</span>
             <span className="badge badge--success">IEEE Region 10 Network</span>
           </div>
 

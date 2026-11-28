@@ -67,7 +67,8 @@ const AppContent: React.FC = () => {
       <TopBar
         ieeeRecordNumber={config.ieeeRecordNumber}
         isbn={config.isbn}
-        datesText="November 25–27, 2026 · VIT, Pune"
+        datesText={`${config.conferenceDatesText} · VIT, Pune`}
+        contactEmail={config.contactEmail}
       />
 
       {/* 2. Institutional Branding Banner */}

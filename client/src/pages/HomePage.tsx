@@ -1,25 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useBootstrap } from '../api/client';
 import '../styles/components/homepage.css';
-
-const TRACKS = [
-  { num: 'Track 01', title: 'Artificial Intelligence & Machine Learning for Sustainability' },
-  { num: 'Track 02', title: 'IoT, Edge & Cloud Computing for Smart Systems' },
-  { num: 'Track 03', title: 'Blockchain & Cybersecurity for Sustainable Development' },
-  { num: 'Track 04', title: 'Sustainable Smart Cities & Infrastructure' },
-  { num: 'Track 05', title: 'Sustainable Healthcare & Biomedical Innovations' },
-  { num: 'Track 06', title: 'Renewable Energy & Smart Grid Technologies' },
-  { num: 'Track 07', title: 'Data Science & Big Data Analytics for Sustainability' },
-  { num: 'Track 08', title: 'Robotics & Automation for Sustainable Industries' },
-  { num: 'Track 09', title: 'Communication & Networking for Smart Systems' },
-];
-
-const TARGET_TIME = new Date('2026-11-25T09:00:00+05:30').getTime();
 
 const pad2 = (n: number) => (n < 10 ? `0${n}` : `${n}`);
 
-const getTimeLeft = () => {
-  const diff = Math.max(0, TARGET_TIME - Date.now());
+const computeTimeLeft = (targetMs: number) => {
+  const diff = Math.max(0, targetMs - Date.now());
   return {
     days: String(Math.floor(diff / 864e5)),
     hours: pad2(Math.floor((diff % 864e5) / 36e5)),
@@ -29,31 +16,39 @@ const getTimeLeft = () => {
 };
 
 export const HomePage: React.FC = () => {
-  const [timeLeft, setTimeLeft] = useState(getTimeLeft);
+  const { data } = useBootstrap();
+  const config = data!.config;
+  const tracks = data!.tracks;
+  const targetMs = config.startDate
+    ? new Date(config.startDate).getTime()
+    : new Date('2026-11-25T09:00:00+05:30').getTime();
+
+  const [timeLeft, setTimeLeft] = useState(() => computeTimeLeft(targetMs));
 
   useEffect(() => {
-    const interval = setInterval(() => setTimeLeft(getTimeLeft()), 1000);
+    setTimeLeft(computeTimeLeft(targetMs));
+    const interval = setInterval(() => setTimeLeft(computeTimeLeft(targetMs)), 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [targetMs]);
 
   return (
     <div id="home" className="hp-home">
       {/* HERO (background image slot reserved via --hp-hero-bg-image in homepage.css) */}
       <div className="hp-hero">
         <div className="hp-wrap">
-          <span className="hp-pill">IEEE Conference Record #67723</span>
+          <span className="hp-pill">IEEE Conference Record #{config.ieeeRecordNumber}</span>
           <h1>
-            International Conference on <em>Smart Computing</em> for Sustainable Development
+            International Conference on <em>Consumer Technologies</em> and Innovation Transfer
           </h1>
           <div className="hp-meta">
-            <span>📅 November 25–27, 2026</span>
+            <span>📅 {config.conferenceDatesText}</span>
             <span>📍 VIT Pune, Bibwewadi Campus</span>
             <span>🌐 Hybrid (In-Person &amp; Online)</span>
           </div>
           <div className="hp-cta">
             <a
               className="hp-btn hp-btn--p"
-              href="https://cmt3.research.microsoft.com/ICSCSD2026"
+              href={config.cmtSubmissionUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -63,7 +58,7 @@ export const HomePage: React.FC = () => {
               Register now
             </a>
           </div>
-          <div className="hp-count" aria-label="Countdown to November 25, 2026">
+          <div className="hp-count" aria-label="Countdown to conference start">
             <div>
               <b>{timeLeft.days}</b>
               <small>Days</small>
@@ -92,7 +87,7 @@ export const HomePage: React.FC = () => {
             <small>Annual IEEE-sponsored event</small>
           </div>
           <div>
-            <b>9 Tracks</b>
+            <b>{tracks.length} Tracks</b>
             <small>Research areas</small>
           </div>
           <div>
@@ -110,18 +105,17 @@ export const HomePage: React.FC = () => {
       <section id="about" className="hp-section">
         <div className="hp-wrap hp-two">
           <div>
-            <h3 className="hp-t">About ICSCSD 2026</h3>
-            <p className="hp-sub">
-              ICSCSD 2026 brings researchers, industry practitioners and students together to share work on smart computing that supports sustainable development. The conference is hosted by Vishwakarma Institute of Technology, Pune, and technically sponsored by IEEE Pune Section.
-            </p>
-            <p className="hp-sub">
-              Accepted and presented papers are submitted to IEEE Xplore. Authors can also find hotel and Pune travel information, with distances from the Bibwewadi campus, in the Accommodation guide.
-            </p>
+            <h3 className="hp-t">About {config.shortName}</h3>
+            {config.aboutConference.map((paragraph, idx) => (
+              <p key={idx} className="hp-sub">
+                {paragraph}
+              </p>
+            ))}
           </div>
           <div className="hp-facts">
             <div>
               <span>Dates</span>
-              <b>Nov 25–27, 2026</b>
+              <b>{config.conferenceDatesText}</b>
             </div>
             <div>
               <span>Venue</span>
@@ -133,16 +127,16 @@ export const HomePage: React.FC = () => {
             </div>
             <div>
               <span>IEEE Record</span>
-              <b>#67723</b>
+              <b>#{config.ieeeRecordNumber}</b>
             </div>
             <div>
               <span>ISBN</span>
-              <b>979-8-3315-8953-0</b>
+              <b>{config.isbn}</b>
             </div>
-            <div>
+            {/* <div>
               <span>Camera-ready</span>
               <b>4–6 pages</b>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>
@@ -151,11 +145,11 @@ export const HomePage: React.FC = () => {
       <section id="tracks" className="hp-section hp-section--alt">
         <div className="hp-wrap">
           <h3 className="hp-t">Research tracks</h3>
-          <p className="hp-sub">Submit original work under any of the nine tracks.</p>
+          <p className="hp-sub">Submit original work under any of the {tracks.length} tracks.</p>
           <div className="hp-tracks">
-            {TRACKS.map((track) => (
-              <div key={track.num} className="hp-tr">
-                <small>{track.num}</small>
+            {tracks.map((track) => (
+              <div key={track.id} className="hp-tr">
+                <small>Track {String(track.trackNumber).padStart(2, '0')}</small>
                 <h4>{track.title}</h4>
               </div>
             ))}
@@ -171,24 +165,24 @@ export const HomePage: React.FC = () => {
             Papers are reviewed through Microsoft CMT. Camera-ready files are checked automatically before upload.
           </p>
           <div className="hp-steps">
-            <div className="hp-st">
+            <div className="st hp-st">
               <h4>Submit your paper</h4>
               <p>Upload your manuscript on Microsoft CMT for peer review.</p>
               <a
-                href="https://cmt3.research.microsoft.com/ICSCSD2026"
+                href={config.cmtSubmissionUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 Open CMT
               </a>
             </div>
-            <div className="hp-st">
+            {/* <div className="hp-st">
               <h4>Camera-ready check</h4>
               <p>
                 Upload ICSCSD2026-ID_&lt;PaperID&gt;.zip with .docx or .tex source files. The paper must be 4–6 pages with under 10% similarity.
               </p>
               <Link to="/camera-ready-submission">Upload zip</Link>
-            </div>
+            </div> */}
             <div className="hp-st">
               <h4>Special sessions &amp; tutorials</h4>
               <p>Send a proposal for a special session or a pre-conference tutorial as a PDF.</p>
@@ -204,7 +198,7 @@ export const HomePage: React.FC = () => {
           <div>
             <h3 className="hp-t">Registration</h3>
             <p className="hp-sub">
-              The registration page calculates your total live: base fee, 9% CGST, 9% SGST, the ₹2,500 co-author add-on and a 2% convenience fee. Pay securely through Razorpay, then download your GST tax invoice or request a visa support letter.
+              The registration page calculates your total live: base fee, 9% CGST, 9% SGST, the ₹{data!.coAuthorAddonFeeInr.toLocaleString('en-IN')} co-author add-on and a 2% convenience fee. Pay securely through Razorpay, then download your GST tax invoice or request a visa support letter.
             </p>
             <div className="hp-cta">
               <Link className="hp-btn hp-btn--p" to="/registration">
@@ -222,7 +216,7 @@ export const HomePage: React.FC = () => {
             </div>
             <div>
               <span>Co-author add-on</span>
-              <b>₹2,500</b>
+              <b>₹{data!.coAuthorAddonFeeInr.toLocaleString('en-IN')}</b>
             </div>
             <div>
               <span>Convenience fee</span>

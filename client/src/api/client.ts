@@ -23,8 +23,12 @@ export const useBootstrap = () => {
   return useQuery({
     queryKey: ['bootstrap'],
     queryFn: fetchBootstrap,
-    staleTime: 1000 * 60 * 5, // 5 minutes
-    initialData: staticFallbackData
+    staleTime: 0,
+    gcTime: 0,
+    refetchOnMount: true,
+    refetchOnWindowFocus: false,
+    initialData: staticFallbackData,
+    initialDataUpdatedAt: 0
   });
 };
 
