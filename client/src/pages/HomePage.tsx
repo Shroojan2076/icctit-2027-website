@@ -1,541 +1,237 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Calendar,
-  Send,
-  FileText,
-  ChevronRight,
-  ExternalLink,
-  Award,
-  BookOpen,
-  MapPin,
-  Clock,
-  ShieldCheck,
-  CheckCircle2,
-  Cpu,
-  Layers,
-  ArrowRight,
-  Users,
-  Compass,
-  Building,
-  GraduationCap
-} from 'lucide-react';
-import { useBootstrap } from '../api/client';
-import { VitLogo, BractLogo, IeeeLogo } from '../components/LogoSvg';
+import '../styles/components/homepage.css';
+
+const TRACKS = [
+  { num: 'Track 01', title: 'Artificial Intelligence & Machine Learning for Sustainability' },
+  { num: 'Track 02', title: 'IoT, Edge & Cloud Computing for Smart Systems' },
+  { num: 'Track 03', title: 'Blockchain & Cybersecurity for Sustainable Development' },
+  { num: 'Track 04', title: 'Sustainable Smart Cities & Infrastructure' },
+  { num: 'Track 05', title: 'Sustainable Healthcare & Biomedical Innovations' },
+  { num: 'Track 06', title: 'Renewable Energy & Smart Grid Technologies' },
+  { num: 'Track 07', title: 'Data Science & Big Data Analytics for Sustainability' },
+  { num: 'Track 08', title: 'Robotics & Automation for Sustainable Industries' },
+  { num: 'Track 09', title: 'Communication & Networking for Smart Systems' },
+];
+
+const TARGET_TIME = new Date('2026-11-25T09:00:00+05:30').getTime();
+
+const pad2 = (n: number) => (n < 10 ? `0${n}` : `${n}`);
+
+const getTimeLeft = () => {
+  const diff = Math.max(0, TARGET_TIME - Date.now());
+  return {
+    days: String(Math.floor(diff / 864e5)),
+    hours: pad2(Math.floor((diff % 864e5) / 36e5)),
+    minutes: pad2(Math.floor((diff % 36e5) / 6e4)),
+    seconds: pad2(Math.floor((diff % 6e4) / 1e3)),
+  };
+};
 
 export const HomePage: React.FC = () => {
-  const { data } = useBootstrap();
-  const config = data.config;
-  const tracks = data.tracks;
-  const dates = data.dates;
-  const hotels = data.hotels || [];
-  const attractions = data.attractions || [];
-
-  // Live 4-box countdown to 25 Nov 2026 09:00:00 IST
-  const targetTime = new Date('2026-11-25T09:00:00+05:30').getTime();
-  const [timeLeft, setTimeLeft] = useState<{ days: number; hours: number; minutes: number; seconds: number }>({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0
-  });
+  const [timeLeft, setTimeLeft] = useState(getTimeLeft);
 
   useEffect(() => {
-    const updateCountdown = () => {
-      const now = Date.now();
-      const difference = targetTime - now;
-
-      if (difference > 0) {
-        const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((difference / 1000 / 60) % 60);
-        const seconds = Math.floor((difference / 1000) % 60);
-        setTimeLeft({ days, hours, minutes, seconds });
-      } else {
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-      }
-    };
-
-    updateCountdown();
-    const interval = setInterval(updateCountdown, 1000);
+    const interval = setInterval(() => setTimeLeft(getTimeLeft()), 1000);
     return () => clearInterval(interval);
-  }, [targetTime]);
-
-  // Patrons preview list
-  const chiefPatrons = [
-    {
-      name: 'Shri. Rajkumarji Agarwal',
-      role: 'Chief Patron',
-      designation: "Chairman, BRACT's Vishwakarma Institute of Technology, Pune"
-    },
-    {
-      name: 'Shri. Bharat Agarwal',
-      role: 'Patron',
-      designation: "Managing Trustee, BRACT's Vishwakarma Institute of Technology, Pune"
-    },
-    {
-      name: 'Dr. Bipin Sule',
-      role: 'Patron',
-      designation: 'CEO, Vishwakarma Institutes & University'
-    },
-    {
-      name: 'Dr. Rajesh Jalnekar',
-      role: 'General Chair',
-      designation: 'Director, Vishwakarma Institute of Technology, Pune'
-    },
-    {
-      name: 'Dr. Vivek Deshpande',
-      role: 'General Chair',
-      designation: 'Director, Vishwakarma Institute of Information Technology, Pune'
-    }
-  ];
+  }, []);
 
   return (
-    <div>
-      {/* 1. Hero Section with Live Countdown (ICBDS Style) */}
-      <section className="hero">
-        <div className="container hero__content">
-          <div className="hero__record-badge">
-            <Award size={14} style={{ color: 'var(--color-accent-gold)' }} />
-            <span>IEEE Conference Record #67723 · ISBN: 979-8-3315-8953-0</span>
-          </div>
-
-          <h1 className="hero__headline">
-            International Conference on Smart Computing for Sustainable Development
-            <br />
-            <span style={{ color: '#93c5fd', fontSize: '0.9em' }}>(ICSCSD-2026)</span>
+    <div id="home" className="hp-home">
+      {/* HERO (background image slot reserved via --hp-hero-bg-image in homepage.css) */}
+      <div className="hp-hero">
+        <div className="hp-wrap">
+          <span className="hp-pill">IEEE Conference Record #67723</span>
+          <h1>
+            International Conference on <em>Smart Computing</em> for Sustainable Development
           </h1>
-
-          <div className="hero__metadata-pills">
-            <span className="hero__pill">
-
-              <span>November 25–27, 2026</span>
-            </span>
-            <span className="hero__pill">
-              <MapPin size={14} />
-              <span>VIT, Pune, India</span>
-            </span>
-            <span className="hero__pill">
-              <Compass size={14} />
-              <span>Hybrid Mode (In-Person & Online)</span>
-            </span>
+          <div className="hp-meta">
+            <span>📅 November 25–27, 2026</span>
+            <span>📍 VIT Pune, Bibwewadi Campus</span>
+            <span>🌐 Hybrid (In-Person &amp; Online)</span>
           </div>
-
-          {/* 4-Box Live Countdown Widget */}
-          <div className="countdown-grid">
-            <div className="countdown-box">
-              <span className="countdown-box__value">{String(timeLeft.days).padStart(2, '0')}</span>
-              <span className="countdown-box__label">Days</span>
-            </div>
-            <div className="countdown-box">
-              <span className="countdown-box__value">{String(timeLeft.hours).padStart(2, '0')}</span>
-              <span className="countdown-box__label">Hours</span>
-            </div>
-            <div className="countdown-box">
-              <span className="countdown-box__value">{String(timeLeft.minutes).padStart(2, '0')}</span>
-              <span className="countdown-box__label">Minutes</span>
-            </div>
-            <div className="countdown-box">
-              <span className="countdown-box__value">{String(timeLeft.seconds).padStart(2, '0')}</span>
-              <span className="countdown-box__label">Seconds</span>
-            </div>
-          </div>
-
-          <div className="hero__actions">
+          <div className="hp-cta">
             <a
+              className="hp-btn hp-btn--p"
               href="https://cmt3.research.microsoft.com/ICSCSD2026"
               target="_blank"
-              rel="noreferrer"
-              className="btn btn--gold"
+              rel="noopener noreferrer"
             >
-              <Send size={15} />
-              <span>Submit Paper on Microsoft CMT</span>
-              <ExternalLink size={13} />
+              Submit your paper
             </a>
-
-            <Link to="/registration" className="btn btn--primary">
-              <FileText size={15} />
-              <span>Register Now</span>
-              <ChevronRight size={15} />
-            </Link>
-
-            <Link to="/call-for-papers" className="btn btn--outline">
-              <span>Call for Papers</span>
-            </Link>
+            <a className="hp-btn hp-btn--s" href="#register">
+              Register now
+            </a>
+          </div>
+          <div className="hp-count" aria-label="Countdown to November 25, 2026">
+            <div>
+              <b>{timeLeft.days}</b>
+              <small>Days</small>
+            </div>
+            <div>
+              <b>{timeLeft.hours}</b>
+              <small>Hours</small>
+            </div>
+            <div>
+              <b>{timeLeft.minutes}</b>
+              <small>Minutes</small>
+            </div>
+            <div>
+              <b>{timeLeft.seconds}</b>
+              <small>Seconds</small>
+            </div>
           </div>
         </div>
-      </section>
-
-      {/* 2. 4-Column Key Highlights Stat Strip */}
-    
-<section className="stats-strip">
-  <div className="container stats-grid">
-    <div className="stat-card">
-      <div className="stat-card__number">2026</div>
-      <div className="stat-card__label">International Conference on Smart Computing for Sustainable Development</div>
-    </div>
-
-    <div className="stat-card">
-      <div className="stat-card__number">09</div>
-      <div className="stat-card__label">Conference Research Tracks</div>
-    </div>
-
-    <div className="stat-card">
-      <div className="stat-card__number">Nov 25–27</div>
-      <div className="stat-card__label">2026 · Hybrid Conference<br />Tutorials: November 25</div>
-    </div>
-
-    <div className="stat-card">
-      <div className="stat-card__number">IEEE</div>
-      <div className="stat-card__label">
-        Conference Record #67723<br />
-        ISBN 979-8-3315-8953-0
       </div>
-    </div>
-  </div>
-</section>
 
-
-     
-
-      {/* 4. About the Conference & About VIT Pune Split Section */}
-      <section id="about-conference" className="section section--alt">
-        <div className="container">
-          <div className="grid-2" style={{ gap: 'var(--space-10)', alignItems: 'stretch' }}>
-            {/* About Conference */}
-            <div className="card" style={{ borderTop: '4px solid var(--color-ieee-blue)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                <span className="badge badge--primary">Conference Scope & Vision</span>
-              </div>
-              <h2 style={{ fontSize: 'var(--text-2xl)', color: 'var(--color-navy-950)', marginBottom: '16px' }}>
-                About ICSCSD 2026
-              </h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', lineHeight: '1.7' }}>
-                {config.aboutConference.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-
-              {/* 4 Feature Pills */}
-              <div className="feature-pill-grid">
-                <div className="feature-pill">
-                  <CheckCircle2 size={18} style={{ color: 'var(--color-emerald-600)', flexShrink: 0 }} />
-                  <span>Keynotes by Eminent Experts</span>
-                </div>
-                <div className="feature-pill">
-                  <CheckCircle2 size={18} style={{ color: 'var(--color-emerald-600)', flexShrink: 0 }} />
-                  <span>Technical Paper Presentations</span>
-                </div>
-                <div className="feature-pill">
-                  <CheckCircle2 size={18} style={{ color: 'var(--color-emerald-600)', flexShrink: 0 }} />
-                  <span>Tutorials & Special Sessions</span>
-                </div>
-                <div className="feature-pill">
-                  <CheckCircle2 size={18} style={{ color: 'var(--color-emerald-600)', flexShrink: 0 }} />
-                  <span>Papers Submitted to IEEE for Possible Inclusion in IEEE Xplore</span>
-                </div>
-              </div>
-            </div>
-
-            {/* About Host Institute (VIT Pune) */}
-            <div className="card" style={{ borderTop: '4px solid var(--color-accent-gold)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                <span className="badge badge--warning">Host Institution</span>
-              </div>
-              <h2 style={{ fontSize: 'var(--text-2xl)', color: 'var(--color-navy-950)', marginBottom: '16px' }}>
-                About VIT Pune
-              </h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', lineHeight: '1.7' }}>
-                {config.aboutInstitute.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-
-              <div style={{ marginTop: 'auto', paddingTop: '20px', display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}> 
-             <span
-  className="badge badge--success"
-  style={{ width: '100%', boxSizing: 'border-box', justifyContent: 'center', padding: '12px 8px' }}
->Est. 1983</span>
-               <span
-  className="badge badge--success"
-  style={{ width: '100%', boxSizing: 'border-box', justifyContent: 'center', padding: '12px 8px' }}
->BRACT Trust (1975)</span>
-                <span
-  className="badge badge--success"
-  style={{ width: '100%', boxSizing: 'border-box', justifyContent: 'center', padding: '12px 8px' }}
->SPPU Affiliated</span> 
-                <span
-  className="badge badge--success"
-  style={{ width: '100%', boxSizing: 'border-box', justifyContent: 'center', padding: '12px 8px' }}
->NAAC 'A++' Grade</span> </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Numbered Track Cards (Track 01 through Track 09) */}
-      <section className="section">
-        <div className="container">
-          <div className="section-header section-header--center">
-            <h2 style={{ fontSize: 'var(--text-3xl)', color: 'var(--color-navy-950)' }}>
-              Conference Research Tracks
-            </h2>
-            <p>
-              ICSCSD 2026 invites prospective authors to submit original, high-quality, and unpublished research manuscripts across 9 core tracks.
-            </p>
-          </div>
-
-          <div className="grid-3">
-            {tracks.map(t => (
-              <div key={t.id} className="track-card">
-                <div>
-                  <div className="track-card__header">
-                    <span className="track-card__number">
-                      {String(t.trackNumber).padStart(2, '0')}
-                    </span>
-                  </div>
-
-                  <h3 className="track-card__title">
-                    {t.title}
-                  </h3>
-
-                  <div className="track-card__topics">
-                    {t.topics.map((tp, idx) => (
-                      <div key={idx} className="track-card__topic-item">
-                        <span className="track-card__topic-bullet">›</span>
-                        <span>{tp.topicText}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div style={{ paddingTop: '16px', borderTop: '1px solid var(--color-border-subtle)', marginTop: '8px' }}>
-                  <Link
-                    to={`/call-for-papers?track=${t.trackNumber}`}
-                    style={{
-                      fontSize: 'var(--text-xs)',
-                      fontWeight: 700,
-                      color: 'var(--color-ieee-blue)',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '4px'
-                    }}
-                  >
-                    <span>View Track Guidelines</span>
-                    <ArrowRight size={12} />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: 'var(--space-8)' }}>
-            <Link to="/call-for-papers" className="btn btn--primary">
-              <span>View Detailed Author Guidelines & Paper Templates</span>
-              <ChevronRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      
-{/* 6. Important Dates */}
-<section id="important-dates" className="section section--alt">
-  <div className="container">
-    <div className="section-header section-header--center">
-      <h2
-        style={{
-          fontSize: 'var(--text-3xl)',
-          color: 'var(--color-navy-950)',
-        }}
-      >
-        Important Dates
-      </h2>
-    </div>
-
-    {/* Important Dates Table */}
-    <div className="dates-table-wrapper">
-      <table className="dates-table">
-        <thead>
-          <tr>
-            <th>Conference Activity</th>
-            <th>Deadline</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr>
-            <td className="dates-table__label">
-              Submission (Hard) Deadline
-            </td>
-            <td className="dates-table__date">30th August 2026</td>
-          </tr>
-
-          <tr>
-            <td className="dates-table__label">
-              Extended Submission Deadline
-            </td>
-            <td className="dates-table__date">—</td>
-          </tr>
-
-          <tr>
-            <td className="dates-table__label">
-              Notification of Acceptance
-            </td>
-            <td className="dates-table__date">10th September 2026</td>
-          </tr>
-
-          <tr>
-            <td className="dates-table__label">
-              Camera-Ready Paper Submission
-            </td>
-            <td className="dates-table__date">15th September 2026</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p className="dates-table__message">
-      Ensure timely submission to be a part of this prestigious event!
-    </p>
-  </div>
-</section>
-
-
-      {/* 7. Chief Patrons & Leadership Preview Grid */}
-      <section className="section">
-        <div className="container">
-          <div className="section-header section-header--center">
-            <span className="badge badge--primary">Institutional Leadership</span>
-            <h2 style={{ fontSize: 'var(--text-3xl)', color: 'var(--color-navy-950)' }}>
-              Chief Patrons & Conference Chairs
-            </h2>
-            <p>
-              Under the visionary patronage and academic leadership of BRACT, VIT Pune, and VIIT Pune.
-            </p>
-          </div>
-
-          <div className="grid-auto" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-            {chiefPatrons.map((p, idx) => (
-              <div key={idx} className="patron-card">
-                <div className="patron-card__avatar">
-                  {p.name.split(' ').map(n => n[0]).filter(c => c && c.match(/[A-Z]/)).slice(0, 2).join('')}
-                </div>
-                <div className="patron-card__role">
-                  {p.role}
-                </div>
-                <h4 className="patron-card__name">
-                  {p.name}
-                </h4>
-                <div className="patron-card__affiliation">
-                  {p.designation}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: 'var(--space-8)' }}>
-            <Link to="/committee" className="btn btn--outline" style={{ color: 'var(--color-navy-900)', borderColor: 'var(--color-border-strong)' }}>
-              <Users size={16} />
-              <span>View Full 62-Member Committee & Advisory Board</span>
-              <ChevronRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Accommodation & Pune Attractions Preview Grid */}
-      <section className="section section--alt">
-        <div className="container">
-          <div className="section-header section-header--center">
-            <span className="badge badge--warning">Host City & Hospitality</span>
-            <h2 style={{ fontSize: 'var(--text-3xl)', color: 'var(--color-navy-950)' }}>
-              Plan Your Visit to Pune
-            </h2>
-            <p>
-              Explore recommended hotel partners near VIT Pune (Bibwewadi campus) and iconic cultural landmarks across the historic Oxford of the East.
-            </p>
-          </div>
-
-          {/* Hotels Preview */}
-          <div style={{ marginBottom: 'var(--space-10)' }}>
-            <h3 style={{ fontSize: 'var(--text-lg)', color: 'var(--color-navy-950)', marginBottom: 'var(--space-4)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Building size={20} style={{ color: 'var(--color-ieee-blue)' }} />
-              <span>Recommended Hotels Near VIT Pune</span>
-            </h3>
-
-            <div className="grid-3">
-              {hotels.slice(0, 3).map((h, idx) => (
-                <div key={h.id || idx} className="hotel-card">
-                  <img src={h.imageUrl} alt={h.name} className="hotel-card__image" />
-                  <div className="hotel-card__content">
-                    <div>
-                      <span className="hotel-card__distance">
-                        <MapPin size={12} />
-                        <span>VIT Campus ~{h.distanceFromVitKm} km</span>
-                      </span>
-                      <h4 className="hotel-card__title">{h.name}</h4>
-                      <p className="hotel-card__location">{h.locationArea}</p>
-                    </div>
-
-                    <a
-                      href={h.mapUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      style={{
-                        fontSize: 'var(--text-xs)',
-                        fontWeight: 700,
-                        color: 'var(--color-ieee-blue)',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '4px'
-                      }}
-                    >
-                      <span>View on Google Maps</span>
-                      <ExternalLink size={12} />
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Attractions Preview */}
+      {/* INFO STRIP */}
+      <div className="hp-strip">
+        <div className="hp-wrap">
           <div>
-            <h3 style={{ fontSize: 'var(--text-lg)', color: 'var(--color-navy-950)', marginBottom: 'var(--space-4)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Compass size={20} style={{ color: 'var(--color-accent-gold)' }} />
-              <span>Places to Visit in Pune</span>
-            </h3>
+            <b>Flagship 2026</b>
+            <small>Annual IEEE-sponsored event</small>
+          </div>
+          <div>
+            <b>9 Tracks</b>
+            <small>Research areas</small>
+          </div>
+          <div>
+            <b>Hybrid Mode</b>
+            <small>On campus &amp; online</small>
+          </div>
+          <div>
+            <b>IEEE Xplore</b>
+            <small>Indexed proceedings</small>
+          </div>
+        </div>
+      </div>
 
-            <div className="grid-3">
-              {attractions.slice(0, 3).map((att, idx) => (
-                <div key={att.id || idx} className="attraction-card">
-                  <img src={att.imageUrl} alt={att.title} className="attraction-card__image" />
-                  <div className="attraction-card__content">
-                    <span className="hotel-card__distance" style={{ marginBottom: '6px' }}>
-                      <MapPin size={12} />
-                      <span>VIT Campus ~{att.distanceFromVitKm} km</span>
-                    </span>
-                    <h4 style={{ fontSize: 'var(--text-base)', color: 'var(--color-navy-950)', fontWeight: 700, marginBottom: '6px' }}>
-                      {att.title}
-                    </h4>
-                    <p style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)', lineHeight: '1.5', marginBottom: '8px' }}>
-                      {att.description}
-                    </p>
-                    <div style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', fontStyle: 'italic', marginTop: 'auto' }}>
-                      Photo: {att.photoCredit} ({att.licenseType})
-                    </div>
-                  </div>
-                </div>
-              ))}
+      {/* ABOUT */}
+      <section id="about" className="hp-section">
+        <div className="hp-wrap hp-two">
+          <div>
+            <h3 className="hp-t">About ICSCSD 2026</h3>
+            <p className="hp-sub">
+              ICSCSD 2026 brings researchers, industry practitioners and students together to share work on smart computing that supports sustainable development. The conference is hosted by Vishwakarma Institute of Technology, Pune, and technically sponsored by IEEE Pune Section.
+            </p>
+            <p className="hp-sub">
+              Accepted and presented papers are submitted to IEEE Xplore. Authors can also find hotel and Pune travel information, with distances from the Bibwewadi campus, in the Accommodation guide.
+            </p>
+          </div>
+          <div className="hp-facts">
+            <div>
+              <span>Dates</span>
+              <b>Nov 25–27, 2026</b>
+            </div>
+            <div>
+              <span>Venue</span>
+              <b>VIT Pune, Bibwewadi</b>
+            </div>
+            <div>
+              <span>Mode</span>
+              <b>Hybrid</b>
+            </div>
+            <div>
+              <span>IEEE Record</span>
+              <b>#67723</b>
+            </div>
+            <div>
+              <span>ISBN</span>
+              <b>979-8-3315-8953-0</b>
+            </div>
+            <div>
+              <span>Camera-ready</span>
+              <b>4–6 pages</b>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div style={{ textAlign: 'center', marginTop: 'var(--space-8)' }}>
-            <Link to="/accommodation" className="btn btn--primary">
-              <span>View Full Accommodation & Travel Guide</span>
-              <ChevronRight size={16} />
-            </Link>
+      {/* TRACKS */}
+      <section id="tracks" className="hp-section hp-section--alt">
+        <div className="hp-wrap">
+          <h3 className="hp-t">Research tracks</h3>
+          <p className="hp-sub">Submit original work under any of the nine tracks.</p>
+          <div className="hp-tracks">
+            {TRACKS.map((track) => (
+              <div key={track.num} className="hp-tr">
+                <small>{track.num}</small>
+                <h4>{track.title}</h4>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* AUTHORS */}
+      <section id="authors" className="hp-section">
+        <div className="hp-wrap">
+          <h3 className="hp-t">For authors</h3>
+          <p className="hp-sub">
+            Papers are reviewed through Microsoft CMT. Camera-ready files are checked automatically before upload.
+          </p>
+          <div className="hp-steps">
+            <div className="hp-st">
+              <h4>Submit your paper</h4>
+              <p>Upload your manuscript on Microsoft CMT for peer review.</p>
+              <a
+                href="https://cmt3.research.microsoft.com/ICSCSD2026"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open CMT
+              </a>
+            </div>
+            <div className="hp-st">
+              <h4>Camera-ready check</h4>
+              <p>
+                Upload ICSCSD2026-ID_&lt;PaperID&gt;.zip with .docx or .tex source files. The paper must be 4–6 pages with under 10% similarity.
+              </p>
+              <Link to="/camera-ready-submission">Upload zip</Link>
+            </div>
+            <div className="hp-st">
+              <h4>Special sessions &amp; tutorials</h4>
+              <p>Send a proposal for a special session or a pre-conference tutorial as a PDF.</p>
+              <Link to="/call-for-special-sessions">Submit proposal</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* REGISTRATION */}
+      <section id="register" className="hp-section hp-section--alt">
+        <div className="hp-wrap hp-two">
+          <div>
+            <h3 className="hp-t">Registration</h3>
+            <p className="hp-sub">
+              The registration page calculates your total live: base fee, 9% CGST, 9% SGST, the ₹2,500 co-author add-on and a 2% convenience fee. Pay securely through Razorpay, then download your GST tax invoice or request a visa support letter.
+            </p>
+            <div className="hp-cta">
+              <Link className="hp-btn hp-btn--p" to="/registration">
+                Register now
+              </Link>
+              <Link className="hp-btn hp-btn--s" to="/registration#policies">
+                Registration policies
+              </Link>
+            </div>
+          </div>
+          <div className="hp-facts">
+            <div>
+              <span>Taxes</span>
+              <b>9% CGST + 9% SGST</b>
+            </div>
+            <div>
+              <span>Co-author add-on</span>
+              <b>₹2,500</b>
+            </div>
+            <div>
+              <span>Convenience fee</span>
+              <b>2%</b>
+            </div>
+            <div>
+              <span>Payment</span>
+              <b>Razorpay</b>
+            </div>
           </div>
         </div>
       </section>

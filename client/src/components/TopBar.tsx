@@ -36,10 +36,12 @@ export const TopBar: React.FC<TopBarProps> = ({
             <Calendar size={13} />
             <span>{datesText}</span>
           </span>
-          <span className="topbar__badge">
+          <span style={{ opacity: 0.4 }}>|</span>
+          <span className="topbar__meta">
             IEEE Record #{ieeeRecordNumber}
           </span>
-          <span className="topbar__badge" style={{ backgroundColor: 'rgba(0, 98, 155, 0.25)', color: '#93c5fd' }}>
+          <span style={{ opacity: 0.4 }}>|</span>
+          <span className="topbar__meta">
             ISBN: {isbn}
           </span>
         </div>
