@@ -44,19 +44,8 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
                 to="/about"
                 className={`navbar__link ${isActive('/about') ? 'navbar__link--active' : ''}`}
               >
-                About <ChevronDown size={14} />
+                About
               </Link>
-              <div className="navbar__dropdown">
-                <Link to="/about#bract" className="navbar__dropdown-link">
-                  About BRACT (1975)
-                </Link>
-                <Link to="/about#vit-pune" className="navbar__dropdown-link">
-                  About VIT Pune (1983)
-                </Link>
-                <Link to="/about#ieee-pune" className="navbar__dropdown-link">
-                  About IEEE Pune Section
-                </Link>
-              </div>
             </div>
 
             {/* Conference ▾ */}
@@ -89,19 +78,8 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
                 to="/committee"
                 className={`navbar__link ${isActive('/committee') || isActive('/advisory-board') ? 'navbar__link--active' : ''}`}
               >
-                Committee <ChevronDown size={14} />
+                Committee
               </Link>
-              <div className="navbar__dropdown">
-                <Link to="/committee" className="navbar__dropdown-link">
-                  Organizing Committee & Patrons
-                </Link>
-                <Link to="/advisory-board" className="navbar__dropdown-link">
-                  Advisory Committee
-                </Link>
-                <Link to="/committee#tpc" className="navbar__dropdown-link">
-                  Technical Program Committee (TPC)
-                </Link>
-              </div>
             </div>
 
             {/* Authors ▾ */}
