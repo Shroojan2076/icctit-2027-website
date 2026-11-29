@@ -41,29 +41,33 @@ async function main() {
     });
   }
 
-  // 3. Clear & Seed Tracks and Topics
-  console.log('Seeding Tracks and Topics...');
-  await prisma.trackTopic.deleteMany();
-  await prisma.track.deleteMany();
-  for (const trackItem of initialTracks) {
-    const createdTrack = await prisma.track.create({
-      data: {
-        trackNumber: trackItem.trackNumber,
-        title: trackItem.title,
-        slug: trackItem.slug,
-        iconName: trackItem.iconName
-      }
-    });
-
-    for (let i = 0; i < trackItem.topics.length; i++) {
-      await prisma.trackTopic.create({
+  // 3. Seed the initial Tracks and Topics only for an empty catalogue.
+  // Existing database records are admin-managed and must never be replaced by a seed run.
+  const existingTrackCount = await prisma.track.count();
+  if (existingTrackCount === 0) {
+    console.log('No research tracks found; creating the initial track catalogue...');
+    for (const trackItem of initialTracks) {
+      const createdTrack = await prisma.track.create({
         data: {
-          trackId: createdTrack.id,
-          topicText: trackItem.topics[i],
-          displayOrder: i + 1
+          trackNumber: trackItem.trackNumber,
+          title: trackItem.title,
+          slug: trackItem.slug,
+          iconName: trackItem.iconName
         }
       });
+
+      for (let i = 0; i < trackItem.topics.length; i++) {
+        await prisma.trackTopic.create({
+          data: {
+            trackId: createdTrack.id,
+            topicText: trackItem.topics[i],
+            displayOrder: i + 1
+          }
+        });
+      }
     }
+  } else {
+    console.log(`Preserving ${existingTrackCount} existing admin-managed research tracks.`);
   }
 
   // 4. Clear & Seed Committee Members
