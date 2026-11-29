@@ -142,10 +142,17 @@ docker-compose up --build
 
 ### Updating the conference research tracks
 
-If an existing PostgreSQL database still contains the previous track catalogue, deploy the updated application and run this targeted command from the `server` directory (the script is kept under the configured TypeScript source root):
+If an existing PostgreSQL database still contains the previous track catalogue, build the backend and run this targeted command from the `server` directory:
 
 ```bash
+npm run build
 npm run prisma:update-tracks -- --confirm
+```
+
+For a Docker Compose deployment, run it inside the already-built backend container:
+
+```bash
+docker compose exec backend npm run prisma:update-tracks -- --confirm
 ```
 
 This command replaces only the `Track` and `TrackTopic` records, in one transaction, using the five tracks in `src/config/seedData.ts`. It does not rerun the full seed process or modify conference dates, committee members, registration tiers, admin credentials, submissions, or payment records. The `--confirm` flag is required to prevent accidental execution.
