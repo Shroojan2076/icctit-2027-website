@@ -17,8 +17,8 @@ This repository contains the complete, production-grade full-stack web applicati
    - Multi-logo Institutional Branding Banner (`.brand-header`) with BRACT, VIT Pune, NAAC A++, and IEEE Pune Section logos.
    - Sticky Dropdown Navigation (`.navbar`) with mobile slide-over drawer and backdrop blur.
    - Live 4-box dynamic Hero Countdown widget ticking to `2026-11-25T09:00:00+05:30`.
-   - 4-metric highlight strip (Flagship 2026, 5 Tracks, Hybrid Mode, IEEE Xplore).
-   - Numbered Track Cards (`Track 01` to `Track 05`).
+   - 4-metric highlight strip (Flagship 2026, dynamically managed research tracks, Hybrid Mode, IEEE Xplore).
+   - Data-driven research track cards populated from the database, with an initial fallback catalogue for standalone mode.
 3. **Full IEEE ICBDS & ICSCSD Feature Integration**:
    - **Live In-App Registration & Tax Calculator**: Real-time breakdown of Base Fee + 9% CGST + 9% SGST + ₹2,500 Co-Author add-on + 2% Convenience Fee with Razorpay order creation and HMAC verification.
    - **Full 14-Section IEEE Registration Policy Suite**: No-Show Policy, Substitute Presenter rules, Membership/Student reclassification, Visa Support Letters, and Participant Declarations.
@@ -120,7 +120,7 @@ ADMIN_PASSWORD="Admin@ICSCSD2026"
 ```
 
 > **Note on Standalone / Fallback Mode:**
-> If PostgreSQL is not running locally, both frontend and backend seamlessly operate using the built-in zero-latency in-memory data store. All 5 tracks, committee members, and pricing services work out of the box!
+> If PostgreSQL is not running locally, both frontend and backend seamlessly operate using the built-in in-memory fallback store. The fallback includes an initial set of research tracks, committee members, and pricing data.
 
 ### 3. Run Locally
 Run both client and server concurrently:
@@ -140,27 +140,11 @@ To spin up the entire stack using Docker Compose:
 docker-compose up --build
 ```
 
-### Updating the conference research tracks
+## 6. Initial Research Track Catalogue
 
-If an existing PostgreSQL database still contains the previous track catalogue, build the backend and run this targeted command from the `server` directory:
+The five tracks below are the initial catalogue supplied for a fresh or standalone installation. The PostgreSQL database is the source of truth at runtime: administrators can add, edit, reorder, or remove tracks and topics without a fixed track-count limit. Deployments must not overwrite the database catalogue with seed data.
 
-```bash
-npm run build
-npm run prisma:update-tracks -- --confirm
-```
-
-For a Docker Compose deployment, run it inside the already-built backend container:
-
-```bash
-docker compose exec backend npm run prisma:update-tracks -- --confirm
-```
-
-This command replaces only the `Track` and `TrackTopic` records, in one transaction, using the five tracks in `src/config/seedData.ts`. It does not rerun the full seed process or modify conference dates, committee members, registration tiers, admin credentials, submissions, or payment records. The `--confirm` flag is required to prevent accidental execution.
-
----
-
-## 6. Research Tracks & Scope
-
+Initial fallback tracks:
 - **Track 01**: Artificial Intelligence, Generative AI and Agentic Technologies
 - **Track 02**: Smart Consumer Electronics, IoT and Connected Technologies
 - **Track 03**: Immersive Technologies, Human-Computer Interaction and Extended Reality
