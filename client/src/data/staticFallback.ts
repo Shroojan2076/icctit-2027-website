@@ -324,7 +324,7 @@ aboutInstitute: [
       trackNumber: 3,
       title: "Immersive Technologies, Human-Computer Interaction and Extended Reality",
       slug: "immersive-hci-xr",
-      iconName: "ShieldCheck",
+      iconName: "Glasses",
       topics: [
         { id: 9, trackId: 3, topicText: "AR/VR/MR and Spatial Computing", displayOrder: 1 },
         { id: 10, trackId: 3, topicText: "Human-Centred AI and User Experience", displayOrder: 2 },
