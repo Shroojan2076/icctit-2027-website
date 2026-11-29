@@ -11,8 +11,8 @@ interface InstitutionalHeaderProps {
 }
 
 export const InstitutionalHeader: React.FC<InstitutionalHeaderProps> = ({
-  conferenceName = 'International Conference on Smart Computing for Sustainable Development 2026',
-  shortName = 'ICSCSD-2026',
+  conferenceName = "International Conference on Consumer Technologies and Innovation Transfer",
+  shortName = 'ICCTIT 2027',
   ieeeRecordNumber = '67723',
   isbn = '979-8-3315-8953-0',
   instituteSubtitle = "Hosted by BRACT's Vishwakarma Institute of Technology, Pune (Autonomous Institute Affiliated to Savitribai Phule Pune University · NAAC 'A++' Accredited)"
@@ -20,14 +20,14 @@ export const InstitutionalHeader: React.FC<InstitutionalHeaderProps> = ({
   return (
     <header className="brand-header">
       <div className="container brand-header__grid">
-        {/* Left Logo Cluster: BRACT & VIT Pune */}
+        {/* Left Logo Cluster: VIT Pune (New header logo) */}
         <div className="brand-header__logo-left">
-          <div className="brand-header__logo-card brand-header__logo-card--dark">
-            <VitLogo className="h-14 w-auto" />
-          </div>
           <div className="brand-header__logo-card brand-header__logo-card--light">
-            <BractLogo className="h-9 w-auto" />
+            <VitLogo src="/vit-header-logo.png" className="h-14 w-auto" />
           </div>
+          {/* <div className="brand-header__logo-card brand-header__logo-card--light">
+            <BractLogo className="h-9 w-auto" />
+          </div> */}
         </div>
 
         {/* Center Title Stack */}

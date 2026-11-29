@@ -36,7 +36,7 @@ export const HomePage: React.FC = () => {
       {/* HERO (background image slot reserved via --hp-hero-bg-image in homepage.css) */}
       <div className="hp-hero">
         <div className="hp-wrap">
-          <span className="hp-pill">IEEE Conference Record #{config.ieeeRecordNumber}</span>
+          {/* <span className="hp-pill">IEEE Conference Record #{config.ieeeRecordNumber}</span> */}
           <h1>
             International Conference on <em>Consumer Technologies</em> and Innovation Transfer
           </h1>
@@ -83,11 +83,11 @@ export const HomePage: React.FC = () => {
       <div className="hp-strip">
         <div className="hp-wrap">
           <div>
-            <b>Flagship 2026</b>
+            <b>Flagship 2027</b>
             <small>Annual IEEE-sponsored event</small>
           </div>
           <div>
-            <b>{tracks.length} Tracks</b>
+            <b>5 Tracks</b> {/* change the 5 to tracks.length.. hardcoded due to data not updated */}
             <small>Research areas</small>
           </div>
           <div>
