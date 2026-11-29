@@ -185,110 +185,62 @@ export const initialImportantDates: SeedImportantDate[] = [
 export const initialTracks: SeedTrack[] = [
   {
     trackNumber: 1,
-    title: "Artificial Intelligence & Machine Learning for Sustainability",
-    slug: "ai-ml-sustainability",
+    title: "Artificial Intelligence, Generative AI and Agentic Technologies",
+    slug: "ai-generative-agentic",
     iconName: "BrainCircuit",
     topics: [
-      "AI-driven sustainable solutions",
-      "Explainable AI for decision-making",
-      "Machine learning applications in environmental monitoring",
-      "AI for predictive analytics in smart cities"
+      "Generative AI and Large Language Models",
+      "Agentic AI, RAG and Intelligent Assistants",
+      "Explainable and Responsible AI",
+      "AI-driven Consumer Applications"
     ]
   },
   {
     trackNumber: 2,
-    title: "IoT, Edge & Cloud Computing for Smart Systems",
-    slug: "iot-edge-cloud",
+    title: "Smart Consumer Electronics, IoT and Connected Technologies",
+    slug: "consumer-electronics-iot",
     iconName: "Cpu",
     topics: [
-      "IoT-enabled smart infrastructure",
-      "Edge computing for real-time applications",
-      "Cloud-based solutions for sustainability",
-      "Sensor networks and intelligent data processing"
+      "Smart Homes and Consumer IoT",
+      "Wearables and Smart Devices",
+      "Edge AI and Embedded Intelligence",
+      "Next-Generation Connected Consumer Products"
     ]
   },
   {
     trackNumber: 3,
-    title: "Blockchain & Cybersecurity for Sustainable Development",
-    slug: "blockchain-cybersecurity",
-    iconName: "ShieldCheck",
+    title: "Immersive Technologies, Human-Computer Interaction and Extended Reality",
+    slug: "immersive-hci-xr",
+    iconName: "Glasses",
     topics: [
-      "Blockchain applications in green energy & supply chains",
-      "Cybersecurity challenges in smart systems",
-      "Decentralized finance (DeFi) and sustainability",
-      "Secure communication protocols for IoT"
+      "AR/VR/MR and Spatial Computing",
+      "Human-Centred AI and User Experience",
+      "Intelligent Interfaces and Multimodal Interaction",
+      "Accessibility and Assistive Technologies"
     ]
   },
   {
     trackNumber: 4,
-    title: "Sustainable Smart Cities & Infrastructure",
-    slug: "smart-cities-infrastructure",
+    title: "Sustainable Engineering and Smart Manufacturing",
+    slug: "sustainable-engineering-manufacturing",
     iconName: "Building2",
     topics: [
-      "Intelligent transportation systems",
-      "Smart grids and energy-efficient technologies",
-      "Green buildings and urban development",
-      "GIS and remote sensing for smart city planning"
+      "Industry 4.0 and Industry 5.0",
+      "Digital Twins and Predictive Maintenance",
+      "Green Manufacturing and Circular Economy",
+      "Renewable Energy and Sustainable Engineering"
     ]
   },
   {
     trackNumber: 5,
-    title: "Sustainable Healthcare & Biomedical Innovations",
-    slug: "healthcare-biomedical",
-    iconName: "HeartPulse",
+    title: "Emerging Consumer Technologies, Cybersecurity and Technology Commercialization",
+    slug: "consumer-tech-cybersecurity-commercialization",
+    iconName: "ShieldCheck",
     topics: [
-      "AI and IoT in healthcare",
-      "Smart medical devices and remote monitoring",
-      "Personalized medicine and digital health",
-      "Sustainable biomedical waste management"
-    ]
-  },
-  {
-    trackNumber: 6,
-    title: "Renewable Energy & Smart Grid Technologies",
-    slug: "renewable-energy-smart-grid",
-    iconName: "Zap",
-    topics: [
-      "Smart grids and energy optimization",
-      "AI-driven energy forecasting",
-      "Sustainable battery technologies",
-      "Integration of renewable energy sources"
-    ]
-  },
-  {
-    trackNumber: 7,
-    title: "Data Science & Big Data Analytics for Sustainability",
-    slug: "data-science-big-data",
-    iconName: "Database",
-    topics: [
-      "Sustainable data centers and storage",
-      "Big data analytics for environmental monitoring",
-      "Predictive modeling for disaster management",
-      "Real-time analytics for smart applications"
-    ]
-  },
-  {
-    trackNumber: 8,
-    title: "Robotics & Automation for Sustainable Industries",
-    slug: "robotics-automation",
-    iconName: "Bot",
-    topics: [
-      "AI-powered industrial automation",
-      "Robotics for waste management",
-      "Sustainable manufacturing using automation",
-      "Human-robot collaboration for green production"
-    ]
-  },
-  {
-    trackNumber: 9,
-    title: "Communication & Networking for Smart Systems",
-    slug: "communication-networking",
-    iconName: "Radio",
-    topics: [
-      "6G and beyond for sustainable connectivity",
-      "Low-power communication protocols",
-      "Smart vehicular networks",
-      "Satellite-based communication for sustainability"
+      "Blockchain and Decentralized Technologies",
+      "Cybersecurity, Privacy and Trustworthy Computing",
+      "Sustainable Consumer Technologies",
+      "Technology Transfer, Innovation and Commercialization"
     ]
   }
 ];

@@ -296,118 +296,66 @@ aboutInstitute: [
     {
       id: 1,
       trackNumber: 1,
-      title: "Artificial Intelligence & Machine Learning for Sustainability",
-      slug: "ai-ml-sustainability",
+      title: "Artificial Intelligence, Generative AI and Agentic Technologies",
+      slug: "ai-generative-agentic",
       iconName: "BrainCircuit",
       topics: [
-        { id: 1, trackId: 1, topicText: "AI-driven sustainable solutions", displayOrder: 1 },
-        { id: 2, trackId: 1, topicText: "Explainable AI for decision-making", displayOrder: 2 },
-        { id: 3, trackId: 1, topicText: "Machine learning applications in environmental monitoring", displayOrder: 3 },
-        { id: 4, trackId: 1, topicText: "AI for predictive analytics in smart cities", displayOrder: 4 }
+        { id: 1, trackId: 1, topicText: "Generative AI and Large Language Models", displayOrder: 1 },
+        { id: 2, trackId: 1, topicText: "Agentic AI, RAG and Intelligent Assistants", displayOrder: 2 },
+        { id: 3, trackId: 1, topicText: "Explainable and Responsible AI", displayOrder: 3 },
+        { id: 4, trackId: 1, topicText: "AI-driven Consumer Applications", displayOrder: 4 }
       ]
     },
     {
       id: 2,
       trackNumber: 2,
-      title: "IoT, Edge & Cloud Computing for Smart Systems",
-      slug: "iot-edge-cloud",
+      title: "Smart Consumer Electronics, IoT and Connected Technologies",
+      slug: "consumer-electronics-iot",
       iconName: "Cpu",
       topics: [
-        { id: 5, trackId: 2, topicText: "IoT-enabled smart infrastructure", displayOrder: 1 },
-        { id: 6, trackId: 2, topicText: "Edge computing for real-time applications", displayOrder: 2 },
-        { id: 7, trackId: 2, topicText: "Cloud-based solutions for sustainability", displayOrder: 3 },
-        { id: 8, trackId: 2, topicText: "Sensor networks and intelligent data processing", displayOrder: 4 }
+        { id: 5, trackId: 2, topicText: "Smart Homes and Consumer IoT", displayOrder: 1 },
+        { id: 6, trackId: 2, topicText: "Wearables and Smart Devices", displayOrder: 2 },
+        { id: 7, trackId: 2, topicText: "Edge AI and Embedded Intelligence", displayOrder: 3 },
+        { id: 8, trackId: 2, topicText: "Next-Generation Connected Consumer Products", displayOrder: 4 }
       ]
     },
     {
       id: 3,
       trackNumber: 3,
-      title: "Blockchain & Cybersecurity for Sustainable Development",
-      slug: "blockchain-cybersecurity",
-      iconName: "ShieldCheck",
+      title: "Immersive Technologies, Human-Computer Interaction and Extended Reality",
+      slug: "immersive-hci-xr",
+      iconName: "Glasses",
       topics: [
-        { id: 9, trackId: 3, topicText: "Blockchain applications in green energy & supply chains", displayOrder: 1 },
-        { id: 10, trackId: 3, topicText: "Cybersecurity challenges in smart systems", displayOrder: 2 },
-        { id: 11, trackId: 3, topicText: "Decentralized finance (DeFi) and sustainability", displayOrder: 3 },
-        { id: 12, trackId: 3, topicText: "Secure communication protocols for IoT", displayOrder: 4 }
+        { id: 9, trackId: 3, topicText: "AR/VR/MR and Spatial Computing", displayOrder: 1 },
+        { id: 10, trackId: 3, topicText: "Human-Centred AI and User Experience", displayOrder: 2 },
+        { id: 11, trackId: 3, topicText: "Intelligent Interfaces and Multimodal Interaction", displayOrder: 3 },
+        { id: 12, trackId: 3, topicText: "Accessibility and Assistive Technologies", displayOrder: 4 }
       ]
     },
     {
       id: 4,
       trackNumber: 4,
-      title: "Sustainable Smart Cities & Infrastructure",
-      slug: "smart-cities-infrastructure",
+      title: "Sustainable Engineering and Smart Manufacturing",
+      slug: "sustainable-engineering-manufacturing",
       iconName: "Building2",
       topics: [
-        { id: 13, trackId: 4, topicText: "Intelligent transportation systems", displayOrder: 1 },
-        { id: 14, trackId: 4, topicText: "Smart grids and energy-efficient technologies", displayOrder: 2 },
-        { id: 15, trackId: 4, topicText: "Green buildings and urban development", displayOrder: 3 },
-        { id: 16, trackId: 4, topicText: "GIS and remote sensing for smart city planning", displayOrder: 4 }
+        { id: 13, trackId: 4, topicText: "Industry 4.0 and Industry 5.0", displayOrder: 1 },
+        { id: 14, trackId: 4, topicText: "Digital Twins and Predictive Maintenance", displayOrder: 2 },
+        { id: 15, trackId: 4, topicText: "Green Manufacturing and Circular Economy", displayOrder: 3 },
+        { id: 16, trackId: 4, topicText: "Renewable Energy and Sustainable Engineering", displayOrder: 4 }
       ]
     },
     {
       id: 5,
       trackNumber: 5,
-      title: "Sustainable Healthcare & Biomedical Innovations",
-      slug: "healthcare-biomedical",
-      iconName: "HeartPulse",
+      title: "Emerging Consumer Technologies, Cybersecurity and Technology Commercialization",
+      slug: "consumer-tech-cybersecurity-commercialization",
+      iconName: "ShieldCheck",
       topics: [
-        { id: 17, trackId: 5, topicText: "AI and IoT in healthcare", displayOrder: 1 },
-        { id: 18, trackId: 5, topicText: "Smart medical devices and remote monitoring", displayOrder: 2 },
-        { id: 19, trackId: 5, topicText: "Personalized medicine and digital health", displayOrder: 3 },
-        { id: 20, trackId: 5, topicText: "Sustainable biomedical waste management", displayOrder: 4 }
-      ]
-    },
-    {
-      id: 6,
-      trackNumber: 6,
-      title: "Renewable Energy & Smart Grid Technologies",
-      slug: "renewable-energy-smart-grid",
-      iconName: "Zap",
-      topics: [
-        { id: 21, trackId: 6, topicText: "Smart grids and energy optimization", displayOrder: 1 },
-        { id: 22, trackId: 6, topicText: "AI-driven energy forecasting", displayOrder: 2 },
-        { id: 23, trackId: 6, topicText: "Sustainable battery technologies", displayOrder: 3 },
-        { id: 24, trackId: 6, topicText: "Integration of renewable energy sources", displayOrder: 4 }
-      ]
-    },
-    {
-      id: 7,
-      trackNumber: 7,
-      title: "Data Science & Big Data Analytics for Sustainability",
-      slug: "data-science-big-data",
-      iconName: "Database",
-      topics: [
-        { id: 25, trackId: 7, topicText: "Sustainable data centers and storage", displayOrder: 1 },
-        { id: 26, trackId: 7, topicText: "Big data analytics for environmental monitoring", displayOrder: 2 },
-        { id: 27, trackId: 7, topicText: "Predictive modeling for disaster management", displayOrder: 3 },
-        { id: 28, trackId: 7, topicText: "Real-time analytics for smart applications", displayOrder: 4 }
-      ]
-    },
-    {
-      id: 8,
-      trackNumber: 8,
-      title: "Robotics & Automation for Sustainable Industries",
-      slug: "robotics-automation",
-      iconName: "Bot",
-      topics: [
-        { id: 29, trackId: 8, topicText: "AI-powered industrial automation", displayOrder: 1 },
-        { id: 30, trackId: 8, topicText: "Robotics for waste management", displayOrder: 2 },
-        { id: 31, trackId: 8, topicText: "Sustainable manufacturing using automation", displayOrder: 3 },
-        { id: 32, trackId: 8, topicText: "Human-robot collaboration for green production", displayOrder: 4 }
-      ]
-    },
-    {
-      id: 9,
-      trackNumber: 9,
-      title: "Communication & Networking for Smart Systems",
-      slug: "communication-networking",
-      iconName: "Radio",
-      topics: [
-        { id: 33, trackId: 9, topicText: "6G and beyond for sustainable connectivity", displayOrder: 1 },
-        { id: 34, trackId: 9, topicText: "Low-power communication protocols", displayOrder: 2 },
-        { id: 35, trackId: 9, topicText: "Smart vehicular networks", displayOrder: 3 },
-        { id: 36, trackId: 9, topicText: "Satellite-based communication for sustainability", displayOrder: 4 }
+        { id: 17, trackId: 5, topicText: "Blockchain and Decentralized Technologies", displayOrder: 1 },
+        { id: 18, trackId: 5, topicText: "Cybersecurity, Privacy and Trustworthy Computing", displayOrder: 2 },
+        { id: 19, trackId: 5, topicText: "Sustainable Consumer Technologies", displayOrder: 3 },
+        { id: 20, trackId: 5, topicText: "Technology Transfer, Innovation and Commercialization", displayOrder: 4 }
       ]
     }
   ],
