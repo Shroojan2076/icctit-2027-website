@@ -142,7 +142,7 @@ docker-compose up --build
 
 ### Updating the conference research tracks
 
-If an existing PostgreSQL database still contains the previous track catalogue, deploy the updated application and run this targeted command from the `server` directory:
+If an existing PostgreSQL database still contains the previous track catalogue, deploy the updated application and run this targeted command from the `server` directory (the script is kept under the configured TypeScript source root):
 
 ```bash
 npm run prisma:update-tracks -- --confirm
