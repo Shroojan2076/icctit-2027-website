@@ -87,7 +87,7 @@ export const HomePage: React.FC = () => {
             <small>Annual IEEE-sponsored event</small>
           </div>
           <div>
-            <b>5 Tracks</b> {/* change the 5 to tracks.length.. hardcoded due to data not updated */}
+            <b>{tracks.length} Tracks</b>
             <small>Research areas</small>
           </div>
           <div>
