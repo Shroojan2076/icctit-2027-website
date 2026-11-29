@@ -140,6 +140,16 @@ To spin up the entire stack using Docker Compose:
 docker-compose up --build
 ```
 
+### Updating the conference research tracks
+
+If an existing PostgreSQL database still contains the previous track catalogue, deploy the updated application and run this targeted command from the `server` directory:
+
+```bash
+npm run prisma:update-tracks -- --confirm
+```
+
+This command replaces only the `Track` and `TrackTopic` records, in one transaction, using the five tracks in `src/config/seedData.ts`. It does not rerun the full seed process or modify conference dates, committee members, registration tiers, admin credentials, submissions, or payment records. The `--confirm` flag is required to prevent accidental execution.
+
 ---
 
 ## 6. Research Tracks & Scope
