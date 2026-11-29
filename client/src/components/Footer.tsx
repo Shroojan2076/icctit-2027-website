@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* 3-Column Footer Grid */}
+        {/* Footer Grid (Quick links removed, 2 columns arranged compactly) */}
         <div className="footer-grid">
           {/* Column 1: Conference Overview */}
           <div className="footer-col">
@@ -53,10 +53,10 @@ export const Footer: React.FC = () => {
             </p>
             <div
               style={{
-                display: 'inline-flex',
-                flexDirection: 'column',
-                gap: '4px',
-                padding: '10px 14px',
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '6px 17px',
+                padding: '8px 12px',
                 backgroundColor: 'rgba(255, 255, 255, 0.04)',
                 borderRadius: 'var(--radius-sm)',
                 border: '1px solid rgba(255, 255, 255, 0.08)',
@@ -71,8 +71,8 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div className="footer-col">
+          {/* Column 2: Quick Links (Commented out as requested) */}
+          {/* <div className="footer-col">
             <h3>Quick Links</h3>
             <div className="footer-links">
               <Link to="/call-for-papers" className="footer-link">
@@ -100,32 +100,33 @@ export const Footer: React.FC = () => {
                 › Admin Portal (CMS)
               </Link>
             </div>
-          </div>
+          </div> */}
 
-          {/* Column 3: Host Institute & Secretariat */}
+          {/* Column 2 (formerly Column 3): Host Institute & Secretariat */}
           <div className="footer-col">
             <h3>Host Institute & Secretariat</h3>
-            <p style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+            <p style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', margin: '0 0 var(--space-2)' }}>
               <MapPin size={18} style={{ color: 'var(--color-accent-gold)', flexShrink: 0, marginTop: '2px' }} />
               <span>
                 <strong>BRACT's Vishwakarma Institute of Technology (VIT)</strong><br />
-                666, Upper Indiranagar, Bibwewadi,<br />
-                Pune, Maharashtra – 411037, India
+                666, Upper Indiranagar, Bibwewadi, Pune, Maharashtra – 411037, India
               </span>
             </p>
-            <p style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-              <Mail size={16} style={{ color: 'var(--color-accent-gold)', flexShrink: 0 }} />
-              <a href={`mailto:${config.contactEmail}`} style={{ color: 'var(--color-border-strong)' }}>
-                {config.contactEmail}
-              </a>
-            </p>
-            <p style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-              <ExternalLink size={16} style={{ color: 'var(--color-accent-gold)', flexShrink: 0 }} />
-              <a href="https://www.vit.edu" target="_blank" rel="noreferrer" style={{ color: 'var(--color-border-strong)' }}>
-                www.vit.edu
-              </a>
-            </p>
-            <div style={{ marginTop: '12px', fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 19px', alignItems: 'center', margin: '0 0 var(--space-2)' }}>
+              <span style={{ display: 'inline-flex', gap: '6px', alignItems: 'center' }}>
+                <Mail size={16} style={{ color: 'var(--color-accent-gold)', flexShrink: 0 }} />
+                <a href={`mailto:${config.contactEmail}`} style={{ color: 'var(--color-border-strong)' }}>
+                  {config.contactEmail}
+                </a>
+              </span>
+              <span style={{ display: 'inline-flex', gap: '6px', alignItems: 'center' }}>
+                <ExternalLink size={16} style={{ color: 'var(--color-accent-gold)', flexShrink: 0 }} />
+                <a href="https://www.vit.edu" target="_blank" rel="noreferrer" style={{ color: 'var(--color-border-strong)' }}>
+                  www.vit.edu
+                </a>
+              </span>
+            </div>
+            <div style={{ marginTop: '8px', fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>
               Acknowledge: {config.cmtAcknowledgment}
             </div>
           </div>

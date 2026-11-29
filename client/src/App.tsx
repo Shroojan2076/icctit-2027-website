@@ -63,13 +63,13 @@ const AppContent: React.FC = () => {
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--color-bg-secondary)', color: 'var(--color-text-primary)' }}>
       <ScrollToTop />
 
-      {/* 1. Top Utility Strip */}
-      <TopBar
+      {/* 1. Top Utility Strip (Commented out as requested) */}
+      {/* <TopBar
         ieeeRecordNumber={config.ieeeRecordNumber}
         isbn={config.isbn}
         datesText={`${config.conferenceDatesText} · VIT, Pune`}
         contactEmail={config.contactEmail}
-      />
+      /> */}
 
       {/* 2. Institutional Branding Banner */}
       <InstitutionalHeader

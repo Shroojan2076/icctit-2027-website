@@ -50,6 +50,7 @@ export const BractLogo: React.FC<LogoProps> = ({
 };
 
 export const VitLogo: React.FC<LogoProps> = ({
+  src = '/vit-logo.png',
   className = 'h-14 w-auto',
   style,
   alt = 'Vishwakarma Institute of Technology, Pune',
@@ -58,7 +59,7 @@ export const VitLogo: React.FC<LogoProps> = ({
   const twStyle = parseTailwindHeight(className);
   return (
     <img
-      src="/vit-logo.png"
+      src={src}
       alt={alt}
       className={className}
       style={{

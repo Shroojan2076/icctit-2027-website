@@ -13,13 +13,13 @@ interface HeaderBannerProps {
 }
 
 export const HeaderBanner: React.FC<HeaderBannerProps> = ({
-  conferenceName = "International Conference on Smart Computing for Sustainable Development",
-  shortName = "ICSCSD 2026",
+  conferenceName = "International Conference on Consumer Technologies and Innovation Transfer",
+  shortName = "ICCTIT 2027",
   ieeeRecordNumber = "67723",
   isbn = "979-8-3315-8953-0",
   instituteName = "Vishwakarma Institute of Technology, Pune",
   instituteSubtitle = "(Autonomous Institute affiliated to Savitribai Phule Pune University)",
-  conferenceDatesText = "25th to 27th November 2026"
+  conferenceDatesText = "29th to 31st July 2027"
 }) => {
   return (
     <header className="w-full bg-gradient-to-b from-white via-slate-50 to-slate-100/90 border-b border-slate-200">
