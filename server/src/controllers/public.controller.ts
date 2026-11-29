@@ -32,7 +32,7 @@ export const getBootstrap = async (req: Request, res: Response) => {
       data: {
         config: config || FallbackStore.config,
         dates: dates.length > 0 ? dates : FallbackStore.importantDates,
-        tracks: tracks.length > 0 ? tracks : FallbackStore.tracks,
+        tracks,
         committee: committee.length > 0 ? committee : FallbackStore.committeeMembers,
         registrationTiers: registrationTiers.length > 0 ? registrationTiers : FallbackStore.registrationTiers,
         hotels: hotels.length > 0 ? hotels : FallbackStore.hotels,
