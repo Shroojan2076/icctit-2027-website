@@ -57,11 +57,8 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
                 <Link to="/#about-conference" className="navbar__dropdown-link">
                   About Conference
                 </Link>
-                <Link to="/call-for-papers" className="navbar__dropdown-link">
-                  Call for Papers
-                </Link>
                 <Link to="/tracks" className="navbar__dropdown-link">
-                  Research Tracks (9 Tracks)
+                  Research Tracks (5 Tracks)
                 </Link>
                 <Link to="/#important-dates" className="navbar__dropdown-link">
                   Important Dates
@@ -133,16 +130,10 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
 
           {/* Right Action: Register CTA Button */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <a
-              href="https://cmt3.research.microsoft.com/ICSCSD2026"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="navbar__cta-btn"
-            >
-
-              <span>Submit Manuscript</span>
+            <Link to="/call-for-papers" className="navbar__cta-btn">
+              <span>Call for Papers</span>
               <ArrowRight size={13} />
-            </a>
+            </Link>
 
             {/* Mobile Hamburger Button */}
             <button
@@ -203,7 +194,7 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
             Call for Papers
           </Link>
           <Link to="/tracks" className="mobile-drawer__link" onClick={closeMobile}>
-            9 Research Tracks
+            5 Research Tracks
           </Link>
           <Link to="/publication" className="mobile-drawer__link" onClick={closeMobile}>
             Publication & Indexing (IEEE Xplore)

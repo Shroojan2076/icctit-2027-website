@@ -17,8 +17,8 @@ This repository contains the complete, production-grade full-stack web applicati
    - Multi-logo Institutional Branding Banner (`.brand-header`) with BRACT, VIT Pune, NAAC A++, and IEEE Pune Section logos.
    - Sticky Dropdown Navigation (`.navbar`) with mobile slide-over drawer and backdrop blur.
    - Live 4-box dynamic Hero Countdown widget ticking to `2026-11-25T09:00:00+05:30`.
-   - 4-metric highlight strip (Flagship 2026, 9 Tracks, Hybrid Mode, IEEE Xplore).
-   - Numbered Track Cards (`Track 01` to `Track 09`).
+   - 4-metric highlight strip (Flagship 2026, 5 Tracks, Hybrid Mode, IEEE Xplore).
+   - Numbered Track Cards (`Track 01` to `Track 05`).
 3. **Full IEEE ICBDS & ICSCSD Feature Integration**:
    - **Live In-App Registration & Tax Calculator**: Real-time breakdown of Base Fee + 9% CGST + 9% SGST + ₹2,500 Co-Author add-on + 2% Convenience Fee with Razorpay order creation and HMAC verification.
    - **Full 14-Section IEEE Registration Policy Suite**: No-Show Policy, Substitute Presenter rules, Membership/Student reclassification, Visa Support Letters, and Participant Declarations.
@@ -120,7 +120,7 @@ ADMIN_PASSWORD="Admin@ICSCSD2026"
 ```
 
 > **Note on Standalone / Fallback Mode:**
-> If PostgreSQL is not running locally, both frontend and backend seamlessly operate using the built-in zero-latency in-memory data store. All 9 tracks, committee members, and pricing services work out of the box!
+> If PostgreSQL is not running locally, both frontend and backend seamlessly operate using the built-in zero-latency in-memory data store. All 5 tracks, committee members, and pricing services work out of the box!
 
 ### 3. Run Locally
 Run both client and server concurrently:
@@ -144,15 +144,11 @@ docker-compose up --build
 
 ## 6. Research Tracks & Scope
 
-- **Track 01**: Artificial Intelligence & Machine Learning for Sustainability
-- **Track 02**: IoT, Edge & Cloud Computing for Smart Systems
-- **Track 03**: Blockchain & Cybersecurity for Sustainable Development
-- **Track 04**: Sustainable Smart Cities & Infrastructure
-- **Track 05**: Sustainable Healthcare & Biomedical Innovations
-- **Track 06**: Renewable Energy & Smart Grid Technologies
-- **Track 07**: Data Science & Big Data Analytics for Sustainability
-- **Track 08**: Robotics & Automation for Sustainable Industries
-- **Track 09**: Communication & Networking for Smart Systems
+- **Track 01**: Artificial Intelligence, Generative AI and Agentic Technologies
+- **Track 02**: Smart Consumer Electronics, IoT and Connected Technologies
+- **Track 03**: Immersive Technologies, Human-Computer Interaction and Extended Reality
+- **Track 04**: Sustainable Engineering and Smart Manufacturing
+- **Track 05**: Emerging Consumer Technologies, Cybersecurity and Technology Commercialization
 
 ---
 

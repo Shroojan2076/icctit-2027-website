@@ -325,7 +325,7 @@ export const AdminDashboardPage: React.FC = () => {
             <div style={{ fontSize: 'var(--text-2xl)', fontWeight: 800, color: 'var(--color-ieee-blue)', fontFamily: 'var(--font-mono)', marginBlock: '4px' }}>
               {bootstrapData.tracks.length}
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>36 Topics across 9 Tracks</div>
+            <div style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>20 Topics across 5 Tracks</div>
           </div>
 
           <div className="card" style={{ padding: 'var(--space-4)' }}>

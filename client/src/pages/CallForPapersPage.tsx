@@ -41,7 +41,7 @@ export const CallForPapersPage: React.FC = () => {
             Call For Papers & Research Tracks
           </h1>
           <p style={{ color: 'var(--color-border-subtle)', maxWidth: '800px', fontSize: 'var(--text-base)' }}>
-            We invite original, unpublished research papers across 9 cutting-edge technical tracks. Accepted and presented papers will be submitted for inclusion into IEEE Xplore subject to meeting IEEE scope and quality requirements.
+            We invite original, unpublished research papers across 5 cutting-edge technical tracks. Accepted and presented papers will be submitted for inclusion into IEEE Xplore subject to meeting IEEE scope and quality requirements.
           </p>
 
           <div style={{ marginTop: '8px' }}>
@@ -65,7 +65,7 @@ export const CallForPapersPage: React.FC = () => {
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
             <div>
               <h2 style={{ fontSize: 'var(--text-xl)', color: 'var(--color-navy-950)', marginBottom: '4px' }}>
-                Explore 9 Research Tracks & 36 Sub-Topics
+                Explore 5 Research Tracks & 20 Sub-Topics
               </h2>
               <p style={{
                 fontSize: 'var(--text-xs)',
@@ -90,7 +90,7 @@ export const CallForPapersPage: React.FC = () => {
           </div>
         </div>
 
-        {/* 9 Tracks Grid */}
+        {/* 5 Tracks Grid */}
         <div className="grid-3" style={{ marginBottom: 'var(--space-12)' }}>
           {filteredTracks.map(track => (
             <div key={track.id} className="track-card">
