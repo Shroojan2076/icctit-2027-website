@@ -211,7 +211,7 @@ export const initialTracks: SeedTrack[] = [
     trackNumber: 3,
     title: "Immersive Technologies, Human-Computer Interaction and Extended Reality",
     slug: "immersive-hci-xr",
-    iconName: "ShieldCheck",
+    iconName: "Glasses",
     topics: [
       "AR/VR/MR and Spatial Computing",
       "Human-Centred AI and User Experience",
