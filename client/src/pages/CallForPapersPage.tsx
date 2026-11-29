@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Send, Search, ExternalLink, Cpu, BrainCircuit, ShieldCheck, Building2, HeartPulse, Zap, Database, Bot, Radio, CheckCircle, FileText } from 'lucide-react';
+import { Send, Search, ExternalLink, FileText } from 'lucide-react';
 import { useBootstrap } from '../api/client';
 
 export const CallForPapersPage: React.FC = () => {
@@ -7,21 +7,6 @@ export const CallForPapersPage: React.FC = () => {
   const config = data.config;
   const tracks = data.tracks;
   const [searchTerm, setSearchTerm] = useState('');
-
-  const getTrackIcon = (trackNumber: number) => {
-    switch (trackNumber) {
-      case 1: return <BrainCircuit size={22} style={{ color: 'var(--color-ieee-blue)' }} />;
-      case 2: return <Cpu size={22} style={{ color: 'var(--color-ieee-blue)' }} />;
-      case 3: return <ShieldCheck size={22} style={{ color: 'var(--color-accent-gold)' }} />;
-      case 4: return <Building2 size={22} style={{ color: 'var(--color-emerald-600)' }} />;
-      case 5: return <HeartPulse size={22} style={{ color: 'var(--color-crimson-600)' }} />;
-      case 6: return <Zap size={22} style={{ color: 'var(--color-accent-gold)' }} />;
-      case 7: return <Database size={22} style={{ color: 'var(--color-ieee-blue)' }} />;
-      case 8: return <Bot size={22} style={{ color: 'var(--color-ieee-blue)' }} />;
-      case 9: return <Radio size={22} style={{ color: 'var(--color-emerald-600)' }} />;
-      default: return <Cpu size={22} style={{ color: 'var(--color-ieee-blue)' }} />;
-    }
-  };
 
   const filteredTracks = useMemo(() => {
     if (!searchTerm.trim()) return tracks;
@@ -72,7 +57,7 @@ export const CallForPapersPage: React.FC = () => {
                 color: 'var(--color-text-secondary)',
                 fontWeight: 700,
               }}>
-                Filter research domains or search for key technologies like AI, 6G, IoT, smart grid, or biomedical robotics.
+                Search the five conference tracks using terms such as Generative AI, Agentic AI, Smart Homes, Wearables, Extended Reality, Digital Twins, or Cybersecurity.
               </p>
             </div>
 
