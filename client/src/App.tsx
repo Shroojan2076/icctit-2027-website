@@ -20,6 +20,7 @@ import { SpeakersPage } from './pages/SpeakersPage';
 import { CommitteePage } from './pages/CommitteePage';
 import { AdvisoryBoardPage } from './pages/AdvisoryBoardPage';
 import { AuthorGuidelinesPage } from './pages/AuthorGuidelinesPage';
+import { SubmissionPage } from './pages/SubmissionPage';
 import { CameraReadyPage } from './pages/CameraReadyPage';
 import { RegistrationPage } from './pages/RegistrationPage';
 import { AccommodationPage } from './pages/AccommodationPage';
@@ -96,6 +97,7 @@ const AppContent: React.FC = () => {
           <Route path="/speakers" element={<SpeakersPage />} />
           <Route path="/committee" element={<CommitteePage />} />
           <Route path="/advisory-board" element={<AdvisoryBoardPage />} />
+          <Route path="/submission" element={<SubmissionPage />} />
           <Route path="/author-guidelines" element={<AuthorGuidelinesPage />} />
           <Route path="/camera-ready-submission" element={<CameraReadyPage />} />
           <Route path="/registration" element={<RegistrationPage />} />
