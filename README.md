@@ -144,6 +144,13 @@ docker-compose up --build
 
 The five tracks below are the initial catalogue supplied for a fresh or standalone installation. The PostgreSQL database is the source of truth at runtime: administrators can add, edit, reorder, or remove tracks and topics without a fixed track-count limit. Deployments must not overwrite the database catalogue with seed data.
 
+Initial fallback tracks:
+- **Track 01**: Artificial Intelligence, Generative AI and Agentic Technologies
+- **Track 02**: Smart Consumer Electronics, IoT and Connected Technologies
+- **Track 03**: Immersive Technologies, Human-Computer Interaction and Extended Reality
+- **Track 04**: Sustainable Engineering and Smart Manufacturing
+- **Track 05**: Emerging Consumer Technologies, Cybersecurity and Technology Commercialization
+
 ---
 
 ## 7. Submission & Review System
