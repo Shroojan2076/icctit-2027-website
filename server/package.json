@@ -10,7 +10,7 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev --name init",
     "prisma:seed": "ts-node prisma/seed.ts",
-    "prisma:update-tracks": "ts-node prisma/update-tracks.ts"
+    "prisma:update-tracks": "ts-node src/scripts/update-tracks.ts"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"
