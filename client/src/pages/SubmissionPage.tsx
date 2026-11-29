@@ -39,7 +39,7 @@ export const SubmissionPage: React.FC = () => {
 
   const cmtUrl = config.cmtSubmissionUrl || config.cmtGuidelinesUrl;
   const activeDates = [...(data.dates || [])]
-    .filter((date) => date.isActive)
+    .filter((date) => date.isActive && date.category !== 'CONFERENCE')
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
   return (
@@ -87,7 +87,7 @@ export const SubmissionPage: React.FC = () => {
             </div>
             <div className="info-card">
               <div className="info-icon">📍</div>
-              <h3>Conference Venue</h3>
+              <h3>Host Institution</h3>
               <p>{config.instituteName || 'Please refer to the conference website for venue information.'}</p>
             </div>
             <div className="info-card">
