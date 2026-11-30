@@ -24,8 +24,8 @@ export const CallForPapersPage: React.FC = () => {
             Researchers, academicians and industry professionals are invited to submit original, unpublished research that advances consumer technologies and translates innovative ideas into practical impact.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '4px' }}>
-            <a href={config.cmtSubmissionUrl} target="_blank" rel="noreferrer" className="btn btn--gold">
-              <Send size={15} /> Submit Manuscript <ExternalLink size={13} />
+            <a href={config.cmtSubmissionUrl || "/author-guidelines"} target="_blank" rel="noreferrer" className="btn btn--gold">
+              <Send size={15} /> Submission Details <ExternalLink size={13} />
             </a>
             <Link to="/tracks" className="btn btn--outline">
               Explore Research Tracks <ArrowRight size={15} />
