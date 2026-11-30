@@ -65,28 +65,26 @@ export interface SeedRegistrationTier {
 export const initialConferenceConfig: SeedConfig = {
   conferenceName: "International Conference on Consumer Technologies and Innovation Transfer",
   shortName: "ICCTIT 2027",
-  ieeeRecordNumber: "67723",
-  isbn: "979-8-3315-8953-0",
+  ieeeRecordNumber: "",
+  isbn: "",
   instituteName: "Vishwakarma Institute of Technology, Pune",
   instituteSubtitle: "(Autonomous Institute affiliated to Savitribai Phule Pune University)",
   conferenceDatesText: "29th to 31st July 2027",
-  startDate: "2026-11-25T09:00:00.000Z",
-  endDate: "2026-11-27T18:00:00.000Z",
-  cmtSubmissionUrl: "https://cmt3.research.microsoft.com/ICCTIT2026",
-  cmtGuidelinesUrl: "https://cmt3.research.microsoft.com/ICCTIT2026",
+  startDate: "2027-07-29T09:00:00.000Z",
+  endDate: "2027-07-31T18:00:00.000Z",
+  cmtSubmissionUrl: "",
+  cmtGuidelinesUrl: "",
   authorGuidelinesUrl: "https://www.ieee.org/conferences/publishing/templates.html",
   contactEmail: "vit@gmail.com",
-  tutorialFormUrl: "https://tinyurl.com/icscsdcallfortutorial",
-  specialSessionUrl: "https://tinyurl.com/icscsdcallforspecialsession",
-  reviewerFormUrl: "https://tinyurl.com/icscsdcallforreviewer",
+  tutorialFormUrl: "",
+  specialSessionUrl: "",
+  reviewerFormUrl: "",
   vierpStudentUrl: "https://learner.vierp.in",
   vierpExternalUrl: "https://learner.vierp.in/events",
   aboutConference: [
-    "The International Conference on Smart Computing for Sustainable Development (ICSCSD) is a global platform dedicated to advancing research and innovation in the field of smart computing with a focus on sustainability. The conference aims to bring together researchers, academicians, industry experts, and policymakers to discuss cutting-edge technologies and their role in addressing environmental, societal, and industrial challenges.",
-    "With rapid advancements in artificial intelligence, data science, the Internet of Things (IoT), and next-generation communication systems, there is a growing need to develop intelligent, efficient, and sustainable solutions. ICSCSD provides a collaborative space for sharing knowledge, exploring emerging trends, and fostering interdisciplinary research to drive sustainable development across various domains.",
-    "This conference will feature keynote speeches, technical paper presentations, panel discussions, and workshops led by experts from academia and industry. Attendees will gain insights into novel computing methodologies, smart infrastructure development, sustainable industrial automation, and the application of intelligent systems in healthcare, energy, and urban planning.",
-    "ICSCSD invites high-quality research contributions that push the boundaries of smart computing technologies for sustainability. Participants will have the opportunity to network with leading professionals, exchange ideas, and explore collaborative research opportunities.",
-    "We look forward to welcoming you to ICSCSD, where innovation meets sustainability for a smarter and greener future."
+    "ICCTIT 2027 — the International Conference on Consumer Technologies and Innovation Transfer — brings together researchers, academicians, engineers, entrepreneurs, and industry professionals to advance consumer technologies and translate engineering innovation into real-world impact.",
+    "Theme: Technology Transfer for Consumer Satisfaction: Bridging Engineering Innovation and Real-World Impact.",
+    "The conference takes place from 29–31 July 2027 at Vishwakarma Institute of Technology, Pune, and welcomes research across artificial intelligence and agentic technologies; smart consumer electronics, IoT and connected technologies; immersive technologies, human-computer interaction and extended reality; sustainable engineering and smart manufacturing; and emerging consumer technologies, cybersecurity and technology commercialization."
   ],
   aboutInstitute: [
     "Vishwakarma Institute of Technology (VIT), Pune, established in 1983, is a premier autonomous institute that has consistently been at the forefront of technical education in India. Affiliated permanently to Savitribai Phule Pune University, VIT has built a reputation for academic excellence, industry-oriented learning, and cutting-edge research. The institute has been accredited with an 'A++' Grade by the National Assessment and Accreditation Council (NAAC) and all its programs are accredited by the National Board of Accreditation (NBA), reinforcing its commitment to delivering high-quality education.",
@@ -100,84 +98,12 @@ export const initialConferenceConfig: SeedConfig = {
 
 export const initialImportantDates: SeedImportantDate[] = [
   {
-    label: "Submission (Hard) Deadline",
-    dateText: "30th August 2026",
-    isoDate: "2026-08-30T23:59:59.000Z",
-    extendedText: null,
-    category: "PAPER",
-    displayOrder: 1,
-    isActive: true
-  },
-  {
-    label: "Extended Submission Deadline",
-    dateText: "-",
-    isoDate: null,
-    extendedText: "-",
-    category: "PAPER",
-    displayOrder: 2,
-    isActive: true
-  },
-  {
-    label: "Notification of Acceptance",
-    dateText: "10th September 2026",
-    isoDate: "2026-09-10T23:59:59.000Z",
-    extendedText: null,
-    category: "PAPER",
-    displayOrder: 3,
-    isActive: true
-  },
-  {
-    label: "Camera-Ready Paper Submission",
-    dateText: "15th September 2026",
-    isoDate: "2026-09-15T23:59:59.000Z",
-    extendedText: null,
-    category: "PAPER",
-    displayOrder: 4,
-    isActive: true
-  },
-  {
-    label: "Proposal Submission Deadline (Tutorial)",
-    dateText: "05 September 2026",
-    isoDate: "2026-09-05T23:59:59.000Z",
-    extendedText: null,
-    category: "TUTORIAL",
-    displayOrder: 5,
-    isActive: true
-  },
-  {
-    label: "Proposal Acceptance Notification (Tutorial)",
-    dateText: "12 September 2026",
-    isoDate: "2026-09-12T23:59:59.000Z",
-    extendedText: null,
-    category: "TUTORIAL",
-    displayOrder: 6,
-    isActive: true
-  },
-  {
-    label: "Last date of special session proposal submission",
-    dateText: "30 August, 2026",
-    isoDate: "2026-08-30T23:59:59.000Z",
-    extendedText: null,
-    category: "SPECIAL_SESSION",
-    displayOrder: 7,
-    isActive: true
-  },
-  {
-    label: "The proposal sanctioned notification",
-    dateText: "05 September, 2026",
-    isoDate: "2026-09-05T23:59:59.000Z",
-    extendedText: null,
-    category: "SPECIAL_SESSION",
-    displayOrder: 8,
-    isActive: true
-  },
-  {
-    label: "Conference Dates",
-    dateText: "25th to 27th November 2026",
-    isoDate: "2026-11-25T09:00:00.000Z",
+    label: "ICCTIT 2027 Conference Dates",
+    dateText: "29–31 July 2027",
+    isoDate: "2027-07-29T09:00:00.000Z",
     extendedText: null,
     category: "CONFERENCE",
-    displayOrder: 9,
+    displayOrder: 1,
     isActive: true
   }
 ];
@@ -720,64 +646,64 @@ export const initialCommitteeMembers: SeedCommitteeMember[] = [
 
 export const initialRegistrationTiers: SeedRegistrationTier[] = [
   {
-    memberCategory: "Professional Member (non-IEEE)",
-    indianFeeDisplay: "8000 + 18% GST",
-    indianBaseFeeInr: 8000,
-    gstPercent: 18,
-    indianTotalFeeInr: 9440,
-    foreignFeeUsd: 120,
-    isIeeeMember: false,
-    participantType: "PROFESSIONAL",
+    memberCategory: "IEEE Student",
+    indianFeeDisplay: "₹5,500",
+    indianBaseFeeInr: 5500,
+    gstPercent: 0,
+    indianTotalFeeInr: 5500,
+    foreignFeeUsd: 0,
+    isIeeeMember: true,
+    participantType: "STUDENT",
     displayOrder: 1
   },
   {
-    memberCategory: "Professional member (IEEE Member)",
-    indianFeeDisplay: "7500 + 18% GST",
-    indianBaseFeeInr: 7500,
-    gstPercent: 18,
-    indianTotalFeeInr: 8850,
-    foreignFeeUsd: 110,
-    isIeeeMember: true,
-    participantType: "PROFESSIONAL",
+    memberCategory: "Non-IEEE Student",
+    indianFeeDisplay: "₹6,000",
+    indianBaseFeeInr: 6000,
+    gstPercent: 0,
+    indianTotalFeeInr: 6000,
+    foreignFeeUsd: 0,
+    isIeeeMember: false,
+    participantType: "STUDENT",
     displayOrder: 2
   },
   {
-    memberCategory: "Student (non-IEEE)",
-    indianFeeDisplay: "7000 + 18% GST",
-    indianBaseFeeInr: 7000,
-    gstPercent: 18,
-    indianTotalFeeInr: 8260,
-    foreignFeeUsd: 100,
-    isIeeeMember: false,
-    participantType: "STUDENT",
+    memberCategory: "IEEE Academic Professional",
+    indianFeeDisplay: "₹6,500",
+    indianBaseFeeInr: 6500,
+    gstPercent: 0,
+    indianTotalFeeInr: 6500,
+    foreignFeeUsd: 0,
+    isIeeeMember: true,
+    participantType: "PROFESSIONAL",
     displayOrder: 3
   },
   {
-    memberCategory: "Student (IEEE)",
-    indianFeeDisplay: "6500 + 18% GST",
-    indianBaseFeeInr: 6500,
-    gstPercent: 18,
-    indianTotalFeeInr: 7670,
-    foreignFeeUsd: 90,
-    isIeeeMember: true,
-    participantType: "STUDENT",
+    memberCategory: "Non-IEEE Academic Professional",
+    indianFeeDisplay: "₹7,000",
+    indianBaseFeeInr: 7000,
+    gstPercent: 0,
+    indianTotalFeeInr: 7000,
+    foreignFeeUsd: 0,
+    isIeeeMember: false,
+    participantType: "PROFESSIONAL",
     displayOrder: 4
   },
   {
-    memberCategory: "Attendee",
-    indianFeeDisplay: "3500 + 18% GST",
-    indianBaseFeeInr: 3500,
-    gstPercent: 18,
-    indianTotalFeeInr: 4130,
-    foreignFeeUsd: 80,
+    memberCategory: "Industry",
+    indianFeeDisplay: "₹9,000",
+    indianBaseFeeInr: 9000,
+    gstPercent: 0,
+    indianTotalFeeInr: 9000,
+    foreignFeeUsd: 0,
     isIeeeMember: false,
     participantType: "ATTENDEE",
     displayOrder: 5
   }
 ];
 
-export const CO_AUTHOR_ADDON_FEE_INR = 2500;
-export const CO_AUTHOR_ADDON_FEE_USD = 40;
+export const CO_AUTHOR_ADDON_FEE_INR = 0;
+export const CO_AUTHOR_ADDON_FEE_USD = 0;
 
 export const initialHotels = [
   {
