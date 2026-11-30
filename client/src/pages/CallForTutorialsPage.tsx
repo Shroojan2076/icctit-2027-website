@@ -136,7 +136,7 @@ export const CallForTutorialsPage: React.FC = () => {
             Ready to Submit Your Tutorial Proposal?
           </h3>
           <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)', maxWidth: '600px', margin: '0 auto 16px' }}>
-            Submit directly through the conference portal or via the official Google Form link.
+            Submission channels and proposal deadlines will be announced by the organizers.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
             <button
@@ -147,13 +147,13 @@ export const CallForTutorialsPage: React.FC = () => {
               <span>Submit In-App Proposal Now</span>
             </button>
             <a
-              href="https://tinyurl.com/icscsdcallfortutorial"
+              href="/contact"
               target="_blank"
               rel="noreferrer"
               className="btn btn--outline"
               style={{ color: 'var(--color-navy-900)', borderColor: 'var(--color-border-strong)' }}
             >
-              <span>Open External Form</span>
+              <span>Contact for Proposal Details</span>
               <ExternalLink size={14} />
             </a>
           </div>
