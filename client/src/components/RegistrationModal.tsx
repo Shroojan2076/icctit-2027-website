@@ -242,7 +242,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           <div>
             <h3>ICCTIT 2027 Registration Checkout</h3>
             {/* <span style={{ fontSize: '0.75rem', color: '#93c5fd' }}>
-              IEEE Record #67723 · Razorpay Secure Gateway
+              Secure registration checkout
             </span> */}
           </div>
           <button
@@ -544,7 +544,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   style={{ marginTop: '3px' }}
                 />
                 <label htmlFor="modal-policy-agree" style={{ fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>
-                  I confirm the registrant and paper information is accurate. I understand and accept the IEEE No-Show Policy (live presentation is mandatory for IEEE Xplore submission) and non-refundable registration rules.
+                  I confirm that the registrant information is accurate and agree to the ICCTIT 2027 registration terms published by the organizers.
                 </label>
               </div>
 
