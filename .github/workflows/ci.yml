@@ -36,5 +36,11 @@ jobs:
       - name: Generate Prisma Client
         run: npm run prisma:generate
 
+      - name: Validate Prisma schema
+        run: npx prisma validate
+        working-directory: server
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/icctit2027?schema=public
+
       - name: Build server and client
         run: npm run build
