@@ -3,18 +3,18 @@ version: '3.8'
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: icscsd2026-postgres
-    restart: always
+    container_name: icctit-postgres
+    restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgrespassword
-      POSTGRES_DB: icscsd2026
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
+      POSTGRES_DB: icctit2027
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d icscsd2026"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d icctit2027"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -23,16 +23,18 @@ services:
     build:
       context: ./server
       dockerfile: Dockerfile
-    container_name: icscsd2026-backend
-    restart: always
+    container_name: icctit-backend
+    restart: unless-stopped
     environment:
       PORT: 5000
       NODE_ENV: production
-      DATABASE_URL: "postgresql://postgres:postgrespassword@postgres:5432/icscsd2026?schema=public"
-      JWT_SECRET: "icscsd_2026_super_secret_jwt_key_vit_pune"
-      CORS_ORIGIN: "http://localhost:3000"
-      ADMIN_EMAIL: "admin@vit.edu"
-      ADMIN_PASSWORD: "Admin@ICSCSD2026"
+      DATABASE_URL: "postgresql://postgres:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/icctit2027?schema=public"
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the root .env file}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in the root .env file}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in the root .env file}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
     ports:
       - "5000:5000"
     depends_on:
@@ -45,8 +47,8 @@ services:
     build:
       context: ./client
       dockerfile: Dockerfile
-    container_name: icscsd2026-frontend
-    restart: always
+    container_name: icctit-frontend
+    restart: unless-stopped
     ports:
       - "3000:80"
     depends_on:
