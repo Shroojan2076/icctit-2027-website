@@ -26,13 +26,13 @@ export const CallForTutorialsPage: React.FC = () => {
       <section className="section section--dark" style={{ paddingBlock: 'var(--space-10)' }}>
         <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <span className="badge badge--warning" style={{ alignSelf: 'flex-start' }}>
-            Pre-Conference Interactive Sessions · 25th November 2026
+            Pre-Conference Interactive Sessions · 29–31 July 2027
           </span>
           <h1 style={{ fontSize: 'var(--text-3xl)', color: '#ffffff' }}>
             Call For Tutorials (Pre-Conference)
           </h1>
           <p style={{ color: 'var(--color-border-subtle)', maxWidth: '800px', fontSize: 'var(--text-base)' }}>
-            ICCTIT 2027 invites proposals for high-quality, hands-on, and conceptual tutorials addressing fundamental and emerging topics in Smart Computing and Sustainable Development.
+            ICCTIT 2027 invites proposals for high-quality, hands-on, and conceptual tutorials addressing fundamental and emerging topics in consumer technologies and innovation transfer.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }}>
@@ -44,7 +44,7 @@ export const CallForTutorialsPage: React.FC = () => {
               <span>Submit Tutorial Proposal via Portal</span>
             </button>
             <a
-              href="mailto:?subject=ICCTIT 2027%202026%20Tutorial%20Submission"
+              href="mailto:?subject=ICCTIT%202027%20Tutorial%20Proposal"
               className="btn btn--outline"
             >
               <Mail size={15} />
@@ -63,7 +63,7 @@ export const CallForTutorialsPage: React.FC = () => {
               <Calendar size={14} style={{ color: 'var(--color-text-muted)' }} />
             </div>
             <div className="timeline-card__label">Proposal Submission Deadline</div>
-            <div className="timeline-card__date">05 Sep 2026</div>
+            <div className="timeline-card__date">To be announced</div>
           </div>
 
           <div className="timeline-card">
@@ -72,7 +72,7 @@ export const CallForTutorialsPage: React.FC = () => {
               <Calendar size={14} style={{ color: 'var(--color-text-muted)' }} />
             </div>
             <div className="timeline-card__label">Proposal Acceptance Notification</div>
-            <div className="timeline-card__date">12 Sep 2026</div>
+            <div className="timeline-card__date">To be announced</div>
           </div>
 
           <div className="timeline-card">
