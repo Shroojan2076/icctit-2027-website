@@ -29,7 +29,7 @@ app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
-    conference: 'ICSCSD 2026 - VIT Pune',
+    conference: 'ICCTIT 2027 - VIT Pune',
     timestamp: new Date().toISOString()
   });
 });
@@ -48,7 +48,7 @@ const PORT = parseInt(env.PORT, 10) || 5000;
 
 app.listen(PORT, async () => {
   console.log(`====================================================`);
-  console.log(`🚀 ICSCSD 2026 PERN Backend running on port ${PORT}`);
+  console.log(`🚀 ICCTIT 2027 PERN Backend running on port ${PORT}`);
   console.log(`📡 API Base: http://localhost:${PORT}/api`);
   console.log(`📁 Uploads: http://localhost:${PORT}/uploads`);
   console.log(`====================================================`);
