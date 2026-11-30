@@ -58,9 +58,26 @@ const ScrollToTop: React.FC = () => {
 };
 
 const AppContent: React.FC = () => {
-  const { data } = useBootstrap();
-  const config = data.config;
+  const { data, isLoading, isError, error, refetch } = useBootstrap();
   const [quickRegOpen, setQuickRegOpen] = useState(false);
+
+  if (isLoading) {
+    return <div role="status" style={{ minHeight: '60vh', display: 'grid', placeItems: 'center' }}>Loading conference information…</div>;
+  }
+
+  if (isError || !data) {
+    return (
+      <div role="alert" style={{ minHeight: '60vh', display: 'grid', placeItems: 'center', padding: '24px', textAlign: 'center' }}>
+        <div>
+          <h2>Conference information is unavailable</h2>
+          <p>{error instanceof Error ? error.message : 'Please check your connection and try again.'}</p>
+          <button type="button" onClick={() => refetch()}>Retry</button>
+        </div>
+      </div>
+    );
+  }
+
+  const config = data.config;
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--color-bg-secondary)', color: 'var(--color-text-primary)' }}>
