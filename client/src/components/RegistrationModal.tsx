@@ -35,7 +35,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   defaultCategory = 'STUDENT_IEEE'
 }) => {
   const [category, setCategory] = useState(defaultCategory);
-  const [delegateType, setDelegateType] = useState<'INDIAN_INR' | 'INTERNATIONAL_USD'>('INDIAN_INR');
+  const [delegateType] = useState<'INDIAN_INR' | 'INTERNATIONAL_USD'>('INDIAN_INR');
   const [coAuthorCount, setCoAuthorCount] = useState<number>(0);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -348,7 +348,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   <select
                     className="form-select"
                     value={delegateType}
-                    onChange={e => setDelegateType(e.target.value as any)}
+                    onChange={() => undefined}
                   >
                     <option value="INDIAN_INR">Indian Delegate (INR - ₹)</option>
                     
