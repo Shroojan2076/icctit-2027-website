@@ -1,7 +1,7 @@
 {
-  "name": "icscsd-2026-fullstack",
+  "name": "icctit-2027-fullstack",
   "version": "1.0.0",
-  "description": "Production Full-Stack Web Application for ICSCSD 2026 (VIT Pune) - PERN Stack",
+  "description": "Full-Stack Web Application for ICCTIT 2027 (VIT Pune) - PERN Stack",
   "scripts": {
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
@@ -15,7 +15,7 @@
   },
   "keywords": [
     "ieee",
-    "icscsd-2026",
+    "icctit-2027",
     "vit-pune",
     "conference",
     "pern-stack",
@@ -24,7 +24,7 @@
     "prisma",
     "postgresql"
   ],
-  "author": "VIT Pune - ICSCSD 2026 Organizers",
+  "author": "VIT Pune - ICCTIT 2027 Organizers",
   "license": "ISC",
   "devDependencies": {
     "concurrently": "^8.2.2"
