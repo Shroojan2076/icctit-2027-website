@@ -110,11 +110,11 @@ export const AuthorGuidelinesPage: React.FC = () => {
             Submit Your Manuscript to Microsoft CMT
           </h3>
           <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)', maxWidth: '600px', margin: '0 auto 16px' }}>
-            Submit your manuscript to <strong>cmt3.research.microsoft.com/ICSCSD2026</strong> before the hard deadline on <strong>30 August 2026</strong>.
+            Submit your manuscript to <strong>cmt3.research.microsoft.com/ICCTIT2027</strong> before the hard deadline on <strong>To be announced</strong>.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
             <a
-              href="https://cmt3.research.microsoft.com/ICSCSD2026"
+              href="https://cmt3.research.microsoft.com/ICCTIT2027"
               target="_blank"
               rel="noreferrer"
               className="btn btn--gold"
