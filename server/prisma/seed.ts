@@ -89,7 +89,7 @@ async function main() {
     console.log(`Preserving ${existingCommitteeCount} existing admin-managed committee members.`);
   }
 
-  // 5. Clear & Seed Registration Tiers
+  // 5. Seed only missing Registration Tiers
   console.log('Seeding Registration Tiers...');
   for (const tier of initialRegistrationTiers) {
     await prisma.registrationTier.upsert({
