@@ -81,7 +81,7 @@ export const submitContactInquiry = async (req: Request, res: Response) => {
       );
       return res.status(201).json({
         success: true,
-        message: 'Your inquiry has been received by the ICSCSD 2026 Conference Secretariat. We will respond within 24-48 business hours.',
+        message: 'Your inquiry has been received by the ICCTIT 2027 Conference Secretariat. We will respond within 24-48 business hours.',
         data: created
       });
     } catch {
@@ -96,7 +96,7 @@ export const submitContactInquiry = async (req: Request, res: Response) => {
       FallbackStore.contactInquiries.unshift(inquiry);
       return res.status(201).json({
         success: true,
-        message: 'Your inquiry has been received by the ICSCSD 2026 Conference Secretariat. We will respond within 24-48 business hours.',
+        message: 'Your inquiry has been received by the ICCTIT 2027 Conference Secretariat. We will respond within 24-48 business hours.',
         data: inquiry
       });
     }
