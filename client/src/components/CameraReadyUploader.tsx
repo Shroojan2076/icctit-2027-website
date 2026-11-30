@@ -104,7 +104,7 @@ export const CameraReadyUploader: React.FC = () => {
       </div>
 
       <p className="policy-card__body">
-        Our automated verification engine will inspect your .zip archive, parse the compiled manuscript PDF via <code>pdf-lib</code> to confirm the <strong>4–6 page limit</strong>, and verify that original editable source files (Word/LaTeX) are enclosed.
+        Our automated verification engine will inspect your .zip archive, parse the compiled manuscript PDF via <code>pdf-lib</code> to check the submitted package against the requirements that will be published, and verify that original editable source files (Word/LaTeX) are enclosed.
       </p>
 
       {validationResult ? (
@@ -116,7 +116,7 @@ export const CameraReadyUploader: React.FC = () => {
                 Camera-Ready Verification Successful!
               </h4>
               <span style={{ fontSize: '0.8rem', color: '#047857' }}>
-                Manuscript bundle accepted for IEEE Conference Record #67723
+                Manuscript package uploaded for ICCTIT 2027
               </span>
             </div>
           </div>
@@ -125,9 +125,9 @@ export const CameraReadyUploader: React.FC = () => {
             <div>CMT Paper ID: <strong>{validationResult.cmtPaperId}</strong></div>
             <div>Archive File: <strong>{validationResult.zipFilename}</strong></div>
             <div>Enclosed Manuscript PDF: <strong>{validationResult.pdfFilename}</strong></div>
-            <div>Verified Page Count: <strong style={{ color: 'var(--color-emerald-600)' }}>{validationResult.pageCount} Pages (Compliant with 4–6 page rule)</strong></div>
+            <div>Verified Page Count: <strong style={{ color: 'var(--color-emerald-600)' }}>{validationResult.pageCount} Pages</strong></div>
             <div>Source Type: <strong>{validationResult.sourceFormat} Source</strong></div>
-            <div>IEEE e-Copyright Status: <strong style={{ color: 'var(--color-emerald-600)' }}>Enabled in CMT Console</strong></div>
+            <div>Copyright Status: <strong style={{ color: 'var(--color-emerald-600)' }}>Enabled in CMT Console</strong></div>
           </div>
 
           <button
