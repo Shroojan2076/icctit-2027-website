@@ -9,8 +9,8 @@ interface TopBarProps {
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
-  ieeeRecordNumber = '67723',
-  isbn = '979-8-3315-8953-0',
+  ieeeRecordNumber = '',
+  isbn = '',
   datesText = '29–31 July 2027 · VIT, Pune',
   contactEmail = ''
 }) => {
