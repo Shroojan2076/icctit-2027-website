@@ -1,7 +1,7 @@
 {
-  "name": "icscsd-2026-server",
+  "name": "icctit-2027-server",
   "version": "1.0.0",
-  "description": "Backend API for ICSCSD 2026 (VIT Pune) - Node.js, Express, TypeScript, Prisma, PostgreSQL",
+  "description": "Backend API for ICCTIT 2027 (VIT Pune) - Node.js, Express, TypeScript, Prisma, PostgreSQL",
   "main": "dist/index.js",
   "scripts": {
     "dev": "nodemon --watch src --exec ts-node src/index.ts",
