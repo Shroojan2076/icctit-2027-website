@@ -1,8 +1,8 @@
 # ICCTIT 2027 — International Conference on Consumer Technologies and Innovation Transfer
 ### Hosted by Vishwakarma Institute of Technology (VIT), Pune
 ### Technically Sponsored by IEEE Pune Section
-**IEEE Conference Record #67723 | ISBN: 979-8-3315-8953-0**
-**Dates**: 29–31 July 2027 | **Venue**: VIT Pune (Bibwewadi Campus) | **Mode**: Hybrid (In-Person & Online)
+
+**Dates**: 29–31 July 2027 | **Venue**: VIT Pune (Bibwewadi Campus)
 
 ---
 
@@ -16,8 +16,8 @@ This repository contains the complete, production-grade full-stack web applicati
    - Institutional Top Utility Strip (`.topbar`) with conference identifiers.
    - Multi-logo Institutional Branding Banner (`.brand-header`) with BRACT, VIT Pune, NAAC A++, and IEEE Pune Section logos.
    - Sticky Dropdown Navigation (`.navbar`) with mobile slide-over drawer and backdrop blur.
-   - Live 4-box dynamic Hero Countdown widget ticking to `2026-11-25T09:00:00+05:30`.
-   - 4-metric highlight strip (Flagship 2026, dynamically managed research tracks, Hybrid Mode, IEEE Xplore).
+   - Live 4-box dynamic Hero Countdown widget ticking to `2027-07-29T09:00:00+05:30`.
+   - 4-metric highlight strip (Flagship 2026, dynamically managed research tracks, Hybrid Mode, publication arrangements to be announced).
    - Data-driven research track cards populated from the database, with an initial fallback catalogue for standalone mode.
 3. **Full IEEE ICBDS & ICCTIT 2027 Feature Integration**:
    - **Live In-App Registration & Tax Calculator**: Real-time breakdown of Base Fee + 9% CGST + 9% SGST + ₹2,500 Co-Author add-on + 2% Convenience Fee with Razorpay order creation and HMAC verification.
@@ -155,7 +155,7 @@ Initial fallback tracks:
 
 ## 7. Submission & Review System
 
-- **Microsoft CMT Submission**: [https://cmt3.research.microsoft.com/ICCTIT2027](https://cmt3.research.microsoft.com/ICCTIT2027)
+- **Microsoft CMT Submission**: [To be announced](https://cmt3.research.microsoft.com/ICCTIT2027)
 - **Camera-Ready Validation**: Automated package validator checking 4–6 page limit, IEEE Word/LaTeX sources, and <10% similarity index.
 
 ---
