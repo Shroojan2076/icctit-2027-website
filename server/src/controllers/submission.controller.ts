@@ -8,7 +8,7 @@ export const submitCameraReady = async (req: Request, res: Response) => {
     if (!req.file) {
       return res.status(400).json({
         success: false,
-        message: 'Please upload the packaged .zip archive (ICSCSD2026-ID_<PaperID>.zip).'
+        message: 'Please upload your camera-ready ZIP archive.'
       });
     }
 
@@ -22,14 +22,9 @@ export const submitCameraReady = async (req: Request, res: Response) => {
     }
 
     const simIndexNum = Number(similarityIndex || 0);
-    if (simIndexNum >= 10) {
-      return res.status(400).json({
-        success: false,
-        message: `IEEE Compliance Failure: Similarity index is ${simIndexNum}%. Plagiarism similarity index must be strictly below 10%. Please revise your manuscript.`
-      });
-    }
-
-    // Run deep automated zip inspection and 4-6 page PDF check via pdf-lib
+    // Similarity thresholds and page limits are not part of the published ICCTIT 2027 data yet.
+    // Run structural ZIP inspection only; official compliance checks remain pending.
+    //
     const validationResult = await validateCameraReadyZip(req.file.path, req.file.originalname);
 
     const submissionRecord = {
@@ -53,7 +48,7 @@ export const submitCameraReady = async (req: Request, res: Response) => {
 
     return res.status(201).json({
       success: true,
-      message: `Camera-Ready submission verified and accepted! PDF manuscript contains ${validationResult.pageCount} pages with valid ${validationResult.sourceType} editable source files.`,
+      message: `Camera-ready package received. Structural checks found a ${validationResult.pageCount}-page PDF and ${validationResult.sourceType} source file. Official manuscript compliance requirements are pending.`,
       data: submissionRecord
     });
   } catch (err: any) {
@@ -81,13 +76,13 @@ export const requestVisaLetter = async (req: Request, res: Response) => {
       passportNumber,
       institution: institution || 'Academic Institution',
       country,
-      paperTitle: paperTitle || 'ICSCSD-2026 Accepted Technical Paper',
+      paperTitle: paperTitle || 'ICCTIT 2027 Conference Paper',
       paperId: paperId || 'N/A'
     });
 
     return res.status(200).json({
       success: true,
-      message: 'Official ICSCSD-2026 Visa Support Letter generated successfully.',
+      message: 'ICCTIT 2027 visa support letter generated successfully.',
       data: letter
     });
   } catch (err: any) {
