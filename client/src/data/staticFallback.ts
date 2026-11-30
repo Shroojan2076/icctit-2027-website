@@ -156,28 +156,28 @@ export const staticSpeakers: Speaker[] = [
 
 export const staticFallbackData: BootstrapResponse = {
   isDbConnected: false,
-  coAuthorAddonFeeInr: 2500,
-  coAuthorAddonFeeUsd: 40,
+  coAuthorAddonFeeInr: 0,
+  coAuthorAddonFeeUsd: 0,
   hotels: staticHotels,
   attractions: staticAttractions,
   speakers: staticSpeakers,
   config: {
     conferenceName: "International Conference on Consumer Technologies and Innovation Transfer",
     shortName: "ICCTIT 2027",
-    ieeeRecordNumber: "67723",
-    isbn: "979-8-3315-8953-0",
+    ieeeRecordNumber: "",
+    isbn: "",
     instituteName: "Vishwakarma Institute of Technology, Pune",
     instituteSubtitle: "(Autonomous Institute affiliated to Savitribai Phule Pune University)",
     conferenceDatesText: "29th to 31st July 2027",
     startDate: "2027-07-29T09:00:00.000Z",
     endDate: "2027-07-31T18:00:00.000Z",
-    cmtSubmissionUrl: "https://cmt3.research.microsoft.com/ICSCSD2026",
-    cmtGuidelinesUrl: "https://cmt3.research.microsoft.com/ICSCSD2026",
+    cmtSubmissionUrl: "",
+    cmtGuidelinesUrl: "",
     authorGuidelinesUrl: "https://www.ieee.org/conferences/publishing/templates.html",
-    contactEmail: "viticscsd@gmail.com",
-    tutorialFormUrl: "https://tinyurl.com/icscsdcallfortutorial",
-    specialSessionUrl: "https://tinyurl.com/icscsdcallforspecialsession",
-    reviewerFormUrl: "https://tinyurl.com/icscsdcallforreviewer",
+    contactEmail: "",
+    tutorialFormUrl: "",
+    specialSessionUrl: "",
+    reviewerFormUrl: "",
     vierpStudentUrl: "https://learner.vierp.in",
     vierpExternalUrl: "https://learner.vierp.in/events",
 aboutConference: [
@@ -202,93 +202,13 @@ aboutInstitute: [
   },
   dates: [
     {
-      id: 1,
-      label: "Paper Submission (Hard) Deadline",
-      dateText: "30th August 2026",
-      isoDate: "2026-08-30T23:59:59.000Z",
-      extendedText: null,
-      category: "PAPER",
-      displayOrder: 1,
-      isActive: true
-    },
-    {
-      id: 2,
-      label: "Special Session Proposal Submission Deadline",
-      dateText: "30th August 2026",
-      isoDate: "2026-08-30T23:59:59.000Z",
-      extendedText: null,
-      category: "SPECIAL_SESSION",
-      displayOrder: 2,
-      isActive: true
-    },
-    {
-      id: 3,
-      label: "Tutorial Proposal Submission Deadline",
-      dateText: "05 September 2026",
-      isoDate: "2026-09-05T23:59:59.000Z",
-      extendedText: null,
-      category: "TUTORIAL",
-      displayOrder: 3,
-      isActive: true
-    },
-    {
-      id: 4,
-      label: "Special Session Sanctioned Notification",
-      dateText: "05 September 2026",
-      isoDate: "2026-09-05T23:59:59.000Z",
-      extendedText: null,
-      category: "SPECIAL_SESSION",
-      displayOrder: 4,
-      isActive: true
-    },
-    {
-      id: 5,
-      label: "Paper Notification of Acceptance",
-      dateText: "10th September 2026",
-      isoDate: "2026-09-10T23:59:59.000Z",
-      extendedText: null,
-      category: "PAPER",
-      displayOrder: 5,
-      isActive: true
-    },
-    {
-      id: 6,
-      label: "Tutorial Proposal Acceptance Notification",
-      dateText: "12 September 2026",
-      isoDate: "2026-09-12T23:59:59.000Z",
-      extendedText: null,
-      category: "TUTORIAL",
-      displayOrder: 6,
-      isActive: true
-    },
-    {
-      id: 7,
-      label: "Camera-Ready Paper Submission & Early Bird Registration",
-      dateText: "15th September 2026",
-      isoDate: "2026-09-15T23:59:59.000Z",
-      extendedText: null,
-      category: "PAPER",
-      displayOrder: 7,
-      isActive: true
-    },
-    {
-      id: 8,
-      label: "Pre-Conference Tutorials",
-      dateText: "25th November 2026",
-      isoDate: "2026-11-25T09:00:00.000Z",
-      extendedText: null,
-      category: "TUTORIAL",
-      displayOrder: 8,
-      isActive: true
-    },
-    {
       id: 9,
-      label: "Conference Dates (Hybrid Mode)",
-      dateText: "25th to 27th November 2026",
-      isoDate: "2026-11-25T09:00:00.000Z",
+      label: "ICCTIT 2027 Conference Dates",
+      dateText: "29–31 July 2027",
+      isoDate: "2027-07-29T09:00:00.000Z",
       extendedText: null,
       category: "CONFERENCE",
-      displayOrder: 9,
+      displayOrder: 1,
       isActive: true
     }
   ],
@@ -897,70 +817,10 @@ aboutInstitute: [
     }
   ],
   registrationTiers: [
-    {
-      id: 1,
-      categoryKey: "PROFESSIONAL_NON_IEEE",
-      memberCategory: "Professional Member (non-IEEE)",
-      indianFeeDisplay: "8000 + 18% GST",
-      indianBaseFeeInr: 8000,
-      gstPercent: 18,
-      indianTotalFeeInr: 9440,
-      foreignFeeUsd: 120,
-      isIeeeMember: false,
-      participantType: "PROFESSIONAL",
-      displayOrder: 1
-    },
-    {
-      id: 2,
-      categoryKey: "PROFESSIONAL_IEEE",
-      memberCategory: "Professional Member (IEEE Member)",
-      indianFeeDisplay: "7500 + 18% GST",
-      indianBaseFeeInr: 7500,
-      gstPercent: 18,
-      indianTotalFeeInr: 8850,
-      foreignFeeUsd: 110,
-      isIeeeMember: true,
-      participantType: "PROFESSIONAL",
-      displayOrder: 2
-    },
-    {
-      id: 3,
-      categoryKey: "STUDENT_NON_IEEE",
-      memberCategory: "Student (non-IEEE)",
-      indianFeeDisplay: "7000 + 18% GST",
-      indianBaseFeeInr: 7000,
-      gstPercent: 18,
-      indianTotalFeeInr: 8260,
-      foreignFeeUsd: 100,
-      isIeeeMember: false,
-      participantType: "STUDENT",
-      displayOrder: 3
-    },
-    {
-      id: 4,
-      categoryKey: "STUDENT_IEEE",
-      memberCategory: "Student (IEEE)",
-      indianFeeDisplay: "6500 + 18% GST",
-      indianBaseFeeInr: 6500,
-      gstPercent: 18,
-      indianTotalFeeInr: 7670,
-      foreignFeeUsd: 90,
-      isIeeeMember: true,
-      participantType: "STUDENT",
-      displayOrder: 4
-    },
-    {
-      id: 5,
-      categoryKey: "ATTENDEE",
-      memberCategory: "Attendee (Non-Author)",
-      indianFeeDisplay: "3500 + 18% GST",
-      indianBaseFeeInr: 3500,
-      gstPercent: 18,
-      indianTotalFeeInr: 4130,
-      foreignFeeUsd: 80,
-      isIeeeMember: false,
-      participantType: "ATTENDEE",
-      displayOrder: 5
-    }
+    { id: 1, categoryKey: "STUDENT_IEEE", memberCategory: "IEEE Student", indianFeeDisplay: "₹5,500", indianBaseFeeInr: 5500, gstPercent: 0, indianTotalFeeInr: 5500, foreignFeeUsd: 0, isIeeeMember: true, participantType: "STUDENT", displayOrder: 1 },
+    { id: 2, categoryKey: "STUDENT_NON_IEEE", memberCategory: "Non-IEEE Student", indianFeeDisplay: "₹6,000", indianBaseFeeInr: 6000, gstPercent: 0, indianTotalFeeInr: 6000, foreignFeeUsd: 0, isIeeeMember: false, participantType: "STUDENT", displayOrder: 2 },
+    { id: 3, categoryKey: "PROFESSIONAL_IEEE", memberCategory: "IEEE Academic Professional", indianFeeDisplay: "₹6,500", indianBaseFeeInr: 6500, gstPercent: 0, indianTotalFeeInr: 6500, foreignFeeUsd: 0, isIeeeMember: true, participantType: "PROFESSIONAL", displayOrder: 3 },
+    { id: 4, categoryKey: "PROFESSIONAL_NON_IEEE", memberCategory: "Non-IEEE Academic Professional", indianFeeDisplay: "₹7,000", indianBaseFeeInr: 7000, gstPercent: 0, indianTotalFeeInr: 7000, foreignFeeUsd: 0, isIeeeMember: false, participantType: "PROFESSIONAL", displayOrder: 4 },
+    { id: 5, categoryKey: "INDUSTRY", memberCategory: "Industry", indianFeeDisplay: "₹9,000", indianBaseFeeInr: 9000, gstPercent: 0, indianTotalFeeInr: 9000, foreignFeeUsd: 0, isIeeeMember: false, participantType: "ATTENDEE", displayOrder: 5 }
   ]
 };
