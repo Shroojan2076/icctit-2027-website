@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Search, FileText, FileCheck, Download, CheckCircle2, AlertCircle, Plane, CreditCard, ShieldCheck, ExternalLink } from 'lucide-react';
-import { lookupAuthorApi, requestVisaLetterApi } from '../api/client';
+import { API_BASE, lookupAuthorApi, requestVisaLetterApi } from '../api/client';
 import { Link } from 'react-router-dom';
 
 export const AuthorDashboardPage: React.FC = () => {
@@ -159,7 +159,7 @@ export const AuthorDashboardPage: React.FC = () => {
 
                           <div style={{ marginTop: '12px' }}>
                             <a
-                              href={`/api/authors/receipt?id=${ord.registrationId}`}
+                              href={`${API_BASE}/authors/receipt?id=${encodeURIComponent(ord.registrationId)}`}
                               target="_blank"
                               rel="noreferrer"
                               className="btn btn--primary"
