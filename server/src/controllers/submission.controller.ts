@@ -101,28 +101,28 @@ export const lookupAuthor = async (req: Request, res: Response) => {
 
     const q = query.toLowerCase().trim();
 
-    // Check payment verifications (VIERP/Paytm)
-    const [matchedVerifications, matchedRazorpay, matchedSubmissions] = await Promise.all([\n      prisma.paymentVerification.findMany({\n        where: { OR: [\n          { email: { contains: q, mode: 'insensitive' } },\n          { cmtPaperId: { contains: q, mode: 'insensitive' } },\n          { paytmTransactionId: { contains: q, mode: 'insensitive' } }\n        ] }, orderBy: { createdAt: 'desc' }, take: 50\n      }),\n      prisma.razorpayOrder.findMany({\n        where: { OR: [\n          { email: { contains: q, mode: 'insensitive' } },\n          { cmtPaperId: { contains: q, mode: 'insensitive' } },\n          { registrationId: { contains: q, mode: 'insensitive' } }\n        ] }, orderBy: { createdAt: 'desc' }, take: 50\n      }),\n      prisma.cameraReadySubmission.findMany({\n        where: { OR: [\n          { cmtPaperId: { contains: q, mode: 'insensitive' } },\n          { registrationNumber: { contains: q, mode: 'insensitive' } }\n        ] }, orderBy: { submittedAt: 'desc' }, take: 50\n      })\n    ]);\n\n    /* legacy in-memory lookup removed */\n    const unusedVerifications = FallbackStore.paymentVerifications.filter(
-      p =>
-        (p.email && p.email.toLowerCase().includes(q)) ||
-        (p.cmtPaperId && p.cmtPaperId.toLowerCase().includes(q)) ||
-        (p.paytmTransactionId && p.paytmTransactionId.toLowerCase().includes(q))
-    );
-
-    // Check Razorpay orders
-    const matchedRazorpay = FallbackStore.razorpayOrders.filter(
-      r =>
-        (r.email && r.email.toLowerCase().includes(q)) ||
-        (r.cmtPaperId && r.cmtPaperId.toLowerCase().includes(q)) ||
-        (r.registrationId && r.registrationId.toLowerCase().includes(q))
-    );
-
-    // Check Camera Ready Submissions
-    const matchedSubmissions = FallbackStore.cameraReadySubmissions.filter(
-      s =>
-        (s.cmtPaperId && s.cmtPaperId.toLowerCase().includes(q)) ||
-        (s.registrationNumber && s.registrationNumber.toLowerCase().includes(q))
-    );
+    const [matchedVerifications, matchedRazorpay, matchedSubmissions] = await Promise.all([
+      prisma.paymentVerification.findMany({
+        where: { OR: [
+          { email: { contains: q, mode: 'insensitive' } },
+          { cmtPaperId: { contains: q, mode: 'insensitive' } },
+          { paytmTransactionId: { contains: q, mode: 'insensitive' } }
+        ] }, orderBy: { createdAt: 'desc' }, take: 50
+      }),
+      prisma.razorpayOrder.findMany({
+        where: { OR: [
+          { email: { contains: q, mode: 'insensitive' } },
+          { cmtPaperId: { contains: q, mode: 'insensitive' } },
+          { registrationId: { contains: q, mode: 'insensitive' } }
+        ] }, orderBy: { createdAt: 'desc' }, take: 50
+      }),
+      prisma.cameraReadySubmission.findMany({
+        where: { OR: [
+          { cmtPaperId: { contains: q, mode: 'insensitive' } },
+          { registrationNumber: { contains: q, mode: 'insensitive' } }
+        ] }, orderBy: { submittedAt: 'desc' }, take: 50
+      })
+    ]);
 
     return res.json({
       success: true,
@@ -140,27 +140,28 @@ export const lookupAuthor = async (req: Request, res: Response) => {
 export const downloadReceipt = async (req: Request, res: Response) => {
   try {
     const { id } = req.query;
-    if (!id || typeof id !== 'string') {
-      return res.status(400).json({ success: false, message: 'Registration ID is required' });
+    if (!id || typeof id !== 'string' || id.length > 64) {
+      return res.status(400).json({ success: false, message: 'A valid registration ID is required.' });
     }
 
-    const order = FallbackStore.razorpayOrders.find(r => r.registrationId === id);
+    const order = await prisma.razorpayOrder.findUnique({ where: { registrationId: id } });
+    if (!order || order.status !== 'PAID' || !order.razorpayPaymentId) {
+      return res.status(404).json({ success: false, message: 'No confirmed paid registration was found for this ID.' });
+    }
+
     const invoice = generateReceiptPdf({
-      registrationId: id,
-      fullName: order ? order.fullName : 'Registered Delegate',
-      email: order ? order.email : 'delegate@vit.edu',
-      category: order ? order.category : 'Author',
-      totalAmount: order ? order.pricing.totalPayable : 0,
-      currency: order ? order.pricing.currency : 'INR',
-      paymentRef: order ? (order.razorpayPaymentId || 'PAID') : 'VERIFIED'
+      registrationId: order.registrationId,
+      fullName: order.fullName,
+      email: order.email,
+      category: order.category,
+      totalAmount: order.totalPayable,
+      currency: order.currency,
+      paymentRef: order.razorpayPaymentId
     });
 
-    return res.json({
-      success: true,
-      data: invoice
-    });
+    return res.json({ success: true, data: invoice });
   } catch (err: any) {
-    return res.status(500).json({ success: false, message: err.message });
+    console.error('Receipt lookup failed:', err);
+    return res.status(503).json({ success: false, message: 'Receipt service is temporarily unavailable.' });
   }
 };
-
