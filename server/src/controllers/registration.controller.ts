@@ -262,7 +262,7 @@ export const verifyRazorpayPayment = async (req: Request, res: Response) => {
 
     await ensureDatabase();
 
-    const order = await prisma.azorpayOrder.findUnique({
+    const order = await prisma.razorpayOrder.findUnique({
       where: { registrationId: input.registrationId }
     });
 
