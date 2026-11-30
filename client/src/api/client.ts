@@ -3,7 +3,7 @@ import { BootstrapResponse, CommitteeMember, ProposalSubmission, PaymentVerifica
 
 // Set VITE_API_BASE_URL to the Render service origin (for example,
 // https://your-service.onrender.com). Leave it empty for local same-origin/proxy use.
-const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\\/+$/, '').replace(/\\/api$/, '');
+const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '').replace(/\/api$/, '');
 const API_BASE = `${API_ORIGIN}/api`;
 
 // Public website content is served from PostgreSQL through the bootstrap API.
