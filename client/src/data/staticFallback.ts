@@ -162,15 +162,15 @@ export const staticFallbackData: BootstrapResponse = {
   attractions: staticAttractions,
   speakers: staticSpeakers,
   config: {
-    conferenceName: "International Conference on Smart Computing for Sustainable Development",
-    shortName: "ICSCSD 2026",
+    conferenceName: "International Conference on Consumer Technologies and Innovation Transfer",
+    shortName: "ICCTIT 2027",
     ieeeRecordNumber: "67723",
     isbn: "979-8-3315-8953-0",
     instituteName: "Vishwakarma Institute of Technology, Pune",
     instituteSubtitle: "(Autonomous Institute affiliated to Savitribai Phule Pune University)",
-    conferenceDatesText: "25th to 27th November 2026",
-    startDate: "2026-11-25T09:00:00.000Z",
-    endDate: "2026-11-27T18:00:00.000Z",
+    conferenceDatesText: "29th to 31st July 2027",
+    startDate: "2027-07-29T09:00:00.000Z",
+    endDate: "2027-07-31T18:00:00.000Z",
     cmtSubmissionUrl: "https://cmt3.research.microsoft.com/ICSCSD2026",
     cmtGuidelinesUrl: "https://cmt3.research.microsoft.com/ICSCSD2026",
     authorGuidelinesUrl: "https://www.ieee.org/conferences/publishing/templates.html",
@@ -181,9 +181,9 @@ export const staticFallbackData: BootstrapResponse = {
     vierpStudentUrl: "https://learner.vierp.in",
     vierpExternalUrl: "https://learner.vierp.in/events",
 aboutConference: [
-  "The International Conference on Smart Computing for Sustainable Development (ICSCSD) brings together researchers, academicians, industry experts, and policymakers to explore how smart computing can address environmental, societal, and industrial challenges.",
-  "The conference focuses on emerging technologies such as artificial intelligence, data science, the Internet of Things (IoT), and next-generation communication systems, encouraging research and collaboration towards sustainable solutions.",
-  "Through keynote speeches, technical paper presentations, panel discussions, and workshops, ICSCSD offers opportunities to share research, exchange ideas, and explore applications in areas such as smart infrastructure, healthcare, energy, and urban planning."
+  "The International Conference on Consumer Technologies and Innovation Transfer (ICCTIT 2027) brings together researchers, academicians, practitioners, and industry professionals to explore advances in consumer technologies and the pathways that translate research into practical innovation.",
+  "The conference encourages interdisciplinary exchange across artificial intelligence, connected devices and the Internet of Things, immersive technologies, human-computer interaction, smart engineering, cybersecurity, and technology commercialization.",
+  "Through research presentations, expert discussions, and opportunities for collaboration, ICCTIT 2027 aims to connect emerging ideas with real-world needs and foster partnerships between academia and industry."
 ],
 
 

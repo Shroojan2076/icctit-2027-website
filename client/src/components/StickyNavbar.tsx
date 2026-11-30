@@ -23,7 +23,7 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
       <nav className="navbar" role="navigation" aria-label="Main Navigation">
         <div className="container navbar__container">
           <Link to="/" className="navbar__brand">
-            ICSCSD 2026
+            ICCTIT 2027
           </Link>
 
           {/* Desktop Nav Items with Pure CSS Hover Dropdowns */}
@@ -50,11 +50,11 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
 
             {/* Conference ▾ */}
             <div className="navbar__item">
-              <span className={`navbar__link ${isActive('/call-for-papers') || isActive('/tracks') || isActive('/publication') ? 'navbar__link--active' : ''}`} style={{ cursor: 'pointer' }}>
+              <span className={`navbar__link ${isActive('/about-conference') || isActive('/call-for-papers') || isActive('/tracks') || isActive('/publication') ? 'navbar__link--active' : ''}`} style={{ cursor: 'pointer' }}>
                 Conference <ChevronDown size={14} />
               </span>
               <div className="navbar__dropdown">
-                <Link to="/#about-conference" className="navbar__dropdown-link">
+                <Link to="/about-conference" className="navbar__dropdown-link">
                   About Conference
                 </Link>
                 <Link to="/tracks" className="navbar__dropdown-link">
@@ -193,6 +193,9 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
           </Link>
 
           <span className="mobile-drawer__subheading">Conference & Research</span>
+          <Link to="/about-conference" className="mobile-drawer__link" onClick={closeMobile}>
+            About Conference
+          </Link>
           <Link to="/call-for-papers" className="mobile-drawer__link" onClick={closeMobile}>
             Call for Papers
           </Link>
