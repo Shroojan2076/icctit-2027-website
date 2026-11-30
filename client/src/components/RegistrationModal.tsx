@@ -32,7 +32,7 @@ const loadRazorpayScript = (): Promise<boolean> => {
 export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   isOpen,
   onClose,
-  defaultCategory = 'PROFESSIONAL_IEEE'
+  defaultCategory = 'STUDENT_IEEE'
 }) => {
   const [category, setCategory] = useState(defaultCategory);
   const [delegateType, setDelegateType] = useState<'INDIAN_INR' | 'INTERNATIONAL_USD'>('INDIAN_INR');
@@ -339,7 +339,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     <option value="PROFESSIONAL_IEEE">IEEE Academic Professional — ₹6,500</option>
                     <option value="STUDENT_NON_IEEE">Non-IEEE Student — ₹6,000</option>
                     <option value="STUDENT_IEEE">IEEE Student — ₹5,500</option>
-                    <option value="INDUSTRY">Industry — ₹9,000</option>
+                    <option value="ATTENDEE">Industry — ₹9,000</option>
                   </select>
                 </div>
 
