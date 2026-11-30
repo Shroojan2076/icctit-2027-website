@@ -179,7 +179,7 @@ export const HomePage: React.FC = () => {
             <div className="hp-st">
               <h4>Camera-ready check</h4>
               <p>
-                Upload ICSCSD2026-ID_&lt;PaperID&gt;.zip with .docx or .tex source files. The paper must be 4–6 pages with under 10% similarity.
+                Upload ICCTIT2027-ID_&lt;PaperID&gt;.zip with .docx or .tex source files. The paper must be 4–6 pages with under 10% similarity.
               </p>
               <Link to="/camera-ready-submission">Upload zip</Link>
             </div>
