@@ -104,23 +104,26 @@ export const lookupAuthor = async (req: Request, res: Response) => {
     const [matchedVerifications, matchedRazorpay, matchedSubmissions] = await Promise.all([
       prisma.paymentVerification.findMany({
         where: { OR: [
-          { email: { contains: q, mode: 'insensitive' } },
-          { cmtPaperId: { contains: q, mode: 'insensitive' } },
-          { paytmTransactionId: { contains: q, mode: 'insensitive' } }
-        ] }, orderBy: { createdAt: 'desc' }, take: 50
+          { email: { equals: q, mode: 'insensitive' } },
+          { cmtPaperId: { equals: q, mode: 'insensitive' } },
+          { paytmTransactionId: { equals: q, mode: 'insensitive' } }
+        ] }, orderBy: { createdAt: 'desc' }, take: 20,
+        select: { id: true, cmtPaperId: true, verified: true, createdAt: true }
       }),
       prisma.razorpayOrder.findMany({
         where: { OR: [
-          { email: { contains: q, mode: 'insensitive' } },
-          { cmtPaperId: { contains: q, mode: 'insensitive' } },
-          { registrationId: { contains: q, mode: 'insensitive' } }
-        ] }, orderBy: { createdAt: 'desc' }, take: 50
+          { email: { equals: q, mode: 'insensitive' } },
+          { cmtPaperId: { equals: q, mode: 'insensitive' } },
+          { registrationId: { equals: q, mode: 'insensitive' } }
+        ] }, orderBy: { createdAt: 'desc' }, take: 20,
+        select: { registrationId: true, category: true, status: true, createdAt: true, razorpayPaymentId: true }
       }),
       prisma.cameraReadySubmission.findMany({
         where: { OR: [
-          { cmtPaperId: { contains: q, mode: 'insensitive' } },
-          { registrationNumber: { contains: q, mode: 'insensitive' } }
-        ] }, orderBy: { submittedAt: 'desc' }, take: 50
+          { cmtPaperId: { equals: q, mode: 'insensitive' } },
+          { registrationNumber: { equals: q, mode: 'insensitive' } }
+        ] }, orderBy: { submittedAt: 'desc' }, take: 20,
+        select: { cmtPaperId: true, registrationNumber: true, sourceFormat: true, pageCount: true, status: true, ecfStatus: true, submittedAt: true }
       })
     ]);
 
