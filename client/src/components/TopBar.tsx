@@ -2,17 +2,11 @@ import React from 'react';
 import { Calendar, ExternalLink } from 'lucide-react';
 
 interface TopBarProps {
-  ieeeRecordNumber?: string;
-  isbn?: string;
   datesText?: string;
-  contactEmail?: string;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
-  ieeeRecordNumber = '',
-  isbn = '',
   datesText = '29–31 July 2027 · VIT, Pune',
-  contactEmail = ''
 }) => {
   return (
     <div className="topbar">
