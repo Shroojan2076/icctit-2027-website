@@ -56,35 +56,19 @@ export const submitContactInquiry = async (req: Request, res: Response) => {
       return res.status(400).json({ success: false, message: 'Name, email, and message are required.' });
     }
     const subj = subject || 'General Conference Inquiry';
-    try {
-      const created = await withDbRetry(() =>
-        prisma.contactInquiry.create({
-          data: { name, email, subject: subj, message }
-        })
-      );
-      return res.status(201).json({
-        success: true,
-        message: 'Your inquiry has been received by the ICCTIT 2027 Conference Secretariat. We will respond within 24-48 business hours.',
-        data: created
-      });
-    } catch {
-      const inquiry = {
-        id: FallbackStore.contactInquiries.length + 1,
-        name,
-        email,
-        subject: subj,
-        message,
-        createdAt: new Date()
-      };
-      FallbackStore.contactInquiries.unshift(inquiry);
-      return res.status(201).json({
-        success: true,
-        message: 'Your inquiry has been received by the ICCTIT 2027 Conference Secretariat. We will respond within 24-48 business hours.',
-        data: inquiry
-      });
-    }
+    const created = await withDbRetry(() =>
+      prisma.contactInquiry.create({
+        data: { name: String(name).trim(), email: String(email).trim().toLowerCase(), subject: subj, message: String(message).trim() }
+      })
+    );
+    return res.status(201).json({
+      success: true,
+      message: 'Your inquiry has been received by the ICCTIT 2027 Conference Secretariat. We will respond within 24-48 business hours.',
+      data: created
+    });
   } catch (err: any) {
-    return res.status(500).json({ success: false, message: err.message });
+    console.error('Contact inquiry submission failed:', err);
+    return res.status(503).json({ success: false, message: 'Your inquiry could not be saved right now. Please retry.' });
   }
 };
 
