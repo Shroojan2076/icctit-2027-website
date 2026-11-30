@@ -29,7 +29,13 @@ import {
   updateProposalStatusApi,
   fetchAdminVerifications,
   toggleVerificationApi,
-  useBootstrap
+  useBootstrap,
+  fetchAdminContent,
+  saveAdminConfig,
+  createAdminContent,
+  updateAdminContent,
+  deleteAdminContent,
+  AdminContentResponse
 } from '../api/client';
 import { ProposalSubmission, PaymentVerification } from '../types';
 
@@ -44,12 +50,121 @@ export const AdminDashboardPage: React.FC = () => {
   const [loginError, setLoginError] = useState<string | null>(null);
 
   // Dashboard Data State
-  const [activeTab, setActiveTab] = useState<'PROPOSALS' | 'VERIFICATIONS' | 'DATES' | 'TRACKS'>('PROPOSALS');
+  const [activeTab, setActiveTab] = useState('PROPOSALS');
   const [stats, setStats] = useState<any>(null);
   const [proposals, setProposals] = useState<ProposalSubmission[]>([]);
   const [verifications, setVerifications] = useState<PaymentVerification[]>([]);
   const [loadingData, setLoadingData] = useState(false);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
+  const [adminContent, setAdminContent] = useState<AdminContentResponse | null>(null);
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [editorResource, setEditorResource] = useState('');
+  const [editorId, setEditorId] = useState<number | null>(null);
+  const [editorValues, setEditorValues] = useState<Record<string, any>>({});
+  const [editorError, setEditorError] = useState<string | null>(null);
+  const [savingEditor, setSavingEditor] = useState(false);
+  const [configValues, setConfigValues] = useState<Record<string, any>>({});
+  const [savingConfig, setSavingConfig] = useState(false);
+
+  const refreshAdminContent = async () => {
+    const content = await fetchAdminContent();
+    setAdminContent(content);
+    if (content.config) setConfigValues(content.config as any);
+  };
+
+  const resourceDefinitions: Record<string, { title: string; fields: Array<{ key: string; label: string; type?: string }> }> = {
+    dates: { title: 'Important dates', fields: [
+      { key: 'label', label: 'Milestone label' }, { key: 'dateText', label: 'Display date' }, { key: 'isoDate', label: 'Date (ISO)', type: 'date' },
+      { key: 'extendedText', label: 'Additional details', type: 'textarea' }, { key: 'category', label: 'Category', type: 'dateCategory' },
+      { key: 'displayOrder', label: 'Display order', type: 'number' }, { key: 'isActive', label: 'Visible on website', type: 'boolean' }
+    ]},
+    tracks: { title: 'Research tracks', fields: [
+      { key: 'trackNumber', label: 'Track number', type: 'number' }, { key: 'title', label: 'Title' }, { key: 'slug', label: 'URL slug' },
+      { key: 'iconName', label: 'Icon name' }, { key: 'topics', label: 'Topics (one per line)', type: 'textarea' }
+    ]},
+    committee: { title: 'Committee members', fields: [
+      { key: 'fullName', label: 'Full name' }, { key: 'roleOrAffiliation', label: 'Role / affiliation' },
+      { key: 'category', label: 'Category', type: 'committeeCategory' }, { key: 'categoryLabel', label: 'Category label' }, { key: 'displayOrder', label: 'Display order', type: 'number' }
+    ]},
+    tiers: { title: 'Registration tiers', fields: [
+      { key: 'memberCategory', label: 'Category key' }, { key: 'indianFeeDisplay', label: 'Indian fee display' },
+      { key: 'indianBaseFeeInr', label: 'Base fee (INR)', type: 'number' }, { key: 'gstPercent', label: 'GST (%)', type: 'number' },
+      { key: 'indianTotalFeeInr', label: 'Total fee (INR)', type: 'number' }, { key: 'foreignFeeUsd', label: 'International fee (USD)', type: 'number' },
+      { key: 'isIeeeMember', label: 'IEEE member tier', type: 'boolean' }, { key: 'participantType', label: 'Participant type', type: 'participantType' }, { key: 'displayOrder', label: 'Display order', type: 'number' }
+    ]},
+    speakers: { title: 'Speakers', fields: [
+      { key: 'name', label: 'Name' }, { key: 'role', label: 'Role' }, { key: 'title', label: 'Title' }, { key: 'affiliation', label: 'Affiliation' },
+      { key: 'talkTitle', label: 'Talk title' }, { key: 'topic', label: 'Topic' }, { key: 'bio', label: 'Biography', type: 'textarea' },
+      { key: 'photoUrl', label: 'Photo URL' }, { key: 'scholarUrl', label: 'Google Scholar URL' }, { key: 'isKeynote', label: 'Keynote speaker', type: 'boolean' }, { key: 'displayOrder', label: 'Display order', type: 'number' }
+    ]},
+    hotels: { title: 'Hotels', fields: [
+      { key: 'name', label: 'Hotel name' }, { key: 'location', label: 'Location' }, { key: 'distanceKm', label: 'Distance (km)', type: 'number' },
+      { key: 'distanceLabel', label: 'Distance label' }, { key: 'mapUrl', label: 'Map URL' }, { key: 'description', label: 'Description', type: 'textarea' },
+      { key: 'rating', label: 'Rating' }, { key: 'photoUrl', label: 'Photo URL' }, { key: 'attribution', label: 'Photo attribution' }, { key: 'displayOrder', label: 'Display order', type: 'number' }
+    ]},
+    attractions: { title: 'Attractions', fields: [
+      { key: 'title', label: 'Attraction name' }, { key: 'description', label: 'Description', type: 'textarea' }, { key: 'distanceKm', label: 'Distance (km)', type: 'number' },
+      { key: 'distanceLabel', label: 'Distance label' }, { key: 'photoUrl', label: 'Photo URL' }, { key: 'photoAuthor', label: 'Photo author' },
+      { key: 'photoCredit', label: 'Photo credit' }, { key: 'license', label: 'License' }, { key: 'licenseType', label: 'License type' }, { key: 'displayOrder', label: 'Display order', type: 'number' }
+    ]}
+  };
+
+  const configFields = [
+    { key: 'conferenceName', label: 'Conference name' }, { key: 'shortName', label: 'Short name' }, { key: 'ieeeRecordNumber', label: 'IEEE record number' },
+    { key: 'isbn', label: 'ISBN' }, { key: 'instituteName', label: 'Institute name' }, { key: 'instituteSubtitle', label: 'Institute subtitle' },
+    { key: 'conferenceDatesText', label: 'Conference dates (display)' }, { key: 'startDate', label: 'Start date', type: 'date' }, { key: 'endDate', label: 'End date', type: 'date' },
+    { key: 'contactEmail', label: 'Contact email' }, { key: 'cmtSubmissionUrl', label: 'CMT submission URL' }, { key: 'cmtGuidelinesUrl', label: 'CMT guidelines URL' },
+    { key: 'authorGuidelinesUrl', label: 'Author guidelines URL' }, { key: 'tutorialFormUrl', label: 'Tutorial proposal URL' }, { key: 'specialSessionUrl', label: 'Special session URL' },
+    { key: 'reviewerFormUrl', label: 'Reviewer form URL' }, { key: 'vierpStudentUrl', label: 'VIERP student URL' }, { key: 'vierpExternalUrl', label: 'VIERP external URL' },
+    { key: 'aboutConference', label: 'About conference (one paragraph per line)', type: 'textarea' },
+    { key: 'aboutInstitute', label: 'About institute (one paragraph per line)', type: 'textarea' }, { key: 'cmtAcknowledgment', label: 'CMT acknowledgment', type: 'textarea' }
+  ];
+
+  const openEditor = (resource: string, item?: any) => {
+    setEditorResource(resource); setEditorId(item?.id ?? null); setEditorError(null);
+    const fields = resourceDefinitions[resource].fields;
+    const initial: Record<string, any> = {};
+    fields.forEach(field => {
+      const value = item?.[field.key];
+      initial[field.key] = field.type === 'textarea' && Array.isArray(value) ? value.join('\n') :
+        field.type === 'date' && value ? String(value).slice(0, 10) : (value ?? (field.type === 'boolean' ? (field.key === 'isActive' ? true : false) : ''));
+      if (resource === 'tracks' && field.key === 'topics' && item?.topics) initial.topics = item.topics.map((topic: any) => topic.topicText).join('\n');
+    });
+    setEditorValues(initial); setEditorOpen(true);
+  };
+
+  const saveEditor = async (event: React.FormEvent) => {
+    event.preventDefault(); setSavingEditor(true); setEditorError(null);
+    try {
+      const payload: Record<string, any> = { ...editorValues };
+      resourceDefinitions[editorResource].fields.forEach(field => {
+        if (field.type === 'number') payload[field.key] = Number(payload[field.key] || 0);
+        if (field.type === 'boolean') payload[field.key] = Boolean(payload[field.key]);
+        if (field.key === 'topics') payload.topics = String(payload.topics || '').split('\n').map((v: string) => v.trim()).filter(Boolean);
+        if (field.key === 'isoDate' && !payload.isoDate) payload.isoDate = null;
+      });
+      if (editorId) await updateAdminContent(editorResource, editorId, payload);
+      else await createAdminContent(editorResource, payload);
+      await refreshAdminContent(); await refetchBootstrap();
+      setEditorOpen(false); setActionMessage('Content saved successfully.');
+    } catch (error: any) { setEditorError(error.message || 'Unable to save content.'); }
+    finally { setSavingEditor(false); }
+  };
+
+  const removeContent = async (resource: string, id: number) => {
+    if (!confirm('Delete this item? This cannot be undone.')) return;
+    try { await deleteAdminContent(resource, id); await refreshAdminContent(); await refetchBootstrap(); setActionMessage('Content deleted.'); }
+    catch (error: any) { alert(error.message || 'Unable to delete content.'); }
+  };
+
+  const saveConfiguration = async (event: React.FormEvent) => {
+    event.preventDefault(); setSavingConfig(true);
+    try {
+      const payload = { ...configValues, aboutConference: String(configValues.aboutConference || []).split('\n').map((v: string) => v.trim()).filter(Boolean), aboutInstitute: String(configValues.aboutInstitute || []).split('\n').map((v: string) => v.trim()).filter(Boolean) };
+      await saveAdminConfig(payload); await refreshAdminContent(); await refetchBootstrap(); setActionMessage('Conference configuration saved.');
+    } catch (error: any) { alert(error.message || 'Unable to save configuration.'); }
+    finally { setSavingConfig(false); }
+  };
 
   // Date Form Modal
   const [showAddDateModal, setShowAddDateModal] = useState(false);
@@ -81,6 +196,7 @@ export const AdminDashboardPage: React.FC = () => {
   useEffect(() => {
     if (token) {
       loadDashboardData();
+      refreshAdminContent().catch((error) => setActionMessage(error.message || 'Unable to load administrator content.'));
     }
   }, [token]);
 
@@ -342,10 +458,16 @@ export const AdminDashboardPage: React.FC = () => {
         {/* Tab Buttons */}
         <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid var(--color-border-subtle)', paddingBottom: '8px', overflowX: 'auto' }}>
           {[
-            { id: 'PROPOSALS', label: 'Proposals Submitted', count: proposals.length },
-            { id: 'VERIFICATIONS', label: 'Payment Verifications', count: verifications.length },
-            { id: 'DATES', label: 'Important Dates', count: bootstrapData.dates.length },
-            { id: 'TRACKS', label: 'Tracks & Topics', count: bootstrapData.tracks.length }
+            { id: 'PROPOSALS', label: 'Proposals', count: proposals.length },
+            { id: 'VERIFICATIONS', label: 'Verifications', count: verifications.length },
+            { id: 'CONFIG', label: 'Conference Settings' },
+            { id: 'DATES', label: 'Dates', count: adminContent?.dates.length ?? 0 },
+            { id: 'TRACKS', label: 'Tracks', count: adminContent?.tracks.length ?? 0 },
+            { id: 'COMMITTEE', label: 'Committee', count: adminContent?.committee.length ?? 0 },
+            { id: 'TIERS', label: 'Registration Fees', count: adminContent?.tiers.length ?? 0 },
+            { id: 'SPEAKERS', label: 'Speakers', count: adminContent?.speakers.length ?? 0 },
+            { id: 'HOTELS', label: 'Hotels', count: adminContent?.hotels.length ?? 0 },
+            { id: 'ATTRACTIONS', label: 'Attractions', count: adminContent?.attractions.length ?? 0 }
           ].map(tab => (
             <button
               key={tab.id}
@@ -581,7 +703,69 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
         )}
 
-        {/* Add Date Modal */}
+        {activeTab === 'CONFIG' && (
+          <div className="policy-card">
+            <h3>Conference configuration</h3>
+            <form onSubmit={saveConfiguration} className="grid-2" style={{ gap: '14px' }}>
+              {configFields.map(field => (
+                <div className="form-group" key={field.key} style={{ gridColumn: field.type === 'textarea' ? '1 / -1' : undefined }}>
+                  <label className="form-label">{field.label}</label>
+                  {field.type === 'textarea' ? <textarea className="form-input" rows={4} value={Array.isArray(configValues[field.key]) ? configValues[field.key].join('\n') : (configValues[field.key] ?? '')} onChange={e => setConfigValues(v => ({ ...v, [field.key]: e.target.value }))} /> :
+                    <input className="form-input" type={field.type || 'text'} value={field.type === 'date' && configValues[field.key] ? String(configValues[field.key]).slice(0, 10) : (configValues[field.key] ?? '')} onChange={e => setConfigValues(v => ({ ...v, [field.key]: e.target.value }))} />}
+                </div>
+              ))}
+              <div style={{ gridColumn: '1 / -1' }}><button className="btn btn--primary" type="submit" disabled={savingConfig}>{savingConfig ? 'Saving…' : 'Save conference settings'}</button></div>
+            </form>
+          </div>
+        )}
+
+        {['DATES', 'TRACKS', 'COMMITTEE', 'TIERS', 'SPEAKERS', 'HOTELS', 'ATTRACTIONS'].includes(activeTab) && adminContent && (() => {
+          const resource = activeTab.toLowerCase();
+          const resourceKey = resource === 'dates' ? 'dates' : resource === 'tracks' ? 'tracks' : resource === 'committee' ? 'committee' : resource === 'tiers' ? 'tiers' : resource === 'speakers' ? 'speakers' : resource === 'hotels' ? 'hotels' : 'attractions';
+          const rows = (adminContent as any)[resourceKey] || [];
+          const definition = resourceDefinitions[resource];
+          const titleFor = (item: any) => item.title || item.name || item.fullName || item.label || item.memberCategory || `#${item.id}`;
+          return <div className="policy-card">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
+              <h3>{definition.title} ({rows.length})</h3>
+              <button className="btn btn--primary" onClick={() => openEditor(resource)}><Plus size={14} /> Add new</button>
+            </div>
+            <div style={{ overflowX: 'auto' }}><table className="fee-table"><thead><tr><th>Name</th><th>Details</th><th>Actions</th></tr></thead><tbody>
+              {rows.map((item: any) => <tr key={item.id}>
+                <td><strong>{titleFor(item)}</strong></td>
+                <td>{resource === 'tracks' ? `${item.topics?.length || 0} topics` : resource === 'tiers' ? `${item.indianTotalFeeInr} INR / ${item.foreignFeeUsd} USD` : resource === 'dates' ? item.dateText : (item.categoryLabel || item.affiliation || item.location || item.distanceLabel || '')}</td>
+                <td><div style={{ display: 'flex', gap: '8px' }}><button type="button" className="btn btn--outline" onClick={() => openEditor(resource, item)}><Edit2 size={14} /> Edit</button><button type="button" className="btn btn--outline" onClick={() => removeContent(resource, item.id)} style={{ color: '#dc2626' }}><Trash2 size={14} /> Delete</button></div></td>
+              </tr>)}
+              {rows.length === 0 && <tr><td colSpan={3}>No records yet. Add the first item above.</td></tr>}
+            </tbody></table></div>
+          </div>;
+        })()}
+
+        {editorOpen && (
+          <div className="modal-backdrop modal-backdrop--open">
+            <div className="modal-dialog" style={{ maxWidth: '760px', maxHeight: '90vh', overflowY: 'auto' }}>
+              <div className="modal-header"><h3>{editorId ? 'Edit' : 'Add'} {resourceDefinitions[editorResource]?.title}</h3><button type="button" onClick={() => setEditorOpen(false)}><XCircle size={20} /></button></div>
+              <div className="modal-body"><form onSubmit={saveEditor} className="grid-2" style={{ gap: '12px' }}>
+                {resourceDefinitions[editorResource]?.fields.map(field => {
+                  const value = editorValues[field.key] ?? '';
+                  const update = (next: any) => setEditorValues(current => ({ ...current, [field.key]: next }));
+                  const choices: Record<string, string[]> = { dateCategory: ['PAPER', 'TUTORIAL', 'SPECIAL_SESSION', 'REGISTRATION', 'CONFERENCE'], committeeCategory: ['PATRON', 'GENERAL_CHAIR', 'GENERAL_CO_CHAIR', 'ADVISORY_COMMITTEE', 'TECHNICAL_PROGRAM_COMMITTEE', 'TUTORIAL_COMMITTEE', 'PUBLICATION_COMMITTEE', 'TREASURER'], participantType: ['PROFESSIONAL', 'STUDENT', 'ATTENDEE'] };
+                  return <div className="form-group" key={field.key} style={{ gridColumn: field.type === 'textarea' ? '1 / -1' : undefined }}>
+                    <label className="form-label">{field.label}</label>
+                    {field.type === 'boolean' ? <label><input type="checkbox" checked={Boolean(value)} onChange={e => update(e.target.checked)} /> Enabled</label> :
+                      field.type === 'textarea' ? <textarea className="form-input" rows={4} value={value} onChange={e => update(e.target.value)} /> :
+                      choices[field.type || ''] ? <select className="form-select" value={value} onChange={e => update(e.target.value)}>{choices[field.type || ''].map(choice => <option key={choice} value={choice}>{choice}</option>)}</select> :
+                      <input className="form-input" type={field.type === 'number' ? 'number' : (field.type === 'date' ? 'date' : 'text')} value={value} onChange={e => update(e.target.value)} required={['label', 'dateText', 'title', 'name', 'fullName', 'memberCategory', 'affiliation', 'bio', 'mapUrl', 'description'].includes(field.key)} />}
+                  </div>;
+                })}
+                {editorError && <div className="alert-box alert-box--danger" style={{ gridColumn: '1 / -1' }}>{editorError}</div>}
+                <div className="modal-footer" style={{ gridColumn: '1 / -1' }}><button type="button" className="btn btn--outline" onClick={() => setEditorOpen(false)}>Cancel</button><button type="submit" className="btn btn--primary" disabled={savingEditor}>{savingEditor ? 'Saving…' : 'Save changes'}</button></div>
+              </form></div>
+            </div>
+          </div>
+        )}
+
+                {/* Add Date Modal */}
         {showAddDateModal && (
           <div className="modal-backdrop modal-backdrop--open">
             <div className="modal-dialog" style={{ maxWidth: '440px' }}>
