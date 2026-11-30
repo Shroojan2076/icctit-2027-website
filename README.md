@@ -103,24 +103,20 @@ npm --prefix server install
 ```
 
 ### 2. Configure Environment Variables
-Create `server/.env` based on `server/.env.example`:
+
+Copy `server/.env.example` to `server/.env` and replace every placeholder with your own local values. Never commit `server/.env`.
+
+Generate a strong JWT secret:
+
 ```bash
-Copy `server/.env.example` to `server/.env`, then replace every placeholder with your own local values. Never commit `server/.env`.
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-Default configuration:
-```env
-PORT=5000
-NODE_ENV=development
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/icscsd2026?schema=public"
-JWT_SECRET="icscsd_2026_super_secret_jwt_key_vit_pune"
-CORS_ORIGIN="http://localhost:5173"
-ADMIN_EMAIL="admin@vit.edu"
-ADMIN_PASSWORD="Admin@ICCTIT2027"
-```
+Set a unique administrator email and password (at least 12 characters). The database must be running and migrated before seeding. Run `npm run prisma:seed` from the `server` directory to create the administrator account with a bcrypt-hashed password. The configured seed password is synchronized to that account whenever the seed script is run.
 
-> **Note on Standalone / Fallback Mode:**
-> If PostgreSQL is not running locally, both frontend and backend seamlessly operate using the built-in in-memory fallback store. The fallback includes an initial set of research tracks, committee members, and pricing data.
+Admin login requires PostgreSQL to be connected; there is no environment-variable or in-memory fallback login.
+
+> **Standalone mode:** The public site may use its in-memory fallback for selected content, but administrator authentication requires the database.
 
 ### 3. Run Locally
 Run both client and server concurrently:
@@ -135,9 +131,12 @@ npm run dev
 
 ## 5. Docker Deployment
 
-To spin up the entire stack using Docker Compose:
+Create a root-level `.env` file (next to `docker-compose.yml`) with `POSTGRES_PASSWORD`, `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`. Use unique secrets and do not commit this file. You may also set `CORS_ORIGIN`, `RAZORPAY_KEY_ID`, and `RAZORPAY_KEY_SECRET`.
+
+Then start the stack:
+
 ```bash
-Create a root-level `.env` containing `POSTGRES_PASSWORD`, `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` (and optionally `CORS_ORIGIN` and Razorpay keys), then run:\n```bash\ndocker-compose up --build
+docker-compose up --build
 ```
 
 ## 6. Initial Research Track Catalogue
