@@ -3,6 +3,7 @@ export interface PricingParams {
   delegateType: 'INDIAN_INR' | 'INTERNATIONAL_USD';
   coAuthorCount?: number;
   paymentChannel?: 'RAZORPAY' | 'VIERP_PAYTM';
+  tierOverride?: { indianBaseFeeInr: number; gstPercent: number; indianTotalFeeInr: number; memberCategory: string };
 }
 
 export const ICCTIT_FEE_MATRIX: Record<string, { INR: number; USD: number; label: string }> = {
@@ -20,7 +21,8 @@ export function calculateRegistrationPricing({
   category,
   delegateType,
   coAuthorCount = 0,
-  paymentChannel = 'RAZORPAY'
+  paymentChannel = 'RAZORPAY',
+  tierOverride
 }: PricingParams) {
   const normalized = category.trim().toLowerCase();
   const aliases: Record<string, string> = {
@@ -42,13 +44,14 @@ export function calculateRegistrationPricing({
     throw new Error('International registration pricing has not been provided for ICCTIT 2027.');
   }
   const currency = 'INR';
-  const baseAmount = tier.INR;
+  const baseAmount = tierOverride?.indianBaseFeeInr ?? tier.INR;
   const coAuthorAmount = 0;
   const subtotal = baseAmount;
-  const cgstAmount = 0;
-  const sgstAmount = 0;
-  const totalWithGst = subtotal;
+  const totalWithGst = tierOverride?.indianTotalFeeInr ?? subtotal;
+  const totalTax = Math.max(0, totalWithGst - subtotal);
+  const cgstAmount = Math.round(totalTax / 2);
+  const sgstAmount = totalTax - cgstAmount;
   const convenienceFee = 0;
   const totalPayable = +(totalWithGst + convenienceFee).toFixed(2);
-  return { categoryKey: key, categoryLabel: tier.label, currency, baseAmount, coAuthorCount: 0, coAuthorAmount, subtotal, cgstAmount, sgstAmount, totalWithGst, convenienceFee, totalPayable };
+  return { categoryKey: key, categoryLabel: tierOverride?.memberCategory || tier.label, currency, baseAmount, coAuthorCount: 0, coAuthorAmount, subtotal, cgstAmount, sgstAmount, totalWithGst, convenienceFee, totalPayable };
 }
