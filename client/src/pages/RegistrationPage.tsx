@@ -217,9 +217,9 @@ export const RegistrationPage: React.FC = () => {
                   <td>
                     <strong>Non-IEEE Academic Professional</strong>
                   </td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>₹6,000</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>₹7,000</td>
                   <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", color: 'var(--color-text-muted)' }}>—</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 800, color: 'var(--color-navy-950)' }}>₹6,000</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 800, color: 'var(--color-navy-950)' }}>₹7,000</td>
                   <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 700, color: 'var(--color-emerald-600)' }}>—</td>
                   <td style={{ textAlign: 'center' }}>
                     <button
@@ -238,9 +238,9 @@ export const RegistrationPage: React.FC = () => {
                     <strong>IEEE Academic Professional</strong>
                     <span className="badge badge--primary" style={{ marginLeft: '8px', fontSize: '0.65rem' }}>IEEE Discount</span>
                   </td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>₹5,500</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>₹6,500</td>
                   <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", color: 'var(--color-text-muted)' }}>—</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 800, color: 'var(--color-ieee-blue)' }}>₹5,500</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 800, color: 'var(--color-ieee-blue)' }}>₹6,500</td>
                   <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 700, color: 'var(--color-emerald-600)' }}>—</td>
                   <td style={{ textAlign: 'center' }}>
                     <button
