@@ -173,7 +173,7 @@ export const staticFallbackData: BootstrapResponse = {
     endDate: "2027-07-31T18:00:00.000Z",
     cmtSubmissionUrl: "",
     cmtGuidelinesUrl: "",
-    authorGuidelinesUrl: "https://www.ieee.org/conferences/publishing/templates.html",
+    authorGuidelinesUrl: "",
     contactEmail: "",
     tutorialFormUrl: "",
     specialSessionUrl: "",
@@ -182,7 +182,7 @@ export const staticFallbackData: BootstrapResponse = {
     vierpExternalUrl: "https://learner.vierp.in/events",
 aboutConference: [
   "The International Conference on Consumer Technologies and Innovation Transfer (ICCTIT 2027) brings together researchers, academicians, practitioners, and industry professionals to explore advances in consumer technologies and the pathways that translate research into practical innovation.",
-  "The conference encourages interdisciplinary exchange across artificial intelligence, connected devices and the Internet of Things, immersive technologies, human-computer interaction, smart engineering, cybersecurity, and technology commercialization.",
+  "Theme: Technology Transfer for Consumer Satisfaction: Bridging Engineering Innovation and Real-World Impact.",\n  "The conference encourages interdisciplinary exchange across the five published ICCTIT 2027 research tracks.",
   "Through research presentations, expert discussions, and opportunities for collaboration, ICCTIT 2027 aims to connect emerging ideas with real-world needs and foster partnerships between academia and industry."
 ],
 
@@ -198,7 +198,7 @@ aboutInstitute: [
 
 
 
-    cmtAcknowledgment: "The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support."
+    cmtAcknowledgment: ""
   },
   dates: [
     {
