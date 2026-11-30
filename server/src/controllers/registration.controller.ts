@@ -74,7 +74,7 @@ const buildPaymentResponse = (order: {
   category: string;
   currency: string;
   totalPayable: number;
-  razorpayPaymentId: string | null;
+  razorpayPaymentId: string;
 }) => ({
   registrationId: order.registrationId,
   paymentId: order.razorpayPaymentId,
@@ -368,7 +368,7 @@ export const verifyRazorpayPayment = async (req: Request, res: Response) => {
     return res.json({
       success: true,
       message: updateResult.count === 1 ? 'Payment verified and registration confirmed.' : 'Payment was already verified.',
-      data: buildPaymentResponse(updatedOrder)
+      data: buildPaymentResponse({ ...updatedOrder, razorpayPaymentId: updatedOrder.razorpayPaymentId! })
     });
   } catch (err: any) {
     if (err instanceof z.ZodError) {
