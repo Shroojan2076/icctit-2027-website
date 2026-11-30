@@ -68,7 +68,7 @@ export const CameraReadyUploader: React.FC = () => {
       return;
     }
 
-    const expectedZipName = `ICSCSD2026-ID_${cmtPaperId.trim()}.zip`;
+    const expectedZipName = `ICCTIT2027-ID_${cmtPaperId.trim()}.zip`;
     if (!file.name.toLowerCase().includes(cmtPaperId.trim().toLowerCase())) {
       setErrorMsg(`Filename warning: Your zip file is "${file.name}". The required IEEE packaging format is "${expectedZipName}". Please rename your zip archive to match this pattern.`);
       return;
@@ -170,7 +170,7 @@ export const CameraReadyUploader: React.FC = () => {
               <input
                 type="text"
                 className="form-input"
-                placeholder="e.g. REG-ICSCSD2026-123456"
+                placeholder="e.g. REG-ICCTIT2027-123456"
                 value={registrationNumber}
                 onChange={e => setRegistrationNumber(e.target.value)}
               />
@@ -240,7 +240,7 @@ export const CameraReadyUploader: React.FC = () => {
               {file ? file.name : 'Click to browse or drop your .zip archive here'}
             </div>
             <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
-              {file ? `${(file.size / (1024 * 1024)).toFixed(2)} MB · Ready to Validate` : 'Package naming requirement: ICSCSD2026-ID_<PaperID>.zip (Max 50MB)'}
+              {file ? `${(file.size / (1024 * 1024)).toFixed(2)} MB · Ready to Validate` : 'Package naming requirement: ICCTIT2027-ID_<PaperID>.zip (Max 50MB)'}
             </div>
           </div>
 
