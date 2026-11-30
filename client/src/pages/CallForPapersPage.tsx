@@ -1,160 +1,119 @@
-import React, { useState, useMemo } from 'react';
-import { Send, Search, ExternalLink, FileText } from 'lucide-react';
+import React from 'react';
+import { ArrowRight, CalendarDays, ExternalLink, FileText, Send } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useBootstrap } from '../api/client';
 
 export const CallForPapersPage: React.FC = () => {
   const { data } = useBootstrap();
-  const config = data.config;
-  const tracks = data.tracks;
-  const [searchTerm, setSearchTerm] = useState('');
-
-  const filteredTracks = useMemo(() => {
-    if (!searchTerm.trim()) return tracks;
-    const term = searchTerm.toLowerCase();
-    return tracks.filter(t =>
-      t.title.toLowerCase().includes(term) ||
-      t.topics.some(tp => tp.topicText.toLowerCase().includes(term))
-    );
-  }, [tracks, searchTerm]);
+  const { config, dates } = data;
+  const paperDates = dates
+    .filter((date) => date.category === 'PAPER' && date.isActive)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
 
   return (
     <div>
-      {/* Top Breadcrumb & Hero Banner */}
       <section className="section section--dark" style={{ paddingBlock: 'var(--space-10)' }}>
         <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <span className="badge badge--warning" style={{ alignSelf: 'flex-start' }}>
+            {config.shortName} · Paper Submission
+          </span>
           <h1 style={{ fontSize: 'var(--text-3xl)', color: '#ffffff' }}>
-            Call For Papers & Research Tracks
+            Call for Papers
           </h1>
-          <p style={{ color: 'var(--color-border-subtle)', maxWidth: '800px', fontSize: 'var(--text-base)' }}>
-            We invite original, unpublished research papers across 5 cutting-edge technical tracks. Accepted and presented papers will be submitted for inclusion into IEEE Xplore subject to meeting IEEE scope and quality requirements.
+          <p style={{ color: 'var(--color-border-subtle)', maxWidth: '820px', fontSize: 'var(--text-base)', lineHeight: 1.7 }}>
+            Researchers, academicians and industry professionals are invited to submit original, unpublished research that advances consumer technologies and translates innovative ideas into practical impact.
           </p>
-
-          <div style={{ marginTop: '8px' }}>
-            <a
-              href={config.cmtSubmissionUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn--gold"
-            >
-              <Send size={15} />
-              <span>Submit Manuscript</span>
-              <ExternalLink size={13} />
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '4px' }}>
+            <a href={config.cmtSubmissionUrl} target="_blank" rel="noreferrer" className="btn btn--gold">
+              <Send size={15} /> Submit Manuscript <ExternalLink size={13} />
             </a>
+            <Link to="/tracks" className="btn btn--outline">
+              Explore Research Tracks <ArrowRight size={15} />
+            </Link>
           </div>
         </div>
       </section>
 
-      <div className="container" style={{ paddingBlock: 'var(--space-10)' }}>
-        {/* Track Filter & Search Box */}
-        <div className="policy-card" style={{ marginBottom: 'var(--space-8)' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
-            <div>
-              <h2 style={{ fontSize: 'var(--text-xl)', color: 'var(--color-navy-950)', marginBottom: '4px' }}>
-                Explore 5 Research Tracks & 20 Sub-Topics
-              </h2>
-              <p style={{
-                fontSize: 'var(--text-xs)',
-                color: 'var(--color-text-secondary)',
-                fontWeight: 700,
-              }}>
-                Search the five conference tracks using terms such as Generative AI, Agentic AI, Smart Homes, Wearables, Extended Reality, Digital Twins, or Cybersecurity.
-              </p>
-            </div>
-
-            <div style={{ position: 'relative', width: 'min(100%, 320px)' }}>
-              <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--color-text-muted)' }} />
-              <input
-                type="text"
-                className="form-input"
-                style={{ paddingLeft: '36px' }}
-                placeholder="Search topics or keywords..."
-                value={searchTerm}
-                onChange={e => setSearchTerm(e.target.value)}
-              />
-            </div>
+      <section className="section">
+        <div className="container">
+          <div className="section-header">
+            <span className="badge badge--primary">Invitation to authors</span>
+            <h2 style={{ fontSize: 'var(--text-2xl)', color: 'var(--color-navy-950)', marginTop: '8px' }}>
+              Share your research at {config.shortName}
+            </h2>
+            <p>
+              The conference welcomes original contributions that address current research challenges, present meaningful technical advances, or demonstrate practical applications. Submissions should be relevant to the conference scope and prepared in accordance with the applicable author instructions.
+            </p>
           </div>
-        </div>
 
-        {/* 5 Tracks Grid */}
-        <div className="grid-3" style={{ marginBottom: 'var(--space-12)' }}>
-          {filteredTracks.map(track => (
-            <div key={track.id} className="track-card">
-              <div>
-                <div className="track-card__header">
-                  <span className="track-card__number">
-                    {String(track.trackNumber).padStart(2, '0')}
-                  </span>
-                </div>
+          <div className="grid-2">
+            <article className="policy-card" style={{ marginBottom: 0 }}>
+              <div className="policy-card__header">
+                <FileText size={21} style={{ color: 'var(--color-ieee-blue)' }} />
+                <h3 className="policy-card__title">Before submitting</h3>
+              </div>
+              <ul style={{ paddingLeft: '20px', color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)', lineHeight: 1.8 }}>
+                <li>Prepare an original, unpublished manuscript.</li>
+                <li>Ensure the paper is relevant to the conference scope.</li>
+                <li>Follow the required manuscript format and author instructions.</li>
+                <li>Submit your manuscript through the conference submission portal.</li>
+              </ul>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '18px' }}>
+                <a href={config.cmtGuidelinesUrl} target="_blank" rel="noreferrer" className="btn btn--outline" style={{ color: 'var(--color-ieee-blue)', borderColor: 'var(--color-ieee-blue)' }}>
+                  Submission guidelines <ExternalLink size={13} />
+                </a>
+                <a href={config.authorGuidelinesUrl} target="_blank" rel="noreferrer" className="btn btn--outline" style={{ color: 'var(--color-ieee-blue)', borderColor: 'var(--color-ieee-blue)' }}>
+                  Author instructions <ExternalLink size={13} />
+                </a>
+              </div>
+            </article>
 
-                <h3 className="track-card__title">
-                  {track.title}
-                </h3>
-
-                <div className="track-card__topics">
-                  {track.topics.map(topic => (
-                    <div key={topic.id} className="track-card__topic-item">
-                      <span className="track-card__topic-bullet">›</span>
-                      <span>{topic.topicText}</span>
+            <article className="policy-card" style={{ marginBottom: 0 }}>
+              <div className="policy-card__header">
+                <CalendarDays size={21} style={{ color: 'var(--color-accent-gold)' }} />
+                <h3 className="policy-card__title">Important paper dates</h3>
+              </div>
+              {paperDates.length > 0 ? (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                  {paperDates.map((date) => (
+                    <div key={date.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', paddingBottom: '12px', borderBottom: '1px solid var(--color-border-subtle)' }}>
+                      <div>
+                        <p style={{ color: 'var(--color-text-primary)', fontSize: 'var(--text-sm)', fontWeight: 700 }}>{date.label}</p>
+                        {date.extendedText && <p style={{ color: 'var(--color-text-muted)', fontSize: 'var(--text-xs)', marginTop: '3px' }}>{date.extendedText}</p>}
+                      </div>
+                      <span style={{ color: 'var(--color-ieee-blue)', fontSize: 'var(--text-sm)', fontWeight: 700, whiteSpace: 'nowrap' }}>{date.dateText}</span>
                     </div>
                   ))}
                 </div>
-              </div>
+              ) : (
+                <p className="policy-card__body">Paper deadlines will be announced soon.</p>
+              )}
+            </article>
+          </div>
 
-              <div style={{ paddingTop: '16px', borderTop: '1px solid var(--color-border-subtle)', marginTop: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-                  4 Sub-Topics
-                </span>
-                <a
-                  href={config.cmtSubmissionUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    fontSize: 'var(--text-xs)',
-                    fontWeight: 700,
-                    color: 'var(--color-ieee-blue)',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px'
-                  }}
-                >
-                  <span>Submit to Track {track.trackNumber}</span>
-                  <ExternalLink size={12} />
-                </a>
-              </div>
+          <div className="policy-card" style={{ marginTop: 'var(--space-8)', borderLeft: '4px solid var(--color-ieee-blue)' }}>
+            <div className="policy-card__header">
+              <FileText size={20} style={{ color: 'var(--color-ieee-blue)' }} />
+              <h3 className="policy-card__title">Microsoft CMT Service Acknowledgment</h3>
             </div>
-          ))}
-        </div>
-
-        {/* Microsoft CMT Acknowledgment Box */}
-        <div className="policy-card" style={{ borderLeft: '4px solid var(--color-ieee-blue)' }}>
-          <div className="policy-card__header">
-            <FileText size={20} style={{ color: 'var(--color-ieee-blue)' }} />
-            <h3 className="policy-card__title">
-              Microsoft CMT Service Acknowledgment
-            </h3>
+            <p className="policy-card__body" style={{ fontStyle: 'italic' }}>
+              {config.cmtAcknowledgment}
+            </p>
           </div>
 
-          <p className="policy-card__body" style={{ fontStyle: 'italic', marginBottom: '16px' }}>
-            "{config.cmtAcknowledgment}"
-          </p>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px', borderTop: '1px solid var(--color-border-subtle)', paddingTop: '12px' }}>
-            <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-muted)' }}>
-              Submissions strictly via <strong>cmt3.research.microsoft.com/ICSCSD2026</strong>
-            </span>
-            <a
-              href="https://cmt3.research.microsoft.com/ICSCSD2026"
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn--primary"
-              style={{ fontSize: '0.8rem', padding: '6px 16px' }}
-            >
-              <span>Go to Microsoft CMT Author Console</span>
-              <ExternalLink size={12} />
-            </a>
+          <div style={{ marginTop: 'var(--space-8)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
+            <div>
+              <h3 style={{ color: 'var(--color-navy-950)', fontSize: 'var(--text-lg)', fontWeight: 700 }}>Find the right topic for your paper</h3>
+              <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)' }}>Review the conference research tracks before preparing your submission.</p>
+            </div>
+            <Link to="/tracks" className="btn btn--primary">
+              View research tracks <ArrowRight size={15} />
+            </Link>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 };
+
+export default CallForPapersPage;
