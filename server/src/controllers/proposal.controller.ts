@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { z } from 'zod';
-import { prisma, FallbackStore } from '../config/db';
+import { prisma } from '../config/db';
 
 const proposalSchema = z.object({
   proposalType: z.enum(['TUTORIAL', 'SPECIAL_SESSION']),
@@ -78,27 +78,9 @@ export const submitProposal = async (req: Request, res: Response) => {
       status: 'SUBMITTED' as const
     };
 
-    let record: any = null;
-
-    if (FallbackStore.isDbConnected) {
-      try {
-        record = await prisma.proposalSubmission.create({
-          data: submissionData
-        });
-      } catch (dbErr) {
-        console.warn('DB proposal create failed, using FallbackStore:', (dbErr as Error).message);
-      }
-    }
-
-    if (!record) {
-      record = {
-        id: FallbackStore.proposals.length + 1,
-        ...submissionData,
-        createdAt: new Date(),
-        updatedAt: new Date()
-      };
-      FallbackStore.proposals.unshift(record);
-    }
+    const record = await prisma.proposalSubmission.create({
+      data: submissionData
+    });
 
     return res.status(201).json({
       success: true,
@@ -121,9 +103,11 @@ export const submitProposal = async (req: Request, res: Response) => {
       });
     }
     console.error('Proposal submission error:', error);
-    return res.status(500).json({
+    return res.status(error?.code?.startsWith?.('P1') ? 503 : 500).json({
       success: false,
-      message: 'Failed to submit proposal: ' + (error.message || 'Unknown error')
+      message: error?.code?.startsWith?.('P1')
+        ? 'Proposal submission is temporarily unavailable because the database cannot be reached. Please retry.'
+        : 'Failed to submit proposal. Please retry or contact the conference organizers.'
     });
   }
 };
