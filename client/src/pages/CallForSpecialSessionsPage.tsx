@@ -184,13 +184,13 @@ export const CallForSpecialSessionsPage: React.FC = () => {
               <span>Submit In-App Form Now</span>
             </button>
             <a
-              href="https://tinyurl.com/icscsdcallforspecialsession"
+              href="/contact"
               target="_blank"
               rel="noreferrer"
               className="btn btn--outline"
               style={{ color: 'var(--color-navy-900)', borderColor: 'var(--color-border-strong)' }}
             >
-              <span>Open External Form</span>
+              <span>Contact for Proposal Details</span>
               <ExternalLink size={14} />
             </a>
           </div>
