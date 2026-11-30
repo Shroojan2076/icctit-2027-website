@@ -94,10 +94,10 @@ export const CallForPapersPage: React.FC = () => {
           <div className="policy-card" style={{ marginTop: 'var(--space-8)', borderLeft: '4px solid var(--color-ieee-blue)' }}>
             <div className="policy-card__header">
               <FileText size={20} style={{ color: 'var(--color-ieee-blue)' }} />
-              <h3 className="policy-card__title">Microsoft CMT Service Acknowledgment</h3>
+              <h3 className="policy-card__title">Submission Platform</h3>
             </div>
             <p className="policy-card__body" style={{ fontStyle: 'italic' }}>
-              {config.cmtAcknowledgment}
+              The submission platform and submission link will be announced by the organizers.
             </p>
           </div>
 
