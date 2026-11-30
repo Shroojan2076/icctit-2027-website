@@ -61,13 +61,13 @@ export const RegistrationPage: React.FC = () => {
       id: 1,
       title: '1. Author Registration Requirements',
       content:
-        'To be included in the ICSCSD 2026 Conference Program and submitted to IEEE Xplore, at least one author of each accepted paper must complete author registration by 15 September 2026. The registered author name, affiliation, and Microsoft CMT Paper ID must match the accepted manuscript record exactly. Each registration covers publication of one accepted paper (4–6 pages). An electronic copyright form (eCF) must be submitted through Microsoft CMT.'
+        'To be included in the ICCTIT 2027 Conference Program and submitted to IEEE Xplore, at least one author of each accepted paper must complete author registration by To be announced. The registered author name, affiliation, and Microsoft CMT Paper ID must match the accepted manuscript record exactly. Each registration covers publication of one accepted paper (4–6 pages). An electronic copyright form (eCF) must be submitted through Microsoft CMT.'
     },
     {
       id: 2,
       title: '2. Registration Entitlements',
       content:
-        'Each full author registration entitles one delegate to: access to all technical tracks, keynote sessions, paper presentation slot, official conference kit, delegate badge, presentation/participation certificate, and conference lunches and refreshment breaks during November 25–27, 2026. Co-authors and accompanying persons attending sessions must register separately under the Co-Author add-on fee.'
+        'Each full author registration entitles one delegate to: access to all technical tracks, keynote sessions, paper presentation slot, official conference kit, delegate badge, presentation/participation certificate, and conference lunches and refreshment breaks during 29–31 July 2027. Co-authors and accompanying persons attending sessions must register separately under the Co-Author add-on fee.'
     },
     {
       id: 3,
@@ -115,7 +115,7 @@ export const RegistrationPage: React.FC = () => {
       id: 10,
       title: '10. Visa Support Letters',
       content:
-        'Official Visa Support Letters will be issued exclusively to registered international delegates who have completed full fee payment. Letters are issued solely for the purpose of facilitating visa applications to attend ICSCSD 2026 and do not imply any financial sponsorship, travel support, or responsibility on the part of VIT Pune or IEEE.'
+        'Official Visa Support Letters will be issued exclusively to registered international delegates who have completed full fee payment. Letters are issued solely for the purpose of facilitating visa applications to attend ICCTIT 2027 and do not imply any financial sponsorship, travel support, or responsibility on the part of VIT Pune or IEEE.'
     },
     {
       id: 11,
@@ -127,13 +127,13 @@ export const RegistrationPage: React.FC = () => {
       id: 12,
       title: '12. Code of Conduct & Anti-Harassment',
       content:
-        'ICSCSD 2026 is committed to providing an inclusive, safe, and harassment-free environment for all participants regardless of gender, sexual orientation, disability, physical appearance, race, nationality, or religion. Unacceptable behavior in oral sessions, online chat rooms, or social functions will result in immediate expulsion without refund and reporting to home institutions.'
+        'ICCTIT 2027 is committed to providing an inclusive, safe, and harassment-free environment for all participants regardless of gender, sexual orientation, disability, physical appearance, race, nationality, or religion. Unacceptable behavior in oral sessions, online chat rooms, or social functions will result in immediate expulsion without refund and reporting to home institutions.'
     },
     {
       id: 13,
       title: '13. Photography & Recording Consent',
       content:
-        'By attending ICSCSD 2026 (in-person or virtually), delegates grant VIT Pune and IEEE the right to record, photograph, broadcast, and archive presentations, discussions, and delegate interactions for academic proceedings, marketing, and institutional documentation.'
+        'By attending ICCTIT 2027 (in-person or virtually), delegates grant VIT Pune and IEEE the right to record, photograph, broadcast, and archive presentations, discussions, and delegate interactions for academic proceedings, marketing, and institutional documentation.'
     },
     {
       id: 14,
@@ -167,7 +167,7 @@ export const RegistrationPage: React.FC = () => {
             Conference Registration & Fee Matrix
           </h1>
           <p style={{ color: 'var(--color-border-subtle)', maxWidth: '820px', fontSize: 'var(--text-base)' }}>
-            Welcome to the official registration portal for ICSCSD 2026. Register your accepted paper or attendee pass through the integrated Razorpay checkout or via VIT Pune vierp portal.
+            Welcome to the official registration portal for ICCTIT 2027. Register your accepted paper or attendee pass through the integrated Razorpay checkout or via VIT Pune vierp portal.
           </p>
 
           <div style={{ marginTop: '8px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
@@ -358,7 +358,7 @@ export const RegistrationPage: React.FC = () => {
                 Official VIT Pune VIERP ERP Payment Instructions (Paytm Gateway)
               </h3>
               <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-                Alternative registration pathway retained from legacy ICSCSD VIT ERP system
+                Alternative registration pathway retained from legacy ICCTIT 2027 VIT ERP system
               </span>
             </div>
           </div>
@@ -408,7 +408,7 @@ export const RegistrationPage: React.FC = () => {
                 <strong>Step 3:</strong> Select <strong>Organizing Institute: VIT, Pune</strong>.
               </p>
               <p>
-                <strong>Step 4:</strong> Select <strong>Event: ICSCSD 2026</strong>.
+                <strong>Step 4:</strong> Select <strong>Event: ICCTIT 2027</strong>.
               </p>
               <p>
                 <strong>Step 5:</strong> Click on <strong>Pay Fees</strong>.
@@ -452,7 +452,7 @@ export const RegistrationPage: React.FC = () => {
                 <strong>Step 4:</strong> Choose Organizing Institute: <strong>VIT, Pune</strong>.
               </p>
               <p>
-                <strong>Step 5:</strong> Choose Event: <strong>ICSCSD 2026</strong>.
+                <strong>Step 5:</strong> Choose Event: <strong>ICCTIT 2027</strong>.
               </p>
               <p>
                 <strong>Step 6:</strong> Click on <strong>Pay Fees</strong>, select <strong>PAYTM</strong>, and complete transaction.
