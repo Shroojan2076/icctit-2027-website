@@ -1,5 +1,5 @@
 import React from 'react';
-import { VitLogo, BractLogo, IeeeLogo } from './LogoSvg';
+import { VitLogo } from './LogoSvg';
 
 interface InstitutionalHeaderProps {
   conferenceName?: string;
@@ -40,11 +40,7 @@ export const InstitutionalHeader: React.FC<InstitutionalHeaderProps> = ({
             ({shortName})
           </div>
 
-          <div className="brand-header__overline">
-            <span>IEEE Conference Record #{ieeeRecordNumber}</span>
-            <span>·</span>
-            <span>ISBN: {isbn}</span>
-          </div>
+          <div className="brand-header__overline"><span>29–31 July 2027 · VIT Pune</span></div>
 
           <div className="brand-header__divider" aria-hidden="true" />
 
@@ -53,12 +49,7 @@ export const InstitutionalHeader: React.FC<InstitutionalHeaderProps> = ({
           </p>
         </div>
 
-        {/* Right Logo Cluster: IEEE & IEEE Pune Section */}
-        <div className="brand-header__logo-right">
-          <div className="brand-header__logo-card brand-header__logo-card--light">
-            <IeeeLogo className="h-14 w-auto" />
-          </div>
-        </div>
+        <div className="brand-header__logo-right" aria-hidden="true" />
       </div>
     </header>
   );
