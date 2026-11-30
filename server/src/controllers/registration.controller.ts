@@ -276,7 +276,7 @@ export const verifyRazorpayPayment = async (req: Request, res: Response) => {
       fullName: order ? order.fullName : 'Registered Delegate',
       email: order ? order.email : 'delegate@vit.edu',
       category: order ? order.category : 'Author',
-      totalAmount: order ? order.pricing.totalPayable : 8850,
+      totalAmount: order ? order.pricing.totalPayable : 0,
       currency: order ? order.pricing.currency : 'INR',
       paymentRef: razorpay_payment_id || 'PAY-REF-OK'
     });
