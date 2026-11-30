@@ -87,10 +87,20 @@ async function main() {
 
   // 5. Clear & Seed Registration Tiers
   console.log('Seeding Registration Tiers...');
-  await prisma.registrationTier.deleteMany();
   for (const tier of initialRegistrationTiers) {
-    await prisma.registrationTier.create({
-      data: {
+    await prisma.registrationTier.upsert({
+      where: { memberCategory: tier.memberCategory },
+      update: {
+        indianFeeDisplay: tier.indianFeeDisplay,
+        indianBaseFeeInr: tier.indianBaseFeeInr,
+        gstPercent: tier.gstPercent,
+        indianTotalFeeInr: tier.indianTotalFeeInr,
+        foreignFeeUsd: tier.foreignFeeUsd,
+        isIeeeMember: tier.isIeeeMember,
+        participantType: tier.participantType,
+        displayOrder: tier.displayOrder
+      },
+      create: {
         memberCategory: tier.memberCategory,
         indianFeeDisplay: tier.indianFeeDisplay,
         indianBaseFeeInr: tier.indianBaseFeeInr,
