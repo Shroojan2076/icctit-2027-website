@@ -127,7 +127,7 @@ export const AdminDashboardPage: React.FC = () => {
     fields.forEach(field => {
       const value = item?.[field.key];
       initial[field.key] = field.type === 'textarea' && Array.isArray(value) ? value.join('\n') :
-        field.type === 'date' && value ? String(value).slice(0, 10) : (value ?? (field.type === 'boolean' ? (field.key === 'isActive' ? true : false) : ''));
+        field.type === 'date' && value ? String(value).slice(0, 10) : (value ?? (field.type === 'boolean' ? (field.key === 'isActive' ? true : false) : (field.type === 'dateCategory' ? 'PAPER' : field.type === 'committeeCategory' ? 'GENERAL_CHAIR' : field.type === 'participantType' ? 'PROFESSIONAL' : '')));
       if (resource === 'tracks' && field.key === 'topics' && item?.topics) initial.topics = item.topics.map((topic: any) => topic.topicText).join('\n');
     });
     setEditorValues(initial); setEditorOpen(true);
@@ -160,18 +160,14 @@ export const AdminDashboardPage: React.FC = () => {
   const saveConfiguration = async (event: React.FormEvent) => {
     event.preventDefault(); setSavingConfig(true);
     try {
-      const payload = { ...configValues, aboutConference: String(configValues.aboutConference || []).split('\n').map((v: string) => v.trim()).filter(Boolean), aboutInstitute: String(configValues.aboutInstitute || []).split('\n').map((v: string) => v.trim()).filter(Boolean) };
+      const toParagraphs = (value: unknown) => (Array.isArray(value) ? value : String(value || '').split('\n')).map((v: unknown) => String(v).trim()).filter(Boolean);
+      const payload = { ...configValues, aboutConference: toParagraphs(configValues.aboutConference), aboutInstitute: toParagraphs(configValues.aboutInstitute) };
       await saveAdminConfig(payload); await refreshAdminContent(); await refetchBootstrap(); setActionMessage('Conference configuration saved.');
     } catch (error: any) { alert(error.message || 'Unable to save configuration.'); }
     finally { setSavingConfig(false); }
   };
 
   // Date Form Modal
-  const [showAddDateModal, setShowAddDateModal] = useState(false);
-  const [newDateLabel, setNewDateLabel] = useState('');
-  const [newDateText, setNewDateText] = useState('');
-  const [newDateIso, setNewDateIso] = useState('');
-  const [newDateCategory, setNewDateCategory] = useState<'PAPER' | 'TUTORIAL' | 'SPECIAL_SESSION'>('PAPER');
 
   // Load admin dashboard data when authenticated
   const loadDashboardData = async () => {
@@ -241,53 +237,6 @@ export const AdminDashboardPage: React.FC = () => {
     }
   };
 
-  const handleAddDate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const res = await fetch('/api/admin/dates', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          label: newDateLabel,
-          dateText: newDateText,
-          isoDate: newDateIso || null,
-          category: newDateCategory,
-          displayOrder: 10
-        })
-      });
-      if (res.ok) {
-        setShowAddDateModal(false);
-        setNewDateLabel('');
-        setNewDateText('');
-        setNewDateIso('');
-        setActionMessage('Important Date successfully added');
-        setTimeout(() => setActionMessage(null), 3000);
-        refetchBootstrap();
-      }
-    } catch (err: any) {
-      alert(err.message || 'Failed to add date');
-    }
-  };
-
-  const handleDeleteDate = async (id: number) => {
-    if (!confirm('Are you sure you want to delete this date?')) return;
-    try {
-      const res = await fetch(`/api/admin/dates/${id}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      if (res.ok) {
-        setActionMessage('Date deleted');
-        setTimeout(() => setActionMessage(null), 3000);
-        refetchBootstrap();
-      }
-    } catch (err: any) {
-      alert(err.message || 'Failed to delete date');
-    }
-  };
 
   // If not authenticated, render Login Form
   if (!token) {
@@ -623,86 +572,6 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
         )}
 
-        {/* TAB 3: DATES */}
-        {activeTab === 'DATES' && (
-          <div className="policy-card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-              <h3 style={{ fontSize: 'var(--text-lg)', color: 'var(--color-navy-950)' }}>
-                Important Dates & Milestones ({bootstrapData.dates.length})
-              </h3>
-              <button
-                type="button"
-                onClick={() => setShowAddDateModal(true)}
-                className="btn btn--primary"
-                style={{ fontSize: '0.75rem', padding: '6px 12px' }}
-              >
-                <Plus size={14} />
-                <span>Add Date</span>
-              </button>
-            </div>
-
-            <div style={{ overflowX: 'auto' }}>
-              <table className="fee-table">
-                <thead>
-                  <tr>
-                    <th>Category</th>
-                    <th>Milestone Label</th>
-                    <th>Display Date</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {bootstrapData.dates.map(d => (
-                    <tr key={d.id}>
-                      <td>
-                        <span className="badge badge--primary" style={{ fontSize: '0.7rem' }}>{d.category}</span>
-                      </td>
-                      <td><strong>{d.label}</strong></td>
-                      <td style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-ieee-blue)', fontWeight: 700 }}>{d.dateText}</td>
-                      <td>
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteDate(d.id)}
-                          style={{ background: 'none', border: 'none', color: '#dc2626', cursor: 'pointer' }}
-                        >
-                          <Trash2 size={16} />
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 4: TRACKS */}
-        {activeTab === 'TRACKS' && (
-          <div className="policy-card">
-            <h3 style={{ fontSize: 'var(--text-lg)', color: 'var(--color-navy-950)', marginBottom: '16px' }}>
-              Conference Tracks ({bootstrapData.tracks.length}) & Topics
-            </h3>
-
-            <div className="grid-3" style={{ gap: '16px' }}>
-              {bootstrapData.tracks.map(t => (
-                <div key={t.id} style={{ padding: '14px', borderRadius: 'var(--radius-md)', backgroundColor: 'var(--color-bg-secondary)', border: '1px solid var(--color-border-subtle)' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                    <span className="badge badge--primary">Track {t.trackNumber}</span>
-                  </div>
-                  <h4 style={{ fontSize: '0.85rem', color: 'var(--color-navy-950)', fontWeight: 700, marginBottom: '8px' }}>
-                    {t.title}
-                  </h4>
-                  <ul style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)', paddingLeft: '14px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    {t.topics.map(tp => (
-                      <li key={tp.id}>{tp.topicText}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
         {activeTab === 'CONFIG' && (
           <div className="policy-card">
             <h3>Conference configuration</h3>
@@ -765,79 +634,6 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
         )}
 
-                {/* Add Date Modal */}
-        {showAddDateModal && (
-          <div className="modal-backdrop modal-backdrop--open">
-            <div className="modal-dialog" style={{ maxWidth: '440px' }}>
-              <div className="modal-header">
-                <h3>Add Milestone Date</h3>
-                <button
-                  type="button"
-                  onClick={() => setShowAddDateModal(false)}
-                  style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}
-                >
-                  <XCircle size={20} />
-                </button>
-              </div>
-              <div className="modal-body">
-                <form onSubmit={handleAddDate}>
-                  <div className="form-group">
-                    <label className="form-label form-label--required">Event Label</label>
-                    <input
-                      type="text"
-                      required
-                      className="form-input"
-                      placeholder="e.g. Workshop Proposal Deadline"
-                      value={newDateLabel}
-                      onChange={e => setNewDateLabel(e.target.value)}
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label className="form-label form-label--required">Display Text</label>
-                    <input
-                      type="text"
-                      required
-                      className="form-input"
-                      placeholder="e.g. 29 July 2027"
-                      value={newDateText}
-                      onChange={e => setNewDateText(e.target.value)}
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label className="form-label">Category</label>
-                    <select
-                      value={newDateCategory}
-                      onChange={e => setNewDateCategory(e.target.value as any)}
-                      className="form-select"
-                    >
-                      <option value="PAPER">PAPER</option>
-                      <option value="TUTORIAL">TUTORIAL</option>
-                      <option value="SPECIAL_SESSION">SPECIAL_SESSION</option>
-                    </select>
-                  </div>
-
-                  <div className="modal-footer" style={{ paddingBottom: 0 }}>
-                    <button
-                      type="button"
-                      onClick={() => setShowAddDateModal(false)}
-                      className="btn btn--outline"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      className="btn btn--primary"
-                    >
-                      Save Date
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );
