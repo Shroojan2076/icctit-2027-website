@@ -102,7 +102,7 @@ export const submitProposal = async (req: Request, res: Response) => {
 
     return res.status(201).json({
       success: true,
-      message: `Your ${validatedData.proposalType === 'TUTORIAL' ? 'Tutorial' : 'Special Session'} proposal has been successfully submitted! A copy has been logged with the ICSCSD 2026 organizing committee.`,
+      message: `Your ${validatedData.proposalType === 'TUTORIAL' ? 'Tutorial' : 'Special Session'} proposal has been successfully submitted! A copy has been logged with the ICCTIT 2027 organizing committee.`,
       data: {
         proposalId: record.id,
         title: record.title,
