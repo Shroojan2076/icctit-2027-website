@@ -108,7 +108,7 @@ export const lookupAuthor = async (req: Request, res: Response) => {
           { cmtPaperId: { equals: q, mode: 'insensitive' } },
           { paytmTransactionId: { equals: q, mode: 'insensitive' } }
         ] }, orderBy: { createdAt: 'desc' }, take: 20,
-        select: { id: true, cmtPaperId: true, verified: true, createdAt: true }
+        select: { id: true, fullName: true, email: true, cmtPaperId: true, paytmTransactionId: true, totalPaidAmount: true, currency: true, verified: true, createdAt: true }
       }),
       prisma.razorpayOrder.findMany({
         where: { OR: [
@@ -116,14 +116,14 @@ export const lookupAuthor = async (req: Request, res: Response) => {
           { cmtPaperId: { equals: q, mode: 'insensitive' } },
           { registrationId: { equals: q, mode: 'insensitive' } }
         ] }, orderBy: { createdAt: 'desc' }, take: 20,
-        select: { registrationId: true, category: true, status: true, createdAt: true, razorpayPaymentId: true }
+        select: { registrationId: true, fullName: true, email: true, category: true, cmtPaperId: true, pricing: true, status: true, createdAt: true }
       }),
       prisma.cameraReadySubmission.findMany({
         where: { OR: [
           { cmtPaperId: { equals: q, mode: 'insensitive' } },
           { registrationNumber: { equals: q, mode: 'insensitive' } }
         ] }, orderBy: { submittedAt: 'desc' }, take: 20,
-        select: { cmtPaperId: true, registrationNumber: true, sourceFormat: true, pageCount: true, status: true, ecfStatus: true, submittedAt: true }
+        select: { cmtPaperId: true, registrationNumber: true, zipFilename: true, sourceFormat: true, pageCount: true, similarityIndex: true, status: true, ecfStatus: true, submittedAt: true }
       })
     ]);
 
