@@ -47,7 +47,8 @@ const zipStorage = multer.diskStorage({
   },
   filename: (req, file, cb) => {
     // Keep original filename or prefix timestamp
-    const safeName = path.basename(file.originalname).replace(/[^a-zA-Z0-9._-]/g, '_').slice(-120);\n    cb(null, `${Date.now()}-${safeName}`);
+    const safeName = path.basename(file.originalname).replace(/[^a-zA-Z0-9._-]/g, '_').slice(-120);
+    cb(null, `${Date.now()}-${safeName}`);
   }
 });
 
