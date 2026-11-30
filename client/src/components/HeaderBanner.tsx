@@ -15,8 +15,8 @@ interface HeaderBannerProps {
 export const HeaderBanner: React.FC<HeaderBannerProps> = ({
   conferenceName = "International Conference on Consumer Technologies and Innovation Transfer",
   shortName = "ICCTIT 2027",
-  ieeeRecordNumber = "67723",
-  isbn = "979-8-3315-8953-0",
+  ieeeRecordNumber = "",
+  isbn = "",
   instituteName = "Vishwakarma Institute of Technology, Pune",
   instituteSubtitle = "(Autonomous Institute affiliated to Savitribai Phule Pune University)",
   conferenceDatesText = "29th to 31st July 2027"
@@ -47,10 +47,10 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
             </a>
             <span className="text-slate-500">|</span>
             <a
-              href="mailto:viticscsd@gmail.com"
+              href="#"
               className="hover:text-emerald-300 transition"
             >
-              viticscsd@gmail.com
+              Conference contact details to be announced
             </a>
           </div>
         </div>
