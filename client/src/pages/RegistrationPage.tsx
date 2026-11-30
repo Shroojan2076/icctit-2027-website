@@ -276,7 +276,7 @@ export const RegistrationPage: React.FC = () => {
             <Building size={24} style={{ color: 'var(--color-emerald-600)' }} />
             <div>
               <h3 className="policy-card__title">
-                Official VIT Pune VIERP ERP Payment Instructions (Paytm Gateway)
+                Payment Instructions
               </h3>
               <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
                 VIT ERP payment details are subject to confirmation.
