@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import { env } from './config/env';
-import { testDbConnection } from './config/db';
+import { prisma, testDbConnection } from './config/db';
 import apiRoutes from './routes/api.routes';
 import { errorHandler } from './middlewares/error.middleware';
 
@@ -26,19 +26,39 @@ app.use(cors({
   credentials: true
 }));
 
-app.use(express.json({ limit: '20mb' }));
-app.use(express.urlencoded({ extended: true, limit: '20mb' }));
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: true, limit: '100kb', parameterLimit: 100 }));
 
 // Serve uploaded PDFs statically
 app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 
-// Health check
-app.get('/api/health', (req, res) => {
+// Liveness: confirms the process is running without depending on external services.
+app.get('/api/health/live', (_req, res) => {
   res.json({
     status: 'ok',
     conference: 'ICCTIT 2027 - VIT Pune',
     timestamp: new Date().toISOString()
   });
+});
+
+// Readiness: report unavailable when the database cannot serve application traffic.
+app.get('/api/health', async (_req, res) => {
+  try {
+    await prisma.$queryRaw\`SELECT 1\`;
+    return res.json({
+      status: 'ok',
+      database: 'connected',
+      conference: 'ICCTIT 2027 - VIT Pune',
+      timestamp: new Date().toISOString()
+    });
+  } catch {
+    return res.status(503).json({
+      status: 'degraded',
+      database: 'unavailable',
+      conference: 'ICCTIT 2027 - VIT Pune',
+      timestamp: new Date().toISOString()
+    });
+  }
 });
 
 // API Routes
