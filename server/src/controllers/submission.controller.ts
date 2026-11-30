@@ -3,6 +3,7 @@ import { validateCameraReadyZip } from '../services/zipValidatorService';
 import { createReceiptPdfBytes } from '../services/pdfGeneratorService';
 import { prisma } from '../config/db';
 import { Prisma } from '@prisma/client';
+import fs from 'fs';
 
 export const submitCameraReady = async (req: Request, res: Response) => {
   try {
@@ -13,16 +14,23 @@ export const submitCameraReady = async (req: Request, res: Response) => {
       });
     }
 
-    const { cmtPaperId, registrationNumber, authors, similarityIndex, sourceFormat } = req.body;
+    const submissionInput = z.object({
+      cmtPaperId: z.string().trim().min(1).max(80),
+      registrationNumber: z.string().trim().max(80).optional().default(''),
+      authors: z.string().trim().max(1000).optional().default(''),
+      similarityIndex: z.coerce.number().min(0).max(100).default(0)
+    }).safeParse(req.body);
 
-    if (!cmtPaperId) {
+    if (!submissionInput.success) {
       return res.status(400).json({
         success: false,
-        message: 'Microsoft CMT Paper ID is required.'
+        message: 'Invalid camera-ready submission details.',
+        errors: submissionInput.error.errors
       });
     }
 
-    const simIndexNum = Number(similarityIndex || 0);
+    const { cmtPaperId, registrationNumber, authors, similarityIndex } = submissionInput.data;
+    const simIndexNum = similarityIndex;
     // Similarity thresholds and page limits are not part of the published ICCTIT 2027 data yet.
     // Run structural ZIP inspection only; official compliance checks remain pending.
     //
@@ -33,7 +41,7 @@ export const submitCameraReady = async (req: Request, res: Response) => {
         cmtPaperId: cmtPaperId.trim(),
         registrationNumber: registrationNumber || null,
         authors: authors || null,
-        sourceFormat: sourceFormat || validationResult.sourceType,
+        sourceFormat: validationResult.sourceType || 'UNKNOWN',
         similarityIndex: simIndexNum,
         zipFilename: req.file.originalname,
         zipPath: `/uploads/submissions/${req.file.filename}`,
@@ -51,10 +59,14 @@ export const submitCameraReady = async (req: Request, res: Response) => {
       data: submissionRecord
     });
   } catch (err: any) {
-    console.error('Camera ready submission validation failed:', err.message);
+    if (req.file?.path) fs.unlink(req.file.path, () => undefined);
+    console.error('Camera ready submission failed:', err);
+    if (err?.code?.startsWith?.('P1')) {
+      return res.status(503).json({ success: false, message: 'Camera-ready submission is temporarily unavailable because the database cannot be reached. Please retry.' });
+    }
     return res.status(400).json({
       success: false,
-      message: err.message || 'Validation error while inspecting camera-ready zip archive.'
+      message: err.message || 'Validation error while inspecting camera-ready ZIP archive.'
     });
   }
 };
