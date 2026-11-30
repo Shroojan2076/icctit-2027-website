@@ -39,7 +39,7 @@ export const AdminDashboardPage: React.FC = () => {
   // Auth State
   const [token, setToken] = useState<string | null>(getAdminToken());
   const [loginEmail, setLoginEmail] = useState('admin@vit.edu');
-  const [loginPassword, setLoginPassword] = useState('Admin@ICCTIT 20272026');
+  const [loginPassword, setLoginPassword] = useState('');
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
 
@@ -237,7 +237,7 @@ export const AdminDashboardPage: React.FC = () => {
             <div style={{ backgroundColor: 'var(--color-bg-secondary)', border: '1px solid var(--color-border-subtle)', borderRadius: 'var(--radius-sm)', padding: '10px 14px', fontSize: '0.75rem', color: 'var(--color-text-secondary)', marginBottom: '16px', lineHeight: '1.6' }}>
               <div><strong>Default Demo Credentials:</strong></div>
               <div>Email: <code style={{ color: 'var(--color-ieee-blue)' }}>admin@vit.edu</code></div>
-              <div>Password: <code style={{ color: 'var(--color-ieee-blue)' }}>Admin@ICCTIT 20272026</code></div>
+              
             </div>
 
             <button
@@ -440,7 +440,7 @@ export const AdminDashboardPage: React.FC = () => {
         {activeTab === 'VERIFICATIONS' && (
           <div className="policy-card">
             <h3 style={{ fontSize: 'var(--text-lg)', color: 'var(--color-navy-950)', marginBottom: '12px' }}>
-              VIERP / Paytm Payment Verifications ({verifications.length})
+              Payment Verifications ({verifications.length})
             </h3>
 
             {verifications.length === 0 ? (
@@ -615,7 +615,7 @@ export const AdminDashboardPage: React.FC = () => {
                       type="text"
                       required
                       className="form-input"
-                      placeholder="e.g. 20th October 2026"
+                      placeholder="e.g. 29 July 2027"
                       value={newDateText}
                       onChange={e => setNewDateText(e.target.value)}
                     />
