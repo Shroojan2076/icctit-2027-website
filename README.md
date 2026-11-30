@@ -1,14 +1,14 @@
-# ICSCSD 2026 — International Conference on Smart Computing for Sustainable Development
+# ICCTIT 2027 — International Conference on Consumer Technologies and Innovation Transfer
 ### Hosted by Vishwakarma Institute of Technology (VIT), Pune
 ### Technically Sponsored by IEEE Pune Section
 **IEEE Conference Record #67723 | ISBN: 979-8-3315-8953-0**
-**Dates**: November 25–27, 2026 | **Venue**: VIT Pune (Bibwewadi Campus) | **Mode**: Hybrid (In-Person & Online)
+**Dates**: 29–31 July 2027 | **Venue**: VIT Pune (Bibwewadi Campus) | **Mode**: Hybrid (In-Person & Online)
 
 ---
 
 ## 1. Project Overview & Architectural Highlights
 
-This repository contains the complete, production-grade full-stack web application for the **International Conference on Smart Computing for Sustainable Development (ICSCSD 2026)**. The project features an editorial academic conference UI/UX inspired by IEEE ICBDS-2026, paired with a custom **100% Pure Vanilla CSS Design System** (Zero Tailwind CSS, Zero CSS Frameworks).
+This repository contains the complete, production-grade full-stack web application for the **International Conference on Consumer Technologies and Innovation Transfer (ICCTIT 2027)**. The project features an editorial academic conference UI/UX inspired by IEEE ICBDS-2026, paired with a custom **100% Pure Vanilla CSS Design System** (Zero Tailwind CSS, Zero CSS Frameworks).
 
 ### Key Architectural Pillars:
 1. **Zero Tailwind & Pure Vanilla CSS Design System**: Built with modern CSS Custom Properties (`client/src/styles/tokens.css`), fluid `clamp()` typography, intrinsic responsive CSS Grid / Flexbox layouts, and modular BEM stylesheets.
@@ -19,10 +19,10 @@ This repository contains the complete, production-grade full-stack web applicati
    - Live 4-box dynamic Hero Countdown widget ticking to `2026-11-25T09:00:00+05:30`.
    - 4-metric highlight strip (Flagship 2026, dynamically managed research tracks, Hybrid Mode, IEEE Xplore).
    - Data-driven research track cards populated from the database, with an initial fallback catalogue for standalone mode.
-3. **Full IEEE ICBDS & ICSCSD Feature Integration**:
+3. **Full IEEE ICBDS & ICCTIT 2027 Feature Integration**:
    - **Live In-App Registration & Tax Calculator**: Real-time breakdown of Base Fee + 9% CGST + 9% SGST + ₹2,500 Co-Author add-on + 2% Convenience Fee with Razorpay order creation and HMAC verification.
    - **Full 14-Section IEEE Registration Policy Suite**: No-Show Policy, Substitute Presenter rules, Membership/Student reclassification, Visa Support Letters, and Participant Declarations.
-   - **Automated Camera-Ready .zip Pre-Flight Validator (`/camera-ready-submission`)**: Inspects `ICSCSD2026-ID_<PaperID>.zip` using `adm-zip` and `pdf-lib` to verify editable source files (.docx / .tex) and strictly enforce the **4–6 page limit**.
+   - **Automated Camera-Ready .zip Pre-Flight Validator (`/camera-ready-submission`)**: Inspects `ICCTIT2027-ID_<PaperID>.zip` using `adm-zip` and `pdf-lib` to verify editable source files (.docx / .tex) and strictly enforce the **4–6 page limit**.
    - **Accommodation & Travel Guide (`/accommodation`)**: Hotel cards and Pune attraction cards with road distance badges from the VIT Pune Bibwewadi campus and CC photo attributions.
    - **In-App Proposal Portals**: Interactive submission modals for Pre-Conference Tutorials and Special Sessions with automated PDF uploads.
    - **Author & Admin Consoles**: Lookup registration, download GST tax invoices, request visa support letters, and review committee proposals.
@@ -116,7 +116,7 @@ DATABASE_URL="postgresql://postgres:postgres@localhost:5432/icscsd2026?schema=pu
 JWT_SECRET="icscsd_2026_super_secret_jwt_key_vit_pune"
 CORS_ORIGIN="http://localhost:5173"
 ADMIN_EMAIL="admin@vit.edu"
-ADMIN_PASSWORD="Admin@ICSCSD2026"
+ADMIN_PASSWORD="Admin@ICCTIT2027"
 ```
 
 > **Note on Standalone / Fallback Mode:**
@@ -155,7 +155,7 @@ Initial fallback tracks:
 
 ## 7. Submission & Review System
 
-- **Microsoft CMT Submission**: [https://cmt3.research.microsoft.com/ICSCSD2026](https://cmt3.research.microsoft.com/ICSCSD2026)
+- **Microsoft CMT Submission**: [https://cmt3.research.microsoft.com/ICCTIT2027](https://cmt3.research.microsoft.com/ICCTIT2027)
 - **Camera-Ready Validation**: Automated package validator checking 4–6 page limit, IEEE Word/LaTeX sources, and <10% similarity index.
 
 ---
