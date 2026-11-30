@@ -294,7 +294,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 <div>Payment Ref: <strong>{paymentSuccess.paymentId}</strong></div>
                 <div>Status: <span style={{ color: 'var(--color-emerald-600)', fontWeight: 700 }}>PAID / CONFIRMED</span></div>
                 <div>Amount Paid: <strong>{paymentSuccess.invoice?.amountPaid || `${pricing.currency === 'INR' ? '₹' : '$'}${pricing.totalPayable}`}</strong></div>
-                <div>GSTIN: <strong>{paymentSuccess.invoice?.instituteGstNumber || '27AAATB1234F1Z5'}</strong></div>
+                <div></div>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'center', gap: '12px' }}>
@@ -306,7 +306,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
                 >
                   <Download size={16} />
-                  <span>Download GST Tax Invoice</span>
+                  <span>Download Payment Receipt</span>
                 </a>
                 <button
                   type="button"
