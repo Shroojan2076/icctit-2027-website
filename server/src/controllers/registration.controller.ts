@@ -67,6 +67,36 @@ const ensureDatabase = async () => {
   await prisma.$queryRaw`SELECT 1`;
 };
 
+const tierLookup: Record<string, { participantType: string; isIeeeMember: boolean }> = {
+  STUDENT_IEEE: { participantType: 'STUDENT', isIeeeMember: true },
+  STUDENT_NON_IEEE: { participantType: 'STUDENT', isIeeeMember: false },
+  PROFESSIONAL_IEEE: { participantType: 'PROFESSIONAL', isIeeeMember: true },
+  PROFESSIONAL_NON_IEEE: { participantType: 'PROFESSIONAL', isIeeeMember: false },
+  INDUSTRY: { participantType: 'ATTENDEE', isIeeeMember: false },
+  ATTENDEE: { participantType: 'ATTENDEE', isIeeeMember: false }
+};
+
+const calculateDatabasePricing = async (input: {
+  category: string;
+  delegateType: 'INDIAN_INR' | 'INTERNATIONAL_USD';
+  coAuthorCount?: number;
+  paymentChannel?: 'RAZORPAY' | 'VIERP_PAYTM';
+}) => {
+  const lookup = tierLookup[input.category];
+  if (!lookup) throw new Error('Please select a valid registration category.');
+  const tier = await prisma.registrationTier.findFirst({ where: lookup });
+  if (!tier) throw new Error('The selected registration fee tier is not configured. Please contact the organizers.');
+  return calculateRegistrationPricing({
+    ...input,
+    tierOverride: {
+      indianBaseFeeInr: tier.indianBaseFeeInr,
+      gstPercent: tier.gstPercent,
+      indianTotalFeeInr: tier.indianTotalFeeInr,
+      memberCategory: tier.memberCategory
+    }
+  });
+};
+
 const buildPaymentResponse = (order: {
   registrationId: string;
   fullName: string;
@@ -166,12 +196,14 @@ export const calculatePricing = async (req: Request, res: Response) => {
       paymentChannel: z.enum(['RAZORPAY', 'VIERP_PAYTM']).default('RAZORPAY')
     });
     const input = schema.parse(req.body);
-    const pricing = calculateRegistrationPricing(input);
+    await ensureDatabase();
+    const pricing = await calculateDatabasePricing(input);
     return res.json({ success: true, data: pricing });
   } catch (err: any) {
     if (err instanceof z.ZodError) {
       return res.status(400).json({ success: false, message: 'Invalid pricing request.', errors: err.errors });
     }
+    if (err?.code?.startsWith?.('P1')) return res.status(503).json({ success: false, message: 'Registration pricing is temporarily unavailable.' });
     return res.status(400).json({ success: false, message: err.message || 'Unable to calculate registration pricing.' });
   }
 };
@@ -189,7 +221,7 @@ export const createRazorpayOrder = async (req: Request, res: Response) => {
 
     await ensureDatabase();
 
-    const pricing = calculateRegistrationPricing({
+    const pricing = await calculateDatabasePricing({
       category: input.category,
       delegateType: input.delegateType,
       coAuthorCount: input.coAuthorCount,
