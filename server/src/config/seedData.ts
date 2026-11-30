@@ -75,7 +75,7 @@ export const initialConferenceConfig: SeedConfig = {
   cmtSubmissionUrl: "",
   cmtGuidelinesUrl: "",
   authorGuidelinesUrl: "https://www.ieee.org/conferences/publishing/templates.html",
-  contactEmail: "vit@gmail.com",
+  contactEmail: "",
   tutorialFormUrl: "",
   specialSessionUrl: "",
   reviewerFormUrl: "",
