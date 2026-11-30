@@ -49,7 +49,7 @@ const razorpayVerificationSchema = z.object({
 });
 
 const ensureDatabase = async () => {
-  await prisma.$queryRaw\`SELECT 1\`;
+  await prisma.$queryRaw`SELECT 1`;
 };
 
 const buildPaymentResponse = (order: {
