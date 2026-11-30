@@ -182,7 +182,7 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
             About VIT Pune (1983)
           </Link>
           <Link to="/about#ieee-pune" className="mobile-drawer__link" onClick={closeMobile}>
-            About IEEE Pune Section
+            About VIT Pune
           </Link>
 
           <span className="mobile-drawer__subheading">Conference & Research</span>
@@ -196,7 +196,7 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
             5 Research Tracks
           </Link>
           <Link to="/publication" className="mobile-drawer__link" onClick={closeMobile}>
-            Publication & Indexing (IEEE Xplore)
+            Publication Information
           </Link>
 
           <span className="mobile-drawer__subheading">Leadership & Governance</span>
