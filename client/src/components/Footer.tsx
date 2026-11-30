@@ -65,7 +65,7 @@ export const Footer: React.FC = () => {
                 color: 'var(--color-emerald-50)'
               }}
             >
-              <div>IEEE Conference Record: <strong>#{config.ieeeRecordNumber}</strong></div>
+              {config.ieeeRecordNumber && <div>IEEE Conference Record: <strong>#{config.ieeeRecordNumber}</strong></div>}
               
               <div>Theme: <strong>Technology Transfer for Consumer Satisfaction</strong></div>
             </div>
