@@ -11,7 +11,7 @@ import {
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('🌱 Starting ICSCSD 2026 database seed...');
+  console.log('🌱 Starting ICCTIT 2027 database seed...');
 
   // 1. Seed Conference Config
   console.log('Seeding ConferenceConfig...');
@@ -107,7 +107,7 @@ async function main() {
   // 6. Seed Default Admin User
   console.log('Seeding Admin User (admin@vit.edu)...');
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@vit.edu';
-  const adminPassword = process.env.ADMIN_PASSWORD || 'Admin@ICSCSD2026';
+  const adminPassword = process.env.ADMIN_PASSWORD || 'Admin@ICCTIT 20272026';
   const passwordHash = await bcrypt.hash(adminPassword, 10);
 
   await prisma.adminUser.upsert({
@@ -120,7 +120,7 @@ async function main() {
     }
   });
 
-  console.log('✅ ICSCSD 2026 database seeding completed successfully!');
+  console.log('✅ ICCTIT 2027 database seeding completed successfully!');
 }
 
 main()
