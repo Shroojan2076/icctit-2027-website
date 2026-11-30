@@ -60,8 +60,8 @@ export async function validateCameraReadyZip(
   const MAX_MANUSCRIPT_BYTES = 40 * 1024 * 1024;
   let totalUncompressedBytes = 0;
   for (const entry of entries) {
-    const normalizedName = entry.name.replace(/\\\\/g, '/');
-    if (normalizedName.startsWith('/') || normalizedName.split('/').some(part => part === '..') || normalizedName.includes('\\0')) {
+    const normalizedName = entry.name.replace(/\\/g, '/');
+    if (normalizedName.startsWith('/') || normalizedName.split('/').some(part => part === '..') || normalizedName.includes('\0')) {
       throw new Error('The ZIP archive contains an unsafe file path.');
     }
     const uncompressedSize = Number(entry.header.size || 0);
