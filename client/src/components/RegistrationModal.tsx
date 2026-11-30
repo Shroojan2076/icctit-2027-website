@@ -165,7 +165,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       // 3. Configure Razorpay Checkout options
       const options = {
         key: orderRes.keyId,
-        amount: orderRes.amount, // in paise (e.g. 902700 for ₹9,027.00)
+        amount: orderRes.amount, // amount is supplied by the ICCTIT 2027 pricing service
         currency: orderRes.currency || 'INR',
         name: 'ICCTIT 2027 — VIT Pune',
         description: `Registration: ${pricing.categoryLabel || category}`,
