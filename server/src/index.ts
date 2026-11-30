@@ -44,7 +44,7 @@ app.get('/api/health/live', (_req, res) => {
 // Readiness: report unavailable when the database cannot serve application traffic.
 app.get('/api/health', async (_req, res) => {
   try {
-    await prisma.$queryRaw\`SELECT 1\`;
+    await prisma.$queryRaw`SELECT 1`;
     return res.json({
       status: 'ok',
       database: 'connected',
