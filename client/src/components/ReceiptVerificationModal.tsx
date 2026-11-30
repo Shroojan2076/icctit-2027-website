@@ -19,7 +19,7 @@ export const ReceiptVerificationModal: React.FC<ReceiptVerificationModalProps> =
   tiers,
   initialTierId = 1,
   initialCoAuthors = 0,
-  initialTotalAmount = 9440,
+  initialTotalAmount = 5500,
   initialCurrency = 'INR'
 }) => {
   const [fullName, setFullName] = useState('');
@@ -28,8 +28,8 @@ export const ReceiptVerificationModal: React.FC<ReceiptVerificationModalProps> =
   const [isVitStudent, setIsVitStudent] = useState(false);
   const [prnNumber, setPrnNumber] = useState('');
   const [tierId, setTierId] = useState(initialTierId);
-  const [coAuthorsCount, setCoAuthorsCount] = useState(initialCoAuthors);
-  const [currency, setCurrency] = useState<'INR' | 'USD'>(initialCurrency as any);
+  const [coAuthorsCount] = useState(0);
+  const currency: 'INR' | 'USD' = 'INR';
   const [totalPaidAmount, setTotalPaidAmount] = useState(initialTotalAmount);
   const [paytmTransactionId, setPaytmTransactionId] = useState('');
   const [receiptFile, setReceiptFile] = useState<File | null>(null);
@@ -208,38 +208,22 @@ export const ReceiptVerificationModal: React.FC<ReceiptVerificationModalProps> =
               </div>
             </div>
 
-            {/* Tier & Currency */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Registration Category <span className="text-red-500">*</span>
-                </label>
-                <select
-                  value={tierId}
-                  onChange={e => setTierId(Number(e.target.value))}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#00629B] bg-white font-medium"
-                >
-                  {tiers.map(t => (
-                    <option key={t.id} value={t.id}>
-                      {t.memberCategory} ({currency === 'INR' ? `₹${t.indianTotalFeeInr}` : `$${t.foreignFeeUsd}`})
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Accompanying Co-Authors (Rs. 2,500 each)
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  max={10}
-                  value={coAuthorsCount}
-                  onChange={e => setCoAuthorsCount(Number(e.target.value))}
-                  className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300"
-                />
-              </div>
+            {/* Registration category */}
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">
+                Registration Category <span className="text-red-500">*</span>
+              </label>
+              <select
+                value={tierId}
+                onChange={e => setTierId(Number(e.target.value))}
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#00629B] bg-white font-medium"
+              >
+                {tiers.map(t => (
+                  <option key={t.id} value={t.id}>
+                    {t.memberCategory} — ₹{t.indianTotalFeeInr.toLocaleString('en-IN')}
+                  </option>
+                ))}
+              </select>
             </div>
 
             {/* Payment Details */}
@@ -276,7 +260,7 @@ export const ReceiptVerificationModal: React.FC<ReceiptVerificationModalProps> =
                   required
                   value={paytmTransactionId}
                   onChange={e => setPaytmTransactionId(e.target.value)}
-                  placeholder="e.g. 202610221112128001..."
+                  placeholder="Enter your payment transaction reference"
                   className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#00629B] font-mono text-xs"
                 />
               </div>
