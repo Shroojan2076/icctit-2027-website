@@ -42,8 +42,7 @@ export const AboutConferencePage: React.FC = () => {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }}>
             <span className="hero__pill"><CalendarDays size={15} />{config.conferenceDatesText}</span>
             <span className="hero__pill"><MapPin size={15} />VIT Pune, Bibwewadi Campus</span>
-            <span className="hero__pill"><MonitorSmartphone size={15} />Hybrid mode</span>
-          </div>
+            </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }}>
             <Link to="/call-for-papers" className="btn btn--gold">
               Explore the call for papers <ArrowRight size={15} />
@@ -143,7 +142,7 @@ export const AboutConferencePage: React.FC = () => {
               <h2 className="policy-card__title">Join us at VIT Pune</h2>
             </div>
             <p className="policy-card__body" style={{ marginBottom: '16px' }}>
-              {config.shortName} is scheduled for {config.conferenceDatesText} at Vishwakarma Institute of Technology, Pune, with participation in hybrid mode. We look forward to welcoming the research and professional community for thoughtful discussions and knowledge exchange.
+              {config.shortName} is scheduled for {config.conferenceDatesText} at Vishwakarma Institute of Technology, Pune. We look forward to welcoming the research and professional community for thoughtful discussions and knowledge exchange.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
               <Link to="/accommodation" className="btn btn--outline" style={{ color: 'var(--color-ieee-blue)', borderColor: 'var(--color-ieee-blue)' }}>
