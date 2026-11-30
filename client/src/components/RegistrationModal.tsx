@@ -60,17 +60,17 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     convenienceFee: number;
     totalPayable: number;
   }>({
-    categoryLabel: 'Professional Member (IEEE Member)',
+    categoryLabel: 'IEEE Student',
     currency: 'INR',
-    baseAmount: 7500,
+    baseAmount: 5500,
     coAuthorCount: 0,
     coAuthorAmount: 0,
-    subtotal: 7500,
-    cgstAmount: 675,
-    sgstAmount: 675,
-    totalWithGst: 8850,
-    convenienceFee: 177,
-    totalPayable: 9027
+    subtotal: 5500,
+    cgstAmount: 0,
+    sgstAmount: 0,
+    totalWithGst: 5500,
+    convenienceFee: 0,
+    totalPayable: 5500
   });
 
   const [loading, setLoading] = useState(false);
@@ -335,11 +335,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     value={category}
                     onChange={e => setCategory(e.target.value)}
                   >
-                    <option value="PROFESSIONAL_NON_IEEE">Professional (non-IEEE) - ₹8,000 / $120</option>
-                    <option value="PROFESSIONAL_IEEE">Professional (IEEE Member) - ₹7,500 / $110</option>
-                    <option value="STUDENT_NON_IEEE">Student (non-IEEE) - ₹7,000 / $100</option>
-                    <option value="STUDENT_IEEE">Student (IEEE Member) - ₹6,500 / $90</option>
-                    <option value="ATTENDEE">Attendee (Non-Author) - ₹3,500 / $80</option>
+                    <option value="PROFESSIONAL_NON_IEEE">Non-IEEE Academic Professional — ₹7,000</option>
+                    <option value="PROFESSIONAL_IEEE">IEEE Academic Professional — ₹6,500</option>
+                    <option value="STUDENT_NON_IEEE">Non-IEEE Student — ₹6,000</option>
+                    <option value="STUDENT_IEEE">IEEE Student — ₹5,500</option>
+                    <option value="INDUSTRY">Industry — ₹9,000</option>
                   </select>
                 </div>
 
@@ -351,7 +351,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     onChange={e => setDelegateType(e.target.value as any)}
                   >
                     <option value="INDIAN_INR">Indian Delegate (INR - ₹)</option>
-                    <option value="INTERNATIONAL_USD">International Delegate (USD - $)</option>
+                    
                   </select>
                 </div>
               </div>
@@ -456,7 +456,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 <div>
                   <label className="form-label">Accompanying Co-Authors Count</label>
                   <div className="form-hint">
-                    ₹2,500 (+ 18% GST) additional charge per co-author attending in person
+                    No additional co-author fee is listed in the published registration schedule.
                   </div>
                 </div>
                 <div>
@@ -466,11 +466,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     onChange={e => setCoAuthorCount(Number(e.target.value))}
                   >
                     <option value={0}>0 (Primary Author Only)</option>
-                    <option value={1}>1 Co-Author (+₹2,500)</option>
-                    <option value={2}>2 Co-Authors (+₹5,000)</option>
-                    <option value={3}>3 Co-Authors (+₹7,500)</option>
-                    <option value={4}>4 Co-Authors (+₹10,000)</option>
-                    <option value={5}>5 Co-Authors (+₹12,500)</option>
+                    <option value={1}>1 Co-Author (+₹0)</option>
+                    <option value={2}>2 Co-Authors (+₹0)</option>
+                    <option value={3}>3 Co-Authors (+₹0)</option>
+                    <option value={4}>4 Co-Authors (+₹0)</option>
+                    <option value={5}>5 Co-Authors (+₹0)</option>
                   </select>
                 </div>
               </div>
