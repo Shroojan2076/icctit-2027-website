@@ -30,7 +30,7 @@ export const ContactPage: React.FC = () => {
         subject,
         message
       });
-      setSuccessMsg(res.message || 'Thank you! Your inquiry has been sent to the ICSCSD 2026 Secretariat.');
+      setSuccessMsg(res.message || 'Thank you! Your inquiry has been sent to the ICCTIT 2027 Secretariat.');
       setName('');
       setEmail('');
       setSubject('');
@@ -71,7 +71,7 @@ export const ContactPage: React.FC = () => {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', lineHeight: '1.6' }}>
                 <div>
                   <strong style={{ color: 'var(--color-navy-950)' }}>Official Conference Inquiries:</strong><br />
-                  <a href="mailto:viticscsd@gmail.com" style={{ color: 'var(--color-ieee-blue)', fontWeight: 600 }}>viticscsd@gmail.com</a>
+                  <a href="mailto:" style={{ color: 'var(--color-ieee-blue)', fontWeight: 600 }}></a>
                 </div>
 
                 <div>
