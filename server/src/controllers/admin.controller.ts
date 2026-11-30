@@ -35,7 +35,7 @@ export const adminLogin = async (req: Request, res: Response) => {
 
     const token = jwt.sign(
       {
-        userId,
+        userId: user.id,
         email,
         role: 'ADMIN'
       },
