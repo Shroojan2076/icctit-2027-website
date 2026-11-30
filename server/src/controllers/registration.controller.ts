@@ -12,7 +12,7 @@ const verifyPaymentSchema = z.object({
   coAuthorsCount: z.preprocess(val => Number(val || 0), z.number().int().min(0).max(10)).default(0),
   currency: z.enum(['INR', 'USD']).default('INR'),
   totalPaidAmount: z.preprocess(val => Number(val), z.number().int().positive('Total paid amount must be positive')),
-  paytmTransactionId: z.string().min(5, 'Valid Paytm / Bank Transaction ID or Reference Number is required')
+  paytmTransactionId: z.string().min(5, 'Valid payment transaction reference is required')
 });
 
 export const verifyPayment = async (req: Request, res: Response) => {
@@ -51,7 +51,7 @@ export const verifyPayment = async (req: Request, res: Response) => {
         if (dbErr.code === 'P2002') {
           return res.status(409).json({
             success: false,
-            message: 'A payment verification with this Paytm Transaction ID has already been submitted.'
+            message: 'A payment verification with this payment reference has already been submitted.'
           });
         }
         console.warn('DB payment verification create failed, falling back:', dbErr.message);
@@ -65,7 +65,7 @@ export const verifyPayment = async (req: Request, res: Response) => {
       if (exists) {
         return res.status(409).json({
           success: false,
-          message: 'A payment verification with this Paytm Transaction ID has already been submitted.'
+          message: 'A payment verification with this payment reference has already been submitted.'
         });
       }
 
@@ -79,7 +79,7 @@ export const verifyPayment = async (req: Request, res: Response) => {
 
     return res.status(201).json({
       success: true,
-      message: 'Payment verification details logged successfully! The organizing committee will reconcile your payment with VIERP/Paytm and issue your official conference registration pass.',
+      message: 'Payment verification details logged successfully! The organizing committee will verify your payment with the conference finance team and issue your official conference registration pass.',
       data: {
         verificationId: record.id,
         paytmTransactionId: record.paytmTransactionId,
@@ -157,7 +157,7 @@ export const createRazorpayOrder = async (req: Request, res: Response) => {
       paymentChannel: 'RAZORPAY'
     });
 
-    const registrationId = `REG-ICSCSD2026-${Date.now().toString().slice(-6)}`;
+    const registrationId = `REG-ICCTIT2027-${Date.now().toString().slice(-6)}`;
     const keyId = process.env.RAZORPAY_KEY_ID || env.RAZORPAY_KEY_ID;
     const keySecret = process.env.RAZORPAY_KEY_SECRET || env.RAZORPAY_KEY_SECRET;
 
@@ -272,7 +272,7 @@ export const verifyRazorpayPayment = async (req: Request, res: Response) => {
     }
 
     const invoice = generateReceiptPdf({
-      registrationId: registrationId || '2026-001',
+      registrationId: registrationId || 'ICCTIT2027-001',
       fullName: order ? order.fullName : 'Registered Delegate',
       email: order ? order.email : 'delegate@vit.edu',
       category: order ? order.category : 'Author',
