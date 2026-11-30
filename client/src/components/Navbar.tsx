@@ -24,7 +24,7 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center gap-2">
             <Link to="/" className="flex items-center gap-2 text-white font-extrabold text-base sm:text-lg tracking-tight hover:opacity-95 transition">
               <span className="bg-[#00629B] text-white px-2 py-0.5 rounded font-mono text-sm font-bold border border-blue-400/40">
-                ICSCSD
+                ICCTIT 2027
               </span>
               <span className="text-emerald-400 font-bold">2026</span>
             </Link>
@@ -52,7 +52,7 @@ export const Navbar: React.FC = () => {
           {/* Action CTAs: CMT Direct Submission & Admin Portal */}
           <div className="hidden md:flex items-center space-x-3">
             <a
-              href="https://cmt3.research.microsoft.com/ICSCSD2026"
+              href="https://cmt3.research.microsoft.com/ICCTIT2027"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-md shadow-sm transition transform hover:-translate-y-0.5"
@@ -76,7 +76,7 @@ export const Navbar: React.FC = () => {
           {/* Mobile Menu Button */}
           <div className="flex md:hidden items-center space-x-2">
             <a
-              href="https://cmt3.research.microsoft.com/ICSCSD2026"
+              href="https://cmt3.research.microsoft.com/ICCTIT2027"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1 bg-emerald-600 text-white text-[11px] font-bold px-2 py-1 rounded"
@@ -116,7 +116,7 @@ export const Navbar: React.FC = () => {
           ))}
           <div className="pt-3 border-t border-slate-800 flex items-center justify-between">
             <a
-              href="https://cmt3.research.microsoft.com/ICSCSD2026"
+              href="https://cmt3.research.microsoft.com/ICCTIT2027"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-md"
