@@ -23,7 +23,7 @@ export const PublicationPage: React.FC = () => {
 <div className="policy-card publication-summary">
   <div className="policy-card__header">
     <h2 className="policy-card__title">
-      IEEE Xplore Digital Library Inclusion
+      relevant scholarly digital libraries, subject to the applicable publication agreements Inclusion
     </h2>
   </div>
 
@@ -31,8 +31,7 @@ export const PublicationPage: React.FC = () => {
     <p>
       All accepted, registered, and presented papers at <strong>ICCTIT 2027</strong>
       will be submitted for consideration for inclusion in the
-      <strong> IEEE Xplore Digital Library</strong> (IEEE Conference Record
-      <strong> #67723</strong>, ISBN: <strong>979-8-3315-8953-0</strong>),
+      <strong> IEEE Xplore Digital Library</strong> (),
       subject to IEEE's scope and quality requirements.
     </p>
 
