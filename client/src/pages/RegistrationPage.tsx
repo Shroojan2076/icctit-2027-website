@@ -57,100 +57,21 @@ export const RegistrationPage: React.FC = () => {
 
   // 14 ICBDS Policies Definition
   const policies = [
-    {
-      id: 1,
-      title: '1. Author Registration Requirements',
-      content:
-        'Registration and publication requirements, paper limits, submission platform, and deadlines will be announced in the official author instructions.'
-    },
-    {
-      id: 2,
-      title: '2. Registration Entitlements',
-      content:
-        'Each full author registration entitles one delegate to: access to all technical tracks, keynote sessions, paper presentation slot, official conference kit, delegate badge, presentation/participation certificate, and conference lunches and refreshment breaks during 29–31 July 2027. Co-authors and accompanying persons attending sessions must register separately under the Co-Author add-on fee.'
-    },
-    {
-      id: 3,
-      title: '3. Eligibility & Membership Verification (IEEE & Student Status)',
-      content:
-        'Delegates registering under the IEEE Member or Student Member tiers must furnish a valid IEEE Membership Number and upload an active membership card proof during registration. Student registrants must provide a valid Student Identity Card or certificate signed by the Head of Institution. If submitted credentials cannot be validated by the Finance Committee, the registration will be reclassified to the non-member/professional tier, and the delegate will be required to pay the differential fee before badge issuance.'
-    },
-    {
-      id: 4,
-      title: '4. IEEE No-Show Policy',
-      content:
-        'IEEE policy mandates live presentation of all accepted technical papers by an author or co-author. Any accepted paper that is not presented during its scheduled technical session will be officially designated as a "No-Show". No-show papers will be excluded from the conference proceedings and will NOT be submitted to the the designated publication venue Digital Library. No refund of registration fees will be granted under any circumstance for no-show papers.'
-    },
-    {
-      id: 5,
-      title: '5. Substitute Presenter Rules',
-      content:
-        'If the primary registered author cannot present due to unavoidable circumstances, a listed co-author who is registered may deliver the presentation. The corresponding author must submit a formal written request to viticscsd@gmail.com and the TPC Chairs at least 7 days before the conference, specifying the reason and the approved co-author details. Presentations by non-authors are strictly prohibited.'
-    },
-    {
-      id: 6,
-      title: '6. Hybrid & Online Presentation Requirements',
-      content:
-        'For delegates approved for online presentation: authors must log in to the designated virtual conference room at least 15 minutes prior to their session. The virtual display name must follow the pattern: [PaperID] - [Registered Author Name]. High-speed internet connectivity, functional webcam, and clear audio are mandatory. Pre-recorded video presentations are not accepted without live interactive Q&A.'
-    },
-    {
-      id: 7,
-      title: '7. Cancellation & Refund Policy',
-      content:
-        'Registration fees, taxes (CGST/SGST), and payment gateway convenience charges are strictly NON-REFUNDABLE. In case of verified accidental duplicate payments, the refund request must be lodged within 5 business days with proof of duplicate debits. Approved refunds will be processed after deducting a 10% administrative fee and applicable tax/gateway costs within 30 days post-conference.'
-    },
-    {
-      id: 8,
-      title: '8. Registration Transfer & Corrections',
-      content:
-        'Registrations are non-transferable to other papers or individuals except with written consent from the Conference Secretariat. Correction deadlines will be announced with the registration instructions. No changes will be entertained once IEEE proceedings metadata is locked.'
-    },
-    {
-      id: 9,
-      title: '9. Paper Withdrawal Policy',
-      content:
-        'A formal paper withdrawal request must be initiated exclusively by the corresponding author via an email to viticscsd@gmail.com, citing Paper ID, manuscript title, detailed justification, and signed concurrence from all co-authors. Papers cannot be withdrawn after the camera-ready deadline or after registration fees have been processed.'
-    },
-    {
-      id: 10,
-      title: '10. Visa Support Letters',
-      content:
-        'Official Visa Support Letters will be issued exclusively to registered international delegates who have completed full fee payment. Letters are issued solely for the purpose of facilitating visa applications to attend ICCTIT 2027 and do not imply any financial sponsorship, travel support, or responsibility on the part of VIT Pune or IEEE.'
-    },
-    {
-      id: 11,
-      title: '11. Payment & GST Invoice Conditions',
-      content:
-        'Tax treatment for the published registration fees will be clarified before payment opens. Delegates requiring institutional GST tax invoices must supply their organization’s 15-digit GSTIN and legal billing address at checkout. Invoices once issued cannot be amended retroactively.'
-    },
-    {
-      id: 12,
-      title: '12. Code of Conduct & Anti-Harassment',
-      content:
-        'ICCTIT 2027 is committed to providing an inclusive, safe, and harassment-free environment for all participants regardless of gender, sexual orientation, disability, physical appearance, race, nationality, or religion. Unacceptable behavior in oral sessions, online chat rooms, or social functions will result in immediate expulsion without refund and reporting to home institutions.'
-    },
-    {
-      id: 13,
-      title: '13. Photography & Recording Consent',
-      content:
-        'By attending ICCTIT 2027 (in-person or virtually), delegates grant VIT Pune and IEEE the right to record, photograph, broadcast, and archive presentations, discussions, and delegate interactions for academic proceedings, marketing, and institutional documentation.'
-    },
-    {
-      id: 14,
-      title: '14. Participant Declaration',
-      content:
-        'By completing registration through the Razorpay gateway or VIERP portal, the registrant declares that: (1) The manuscript represents original work, (2) All authors approved submission, (3) Plagiarism is strictly <10%, (4) The paper will be presented live, (5) Non-refundable fee terms are accepted, and (6) the designated publication venue terms and conditions are binding.'
-    }
+    { id: 1, title: '1. Registration Categories and Fees', content: 'ICCTIT 2027 registration categories and INR fees are: IEEE Student ₹5,500; Non-IEEE Student ₹6,000; IEEE Academic Professional ₹6,500; Non-IEEE Academic Professional ₹7,000; Industry ₹9,000.' },
+    { id: 2, title: '2. Conference Dates', content: 'ICCTIT 2027 will be held from 29–31 July 2027 at Vishwakarma Institute of Technology, Pune.' },
+    { id: 3, title: '3. Paper Submission', content: 'Submission platform, manuscript format, page limits, review process, and paper deadlines will be announced in the official Call for Papers and author instructions.' },
+    { id: 4, title: '4. Presentation and Publication', content: 'Presentation format, publication venue, indexing status, and copyright requirements will be communicated by the organizers when confirmed.' },
+    { id: 5, title: '5. Payment, Taxes, and Refunds', content: 'Payment channels, tax treatment, refund rules, and any additional charges will be published before registration opens. No additional fees are implied by the five registration amounts listed above.' }
   ];
 
   // 8-Step Stepper Definitions
   const steps = [
     { num: 1, title: 'Choose Category', desc: 'Select appropriate IEEE or Non-Member category based on credentials.' },
     { num: 2, title: 'Enter Paper ID', desc: 'Provide Microsoft CMT Paper ID, paper title, and registrant details.' },
-    { num: 3, title: 'Review Tax & Fees', desc: 'Verify itemized breakdown: Base Fee + GST (not specified) + Co-Author add-on.' },
+    { num: 3, title: 'Review Registration Fees', desc: 'Review the published registration fee for your category.' },
     { num: 4, title: 'Accept Policies', desc: 'Acknowledge the IEEE No-Show Policy and Registration Declaration.' },
     { num: 5, title: 'Execute Payment', desc: 'Pay securely via integrated Razorpay gateway or VIT VIERP portal.' },
-    { num: 6, title: 'Download Invoice', desc: 'Save your GST Tax Invoice and official payment confirmation receipt.' },
+    { num: 6, title: 'Download Invoice', desc: 'Save your payment confirmation receipt.' },
     { num: 7, title: 'Email Notification', desc: 'Receive your registration confirmation and delegate pass in email.' },
     { num: 8, title: 'Secretariat Support', desc: 'Contact finance desk if receipt is not reconciled within 48 hours.' }
   ];
@@ -474,12 +395,12 @@ export const RegistrationPage: React.FC = () => {
           )}
         </div>
 
-        {/* 4. All 14 ICBDS Registration Policy & Compliance Sections */}
+        {/* 4. All ICCTIT 2027 Registration Policies */}
         <div>
           <div className="section-header" style={{ marginBottom: 'var(--space-6)' }}>
             {/* <span className="badge badge--warning">IEEE Compliance & Institutional Regulations</span> */}
             <h3 style={{ fontSize: 'var(--text-2xl)', color: 'var(--color-navy-950)' }}>
-              Registration Policies & Compliance Suite (14 Sections)
+              Registration Policies
             </h3>
             {/* <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)' }}>
               Please review all official policies governing author registration, no-shows, the designated publication venue submission, taxes, and code of conduct.
