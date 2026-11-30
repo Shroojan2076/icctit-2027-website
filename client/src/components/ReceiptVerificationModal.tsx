@@ -45,7 +45,7 @@ export const ReceiptVerificationModal: React.FC<ReceiptVerificationModalProps> =
     setErrorMsg(null);
 
     if (!paytmTransactionId.trim()) {
-      setErrorMsg('Please enter a valid Paytm / Bank Transaction Reference ID.');
+      setErrorMsg('Please enter a valid Payment Reference ID.');
       return;
     }
 
@@ -89,7 +89,7 @@ export const ReceiptVerificationModal: React.FC<ReceiptVerificationModalProps> =
             <div>
               <h3 className="text-lg font-bold">Post-Payment Receipt Verification</h3>
               <p className="text-xs text-slate-300">
-                Log your VIERP / Paytm transaction ID for instant committee reconciliation
+                Log your payment reference ID for instant committee reconciliation
               </p>
             </div>
           </div>
@@ -177,7 +177,7 @@ export const ReceiptVerificationModal: React.FC<ReceiptVerificationModalProps> =
                   type="text"
                   value={cmtPaperId}
                   onChange={e => setCmtPaperId(e.target.value)}
-                  placeholder="e.g. CMT-ICSCSD-104"
+                  placeholder="e.g. ICCTIT2027-104"
                   className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#00629B]"
                 />
               </div>
@@ -269,7 +269,7 @@ export const ReceiptVerificationModal: React.FC<ReceiptVerificationModalProps> =
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Paytm / Bank Transaction Ref ID <span className="text-red-500">*</span>
+                  Payment Reference ID <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
