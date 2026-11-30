@@ -18,7 +18,7 @@ export const adminLogin = async (req: Request, res: Response) => {
     const user = await prisma.adminUser.findUnique({ where: { email: email.toLowerCase() } });
     const isValid = Boolean(user && await bcrypt.compare(password, user.passwordHash));
 
-    if (!isValid || !user) {
+    if (!isValid || !user || user.role !== 'ADMIN') {
       return res.status(401).json({
         success: false,
         message: 'Invalid email or password.'
