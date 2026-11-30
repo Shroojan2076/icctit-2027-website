@@ -76,7 +76,7 @@ export const Navbar: React.FC = () => {
           {/* Mobile Menu Button */}
           <div className="flex md:hidden items-center space-x-2">
             <a
-              href="https://cmt3.research.microsoft.com/ICCTIT2027"
+              href="/call-for-papers"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1 bg-emerald-600 text-white text-[11px] font-bold px-2 py-1 rounded"
