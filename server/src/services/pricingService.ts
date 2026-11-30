@@ -48,7 +48,7 @@ export function calculateRegistrationPricing({
   const cgstAmount = 0;
   const sgstAmount = 0;
   const totalWithGst = subtotal;
-  const convenienceFee = paymentChannel === 'RAZORPAY' ? +(totalWithGst * 0.02).toFixed(2) : 0;
+  const convenienceFee = 0;
   const totalPayable = +(totalWithGst + convenienceFee).toFixed(2);
   return { categoryKey: key, categoryLabel: tier.label, currency, baseAmount, coAuthorCount: 0, coAuthorAmount, subtotal, cgstAmount, sgstAmount, totalWithGst, convenienceFee, totalPayable };
 }
