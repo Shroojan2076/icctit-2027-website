@@ -68,3 +68,25 @@ UPDATE "Track" SET "title" = 'Smart Consumer Electronics, IoT and Connected Tech
 UPDATE "Track" SET "title" = 'Immersive Technologies, Human-Computer Interaction and Extended Reality' WHERE "trackNumber" = 3;
 UPDATE "Track" SET "title" = 'Sustainable Engineering and Smart Manufacturing' WHERE "trackNumber" = 4;
 UPDATE "Track" SET "title" = 'Emerging Consumer Technologies, Cybersecurity and Technology Commercialization' WHERE "trackNumber" = 5;
+
+-- Update the four topic labels in each existing track without changing their row IDs.
+UPDATE "TrackTopic" SET "topicText" = 'Generative AI and Large Language Models' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 1) AND "displayOrder" = 1;
+UPDATE "TrackTopic" SET "topicText" = 'Agentic AI, RAG and Intelligent Assistants' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 1) AND "displayOrder" = 2;
+UPDATE "TrackTopic" SET "topicText" = 'Explainable and Responsible AI' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 1) AND "displayOrder" = 3;
+UPDATE "TrackTopic" SET "topicText" = 'AI-driven Consumer Applications' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 1) AND "displayOrder" = 4;
+UPDATE "TrackTopic" SET "topicText" = 'Smart Homes and Consumer IoT' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 2) AND "displayOrder" = 1;
+UPDATE "TrackTopic" SET "topicText" = 'Wearables and Smart Devices' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 2) AND "displayOrder" = 2;
+UPDATE "TrackTopic" SET "topicText" = 'Edge AI and Embedded Intelligence' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 2) AND "displayOrder" = 3;
+UPDATE "TrackTopic" SET "topicText" = 'Next-Generation Connected Consumer Products' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 2) AND "displayOrder" = 4;
+UPDATE "TrackTopic" SET "topicText" = 'AR/VR/MR and Spatial Computing' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 3) AND "displayOrder" = 1;
+UPDATE "TrackTopic" SET "topicText" = 'Human-Centred AI and User Experience' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 3) AND "displayOrder" = 2;
+UPDATE "TrackTopic" SET "topicText" = 'Intelligent Interfaces and Multimodal Interaction' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 3) AND "displayOrder" = 3;
+UPDATE "TrackTopic" SET "topicText" = 'Accessibility and Assistive Technologies' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 3) AND "displayOrder" = 4;
+UPDATE "TrackTopic" SET "topicText" = 'Industry 4.0 and Industry 5.0' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 4) AND "displayOrder" = 1;
+UPDATE "TrackTopic" SET "topicText" = 'Digital Twins and Predictive Maintenance' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 4) AND "displayOrder" = 2;
+UPDATE "TrackTopic" SET "topicText" = 'Green Manufacturing and Circular Economy' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 4) AND "displayOrder" = 3;
+UPDATE "TrackTopic" SET "topicText" = 'Renewable Energy and Sustainable Engineering' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 4) AND "displayOrder" = 4;
+UPDATE "TrackTopic" SET "topicText" = 'Blockchain and Decentralized Technologies' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 5) AND "displayOrder" = 1;
+UPDATE "TrackTopic" SET "topicText" = 'Cybersecurity, Privacy and Trustworthy Computing' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 5) AND "displayOrder" = 2;
+UPDATE "TrackTopic" SET "topicText" = 'Sustainable Consumer Technologies' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 5) AND "displayOrder" = 3;
+UPDATE "TrackTopic" SET "topicText" = 'Technology Transfer, Innovation and Commercialization' WHERE "trackId" = (SELECT id FROM "Track" WHERE "trackNumber" = 5) AND "displayOrder" = 4;
