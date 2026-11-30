@@ -15,7 +15,7 @@ const storage = multer.diskStorage({
   },
   filename: (req, file, cb) => {
     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
-    const sanitizedOriginal = file.originalname.replace(/[^a-zA-Z0-9.]/g, '_');
+    const sanitizedOriginal = path.basename(file.originalname).replace(/[^a-zA-Z0-9._-]/g, '_').slice(-120);
     cb(null, `${uniqueSuffix}-${sanitizedOriginal}`);
   }
 });
@@ -47,7 +47,7 @@ const zipStorage = multer.diskStorage({
   },
   filename: (req, file, cb) => {
     // Keep original filename or prefix timestamp
-    cb(null, `${Date.now()}-${file.originalname}`);
+    const safeName = path.basename(file.originalname).replace(/[^a-zA-Z0-9._-]/g, '_').slice(-120);\n    cb(null, `${Date.now()}-${safeName}`);
   }
 });
 
