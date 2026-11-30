@@ -10,10 +10,10 @@ interface FeeCalculatorProps {
 
 export const FeeCalculator: React.FC<FeeCalculatorProps> = ({
   tiers,
-  coAuthorAddonFeeInr = 2500,
+  coAuthorAddonFeeInr = 0,
   onSelectTier
 }) => {
-  const [currency, setCurrency] = useState<'INR' | 'USD'>('INR');
+  const [currency] = useState<'INR' | 'USD'>('INR');
   const [participantType, setParticipantType] = useState<'PROFESSIONAL' | 'STUDENT' | 'ATTENDEE'>('PROFESSIONAL');
   const [isIeeeMember, setIsIeeeMember] = useState<boolean>(false);
   const [coAuthorCount, setCoAuthorCount] = useState<number>(0);
@@ -28,16 +28,16 @@ export const FeeCalculator: React.FC<FeeCalculatorProps> = ({
   }, [tiers, participantType, isIeeeMember]);
 
   // Calculations
-  const baseFee = currency === 'INR' ? (matchedTier?.indianBaseFeeInr || 8000) : (matchedTier?.foreignFeeUsd || 120);
-  const gstAmount = currency === 'INR' ? Math.round(baseFee * 0.18) : 0;
-  const coAuthorFeeTotal = currency === 'INR' ? (coAuthorCount * coAuthorAddonFeeInr) : (coAuthorCount * 30); // $30 equivalent for foreign co-authors or Rs. 2500
+  const baseFee = currency === 'INR' ? (matchedTier?.indianBaseFeeInr ?? 0) : (matchedTier?.foreignFeeUsd ?? 0);
+  const gstAmount = 0;
+  const coAuthorFeeTotal = 0;
   const grandTotal = baseFee + gstAmount + coAuthorFeeTotal;
 
   const handleCopyBreakdown = () => {
-    const text = `ICSCSD 2026 Registration Fee Estimate:
+    const text = `ICCTIT 2027 Registration Fee Estimate:
 - Category: ${matchedTier?.memberCategory}
 - Base Fee: ${currency === 'INR' ? `Rs. ${baseFee}` : `$${baseFee}`}
-- GST (18%): ${currency === 'INR' ? `Rs. ${gstAmount}` : 'N/A'}
+- GST: Not specified
 - Co-Authors (${coAuthorCount}): ${currency === 'INR' ? `Rs. ${coAuthorFeeTotal}` : `$${coAuthorFeeTotal}`}
 - Grand Total: ${currency === 'INR' ? `Rs. ${grandTotal}` : `$${grandTotal}`}
 Portal: https://learner.vierp.in`;
@@ -58,7 +58,7 @@ Portal: https://learner.vierp.in`;
         <div>
           <h3 className="text-xl font-bold text-[#0F2942]">Interactive Registration Fee Calculator</h3>
           <p className="text-xs text-slate-500">
-            Compute your exact conference registration fees with applicable IEEE discounts, GST (for Indian authors), and accompanying co-authors.
+            Select your ICCTIT 2027 registration category to view the published fee.
           </p>
         </div>
       </div>
@@ -84,7 +84,7 @@ Portal: https://learner.vierp.in`;
                 }`}
               >
                 <IndianRupee className="w-4 h-4" />
-                <span>Indian Author (INR + 18% GST)</span>
+                <span>Indian Registration (INR)</span>
               </button>
 
               <button
@@ -138,7 +138,7 @@ Portal: https://learner.vierp.in`;
                   <div>
                     <span className="text-sm font-bold text-slate-800 block">Are you an active IEEE Member?</span>
                     <span className="text-xs text-slate-500">
-                      Eligible for special subsidized IEEE Member rates (save Rs. 500-590 / $10-$20).
+                      Select the appropriate IEEE or non-IEEE category.
                     </span>
                   </div>
                 </div>
@@ -165,9 +165,9 @@ Portal: https://learner.vierp.in`;
               <div className="flex items-center gap-2.5">
                 <Users className="w-5 h-5 text-slate-700" />
                 <div>
-                  <span className="text-sm font-bold text-slate-800 block">Accompanying Co-Authors</span>
+                  <span className="text-sm font-bold text-slate-800 block">Co-Authors</span>
                   <span className="text-xs text-slate-500">
-                    Additional charge of Rs. 2,500 per accompanying co-author.
+                    No additional co-author fee has been specified.
                   </span>
                 </div>
               </div>
@@ -237,7 +237,7 @@ Portal: https://learner.vierp.in`;
             <div className="border-t border-slate-700/80 mt-4 pt-4 flex items-baseline justify-between">
               <div>
                 <span className="text-xs uppercase font-bold text-slate-400 block">Total Payable Amount</span>
-                <span className="text-[11px] text-emerald-400 font-medium">All taxes included</span>
+                <span className="text-[11px] text-emerald-400 font-medium">Published fee</span>
               </div>
               <div className="text-right">
                 <span className="text-2xl sm:text-3xl font-extrabold text-white font-mono tracking-tight">
