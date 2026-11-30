@@ -81,23 +81,9 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
 
             {/* Authors ▾ */}
             <div className="navbar__item">
-              <span className={`navbar__link ${isActive('/submission') || isActive('/author') || isActive('/author-guidelines') || isActive('/camera-ready-submission') ? 'navbar__link--active' : ''}`} style={{ cursor: 'pointer' }}>
-                Authors <ChevronDown size={14} />
-              </span>
-              <div className="navbar__dropdown">
-                <Link to="/submission" className="navbar__dropdown-link">
-                  Submission Overview
+                <Link to="/submission "className={`navbar__link ${isActive('/submission') || isActive('/author') || isActive('/author-guidelines') || isActive('/camera-ready-submission') ? 'navbar__link--active' : ''}`} style={{ cursor: 'pointer' }}>
+                  Submission
                 </Link>
-                <Link to="/author-guidelines" className="navbar__dropdown-link">
-                  Author Guidelines
-                </Link>
-                <Link to="/camera-ready-submission" className="navbar__dropdown-link">
-                  Camera-Ready Submission
-                </Link>
-                <Link to="/author" className="navbar__dropdown-link">
-                  Author Portal & Lookup
-                </Link>
-              </div>
             </div>
 
             {/* Registration */}
