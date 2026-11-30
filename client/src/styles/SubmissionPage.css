@@ -1,0 +1,118 @@
+:root {
+  --submission-navy: #102b5c;
+  --submission-navy-dark: #081a38;
+  --submission-blue: #2456a0;
+  --submission-gold: #e8bd59;
+  --submission-light: #f5f7fb;
+  --submission-text: #26354b;
+  --submission-muted: #718096;
+  --submission-border: #e3e8f0;
+  --submission-green: #21865b;
+  --submission-shadow: 0 8px 30px rgba(16,43,92,.07);
+}
+
+.submission-page {
+  color: var(--submission-text);
+  background: #fff;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+  width: 100%;
+}
+.submission-page * { box-sizing: border-box; }
+.submission-page a { text-decoration: none; }
+.submission-page section { padding: 85px 0; scroll-margin-top: 88px; }
+.submission-page .container { width: min(1160px, 90%); margin: auto; }
+.submission-page .section-heading { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+.submission-page .section-heading .eyebrow,
+.submission-page .eyebrow { color: var(--submission-blue); font-size: 12px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+.submission-page .section-heading h2 { color: var(--submission-navy); font-size: clamp(27px, 4vw, 36px); margin: 10px 0; }
+.submission-page .section-heading p { color: var(--submission-muted); font-size: 15px; }
+.submission-page .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 22px; border-radius: 6px; font-size: 14px; font-weight: 700; transition: .25s; border: 1px solid transparent; cursor: pointer; }
+.submission-page .btn:hover { transform: translateY(-2px); }
+.submission-page .btn-gold { background: var(--submission-gold); color: var(--submission-navy-dark); }
+.submission-page .btn-gold:hover { background: #f3cf79; }
+.submission-page .btn-outline { color: #fff; border-color: rgba(255,255,255,.5); }
+.submission-page .btn-outline:hover { background: rgba(255,255,255,.1); }
+.submission-page .btn-blue { background: var(--submission-navy); color: #fff; }
+.submission-page .btn-blue:hover { background: var(--submission-blue); }
+.submission-page .hero { position: relative; overflow: hidden; background: radial-gradient(circle at 85% 20%, #294d80 0%, transparent 35%), linear-gradient(115deg, var(--submission-navy-dark), var(--submission-navy)); color: #fff; padding: 105px 0 100px; }
+.submission-page .hero::after { content: ""; position: absolute; width: 450px; height: 450px; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; right: -130px; bottom: -240px; box-shadow: 0 0 0 45px rgba(255,255,255,.025), 0 0 0 90px rgba(255,255,255,.02); pointer-events: none; }
+.submission-page .hero-content { max-width: 800px; position: relative; z-index: 2; }
+.submission-page .hero-tag { display: inline-block; border: 1px solid rgba(232,189,89,.6); color: var(--submission-gold); border-radius: 30px; padding: 7px 15px; font-size: 11px; letter-spacing: 1.5px; font-weight: 700; margin-bottom: 24px; }
+.submission-page .hero h1 { color: #fff; font-size: clamp(40px, 6vw, 62px); line-height: 1.13; margin: 0 0 22px; }
+.submission-page .hero h1 span { color: var(--submission-gold); }
+.submission-page .hero p { max-width: 700px; color: #d4deed; font-size: 16px; line-height: 1.9; margin: 0 0 30px; }
+.submission-page .hero-buttons { display: flex; flex-wrap: wrap; gap: 13px; }
+.submission-page .hero-note { margin-top: 20px; font-size: 12px; color: #b8c8dd; }
+.submission-page .info-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.submission-page .info-card { background: var(--submission-light); padding: 25px 20px; border-radius: 9px; border: 1px solid var(--submission-border); transition: .25s; }
+.submission-page .info-card:hover { transform: translateY(-4px); box-shadow: var(--submission-shadow); }
+.submission-page .info-icon { font-size: 27px; margin-bottom: 13px; }
+.submission-page .info-card h3 { color: var(--submission-navy); font-size: 15px; margin: 0 0 7px; }
+.submission-page .info-card p { color: var(--submission-muted); font-size: 13px; margin: 0; }
+.submission-page .light-section { background: var(--submission-light); }
+.submission-page .guidelines-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.submission-page .guideline-card { background: #fff; padding: 25px; border: 1px solid var(--submission-border); border-radius: 9px; display: flex; gap: 15px; transition: .2s; }
+.submission-page .guideline-card:hover { box-shadow: var(--submission-shadow); }
+.submission-page .check-icon { width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; background: #e7f5ed; color: var(--submission-green); border-radius: 50%; font-weight: 800; }
+.submission-page .guideline-card h3 { color: var(--submission-navy); font-size: 16px; margin: 0 0 6px; }
+.submission-page .guideline-card p { color: var(--submission-muted); font-size: 13px; margin: 0; }
+.submission-page .notice { margin-top: 25px; background: #e9f0fc; border-left: 4px solid var(--submission-blue); padding: 20px; border-radius: 5px; font-size: 14px; }
+.submission-page .template-link { color: var(--submission-blue); font-size: 14px; font-weight: 700; }
+.submission-page .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 23px; }
+.submission-page .process-card { border: 1px solid var(--submission-border); border-radius: 10px; padding: 30px; position: relative; transition: .25s; }
+.submission-page .process-card:hover { transform: translateY(-5px); box-shadow: var(--submission-shadow); }
+.submission-page .step-number { width: 49px; height: 49px; display: grid; place-items: center; background: #eaf0fa; color: var(--submission-blue); border-radius: 9px; font-weight: 800; font-size: 17px; margin-bottom: 20px; }
+.submission-page .process-card h3 { color: var(--submission-navy); font-size: 17px; margin: 0 0 12px; }
+.submission-page .process-card p { font-size: 13px; color: var(--submission-muted); margin: 0; }
+.submission-page .process-action { text-align: center; margin-top: 35px; }
+.submission-page .template-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.submission-page .template-card { padding: 32px; border: 1px solid var(--submission-border); border-radius: 10px; transition: .25s; }
+.submission-page .template-card:hover { box-shadow: var(--submission-shadow); border-color: #b9cce8; }
+.submission-page .template-icon { width: 55px; height: 55px; display: grid; place-items: center; border-radius: 9px; background: #eaf0fa; font-size: 27px; margin-bottom: 18px; }
+.submission-page .template-card h3 { color: var(--submission-navy); margin: 0 0 9px; }
+.submission-page .template-card p { color: var(--submission-muted); font-size: 14px; margin: 0 0 20px; }
+.submission-page .date-list { max-width: 850px; margin: auto; background: #fff; border: 1px solid var(--submission-border); border-radius: 10px; overflow: hidden; }
+.submission-page .date-item { display: flex; justify-content: space-between; align-items: center; padding: 21px 28px; gap: 20px; border-bottom: 1px solid var(--submission-border); }
+.submission-page .date-item:last-child { border: none; }
+.submission-page .date-item h3 { font-size: 14px; color: var(--submission-navy); margin: 0; }
+.submission-page .date-item span { font-size: 13px; font-weight: 700; color: var(--submission-blue); text-align: right; }
+.submission-page .date-empty { padding: 20px 28px; color: var(--submission-muted); font-size: 14px; }
+.submission-page .review-box { max-width: 850px; margin: auto; padding: 35px; border: 1px solid var(--submission-border); border-radius: 10px; }
+.submission-page .review-box h3 { color: var(--submission-navy); margin: 0 0 12px; }
+.submission-page .review-box p { color: var(--submission-muted); font-size: 14px; margin: 0; }
+.submission-page .feature-box { display: flex; align-items: center; justify-content: space-between; gap: 30px; background: #fff; border: 1px solid var(--submission-border); border-radius: 11px; padding: 35px; margin-bottom: 20px; }
+.submission-page .feature-content { max-width: 680px; }
+.submission-page .feature-box h3 { color: var(--submission-navy); font-size: 22px; margin: 0 0 10px; }
+.submission-page .feature-box p { color: var(--submission-muted); font-size: 14px; margin: 0; }
+.submission-page .faq-list { max-width: 850px; margin: auto; }
+.submission-page .faq-item { border: 1px solid var(--submission-border); border-radius: 8px; margin-bottom: 12px; background: #fff; overflow: hidden; }
+.submission-page .faq-question { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 15px; background: #fff; border: none; text-align: left; padding: 20px 23px; color: var(--submission-navy); font-weight: 700; font-size: 14px; cursor: pointer; }
+.submission-page .faq-question:hover { background: #f8faff; }
+.submission-page .faq-question .arrow { transition: transform .25s; }
+.submission-page .faq-item.open .arrow { transform: rotate(180deg); }
+.submission-page .faq-answer { display: none; padding: 0 23px 20px; color: var(--submission-muted); font-size: 14px; }
+.submission-page .faq-item.open .faq-answer { display: block; }
+.submission-page .contact-box { max-width: 850px; margin: auto; padding: 40px; text-align: center; background: var(--submission-light); border-radius: 11px; }
+.submission-page .contact-box h3 { color: var(--submission-navy); font-size: 24px; margin: 0 0 10px; }
+.submission-page .contact-box p { color: var(--submission-muted); margin: 0 0 22px; font-size: 14px; }
+.submission-page .final-cta { background: radial-gradient(circle at 85% 20%, #294d80 0%, transparent 35%), linear-gradient(120deg, var(--submission-navy-dark), var(--submission-navy)); color: #fff; text-align: center; padding: 85px 0; }
+.submission-page .final-cta h2 { color: #fff; font-size: clamp(28px, 4vw, 38px); margin: 0 0 14px; }
+.submission-page .final-cta p { max-width: 650px; margin: 0 auto 27px; color: #d2dced; }
+@media (max-width: 950px) {
+  .submission-page .info-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 750px) {
+  .submission-page section { padding: 60px 0; }
+  .submission-page .hero { padding: 75px 0; }
+  .submission-page .hero-buttons { flex-direction: column; }
+  .submission-page .hero-buttons .btn { width: 100%; }
+  .submission-page .info-grid,
+  .submission-page .guidelines-grid,
+  .submission-page .process-grid,
+  .submission-page .template-grid { grid-template-columns: 1fr; }
+  .submission-page .date-item { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .submission-page .date-item span { text-align: left; }
+  .submission-page .feature-box { flex-direction: column; align-items: flex-start; padding: 25px; }
+  .submission-page .contact-box { padding: 28px 20px; }
+}
