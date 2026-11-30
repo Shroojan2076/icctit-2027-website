@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, CheckCircle, AlertCircle, Shield, CreditCard, Download, FileText } from 'lucide-react';
-import { calculatePricingApi, createRazorpayOrderApi, verifyRazorpayPaymentApi } from '../api/client';
+import { API_BASE, calculatePricingApi, createRazorpayOrderApi, verifyRazorpayPaymentApi } from '../api/client';
 
 interface RegistrationModalProps {
   isOpen: boolean;
@@ -293,7 +293,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
               <div style={{ display: 'flex', justifyContent: 'center', gap: '12px' }}>
                 <a
-                  href={`/api/authors/receipt?id=${paymentSuccess.registrationId}`}
+                  href={`${API_BASE}/authors/receipt?id=${encodeURIComponent(paymentSuccess.registrationId)}`}
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn--primary"
