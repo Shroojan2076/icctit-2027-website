@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { validateCameraReadyZip } from '../services/zipValidatorService';
-import { generateVisaSupportLetter, generateReceiptPdf } from '../services/pdfGeneratorService';
+import { generateVisaSupportLetter, createReceiptPdfBytes } from '../services/pdfGeneratorService';
 import { prisma } from '../config/db';
 import { Prisma } from '@prisma/client';
 
@@ -152,7 +152,7 @@ export const downloadReceipt = async (req: Request, res: Response) => {
       return res.status(404).json({ success: false, message: 'No confirmed paid registration was found for this ID.' });
     }
 
-    const invoice = generateReceiptPdf({
+    const pdf = await createReceiptPdfBytes({
       registrationId: order.registrationId,
       fullName: order.fullName,
       email: order.email,
@@ -162,7 +162,10 @@ export const downloadReceipt = async (req: Request, res: Response) => {
       paymentRef: order.razorpayPaymentId
     });
 
-    return res.json({ success: true, data: invoice });
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="ICCTIT-2027-Receipt-${order.registrationId}.pdf"`);
+    res.setHeader('Cache-Control', 'private, no-store');
+    return res.status(200).send(Buffer.from(pdf));
   } catch (err: any) {
     console.error('Receipt lookup failed:', err);
     return res.status(503).json({ success: false, message: 'Receipt service is temporarily unavailable.' });
