@@ -40,6 +40,7 @@ export const HomePage: React.FC = () => {
           <h1>
             International Conference on <em>Consumer Technologies</em> and Innovation Transfer
           </h1>
+          <p className="hp-sub">Technology Transfer for Consumer Satisfaction: Bridging Engineering Innovation and Real-World Impact.</p>
           <div className="hp-meta">
             <span>📅 {config.conferenceDatesText}</span>
             <span>📍 VIT Pune, Bibwewadi Campus</span>
