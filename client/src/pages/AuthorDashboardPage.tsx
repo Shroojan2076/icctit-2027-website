@@ -175,19 +175,19 @@ export const AuthorDashboardPage: React.FC = () => {
                   </div>
                 )}
 
-                {/* VIERP Proofs */}
+                {/* Payment Proofs */}
                 {results.verifications?.length > 0 && (
                   <div className="policy-card">
                     <h3 style={{ fontSize: 'var(--text-lg)', color: 'var(--color-navy-950)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <FileCheck size={20} style={{ color: 'var(--color-ieee-blue)' }} />
-                      <span>VIERP / Paytm Reconciliation Records ({results.verifications.length})</span>
+                      <span>Payment Verification Records ({results.verifications.length})</span>
                     </h3>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                       {results.verifications.map((v: any, idx: number) => (
                         <div key={idx} style={{ backgroundColor: 'var(--color-bg-secondary)', padding: '16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border-subtle)', fontFamily: 'var(--font-mono)', fontSize: '0.82rem', lineHeight: '1.8' }}>
                           <div>Registrant: <strong>{v.fullName}</strong> ({v.email})</div>
-                          <div>Paytm Reference: <strong>{v.paytmTransactionId}</strong></div>
+                          <div>Payment Reference: <strong>{v.paytmTransactionId}</strong></div>
                           <div>Amount: <strong>₹{v.totalPaidAmount}</strong></div>
                           <div>Status: <span style={{ color: v.verified ? 'var(--color-emerald-600)' : 'var(--color-accent-gold)', fontWeight: 700 }}>{v.verified ? 'RECONCILED & VERIFIED' : 'PENDING RECONCILIATION'}</span></div>
                         </div>
