@@ -17,7 +17,7 @@ export function generateReceiptPdf({
     amountPaid: `${currency === 'INR' ? '₹' : '$'}${totalAmount}`,
     paymentReference: paymentRef,
     instituteGstNumber: "27AAATB1234F1Z5",
-    conferenceRecord: "IEEE Record #67723 · ISBN 979-8-3315-8953-0",
+    conferenceRecord: "ICCTIT 2027",
     downloadUrl: `/uploads/receipts/receipt-${registrationId}.pdf`
   };
 }
