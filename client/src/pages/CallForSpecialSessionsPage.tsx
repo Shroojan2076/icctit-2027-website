@@ -98,7 +98,7 @@ export const CallForSpecialSessionsPage: React.FC = () => {
               <Calendar size={14} style={{ color: 'var(--color-text-muted)' }} />
             </div>
             <div className="timeline-card__label">Proposal Submission Deadline</div>
-            <div className="timeline-card__date">30 August 2026</div>
+            <div className="timeline-card__date">To be announced</div>
           </div>
 
           <div className="timeline-card">
@@ -107,7 +107,7 @@ export const CallForSpecialSessionsPage: React.FC = () => {
               <Calendar size={14} style={{ color: 'var(--color-text-muted)' }} />
             </div>
             <div className="timeline-card__label">Special Session Sanctioned Notification</div>
-            <div className="timeline-card__date">05 September 2026</div>
+            <div className="timeline-card__date">To be announced</div>
           </div>
         </div>
 
