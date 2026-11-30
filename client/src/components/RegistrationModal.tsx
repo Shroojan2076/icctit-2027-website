@@ -456,84 +456,18 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 <div style={{ fontWeight: 700, fontSize: 'var(--text-sm)', color: 'var(--color-navy-950)', marginBottom: '8px' }}>
                   Registration Fee Breakdown
                 </div>
-                <table className="tax-table" style={{ width: '100%', fontSize: '0.84rem' }}>
-                  <tbody>
-                    <tr>
-                      <td>Base Registration Fee:</td>
-                      <td style={{ textAlign: 'right', fontFamily: 'var(--font-mono)' }}>
-                        {pricing.currency === 'INR' ? '₹' : '$'}{pricing.baseAmount.toLocaleString('en-IN')}
-                      </td>
-                    </tr>
-                    {pricing.coAuthorCount > 0 && (
-                      <tr>
-                        <td>Co-Author Add-On (not specified):</td>
-                        <td style={{ textAlign: 'right', fontFamily: 'var(--font-mono)' }}>
-                          {pricing.currency === 'INR' ? '₹' : '$'}{pricing.coAuthorAmount.toLocaleString('en-IN')}
-                        </td>
-                      </tr>
-                    )}
-                    {pricing.currency === 'INR' && (
-                      <>
-                        <tr>
-                          <td>Subtotal:</td>
-                          <td style={{ textAlign: 'right', fontFamily: 'var(--font-mono)' }}>
-                            ₹{pricing.subtotal.toLocaleString('en-IN')}
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Tax (not specified):</td>
-                          <td style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--color-text-secondary)' }}>
-                            ₹{pricing.cgstAmount.toLocaleString('en-IN')}
-                          </td>
-                        </tr>
-                        <tr>
-                          
-                          <td style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--color-text-secondary)' }}>
-                            ₹{pricing.sgstAmount.toLocaleString('en-IN')}
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Payment Gateway Convenience Fee (2%):</td>
-                          <td style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--color-text-secondary)' }}>
-                            ₹{pricing.convenienceFee.toLocaleString('en-IN')}
-                          </td>
-                        </tr>
-                      </>
-                    )}
-                    <tr style={{ borderTop: '2px solid var(--color-border-strong)', fontWeight: 800, fontSize: '0.95rem' }}>
-                      <td style={{ color: 'var(--color-navy-950)', paddingTop: '6px' }}>Total Amount Payable:</td>
-                      <td style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--color-ieee-blue)', paddingTop: '6px' }}>
-                        {pricing.currency === 'INR' ? '₹' : '$'}{pricing.totalPayable.toLocaleString('en-IN')}
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px' }}>
+                  <span>{pricing.categoryLabel || category}</span>
+                  <strong>₹{pricing.baseAmount.toLocaleString('en-IN')}</strong>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', marginTop: '8px' }}>
+                  <strong>Total Registration Fee</strong>
+                  <strong>₹{pricing.totalPayable.toLocaleString('en-IN')}</strong>
+                </div>
+                <p className="form-hint">Tax treatment and payment charges, if any, will be confirmed by the organizers before registration opens.</p>
               </div>
 
-              {/* Policy Checkbox */}
-              <div style={{ marginTop: '12px', display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
-                <input
-                  type="checkbox"
-                  id="modal-policy-agree"
-                  checked={acceptPolicies}
-                  onChange={e => setAcceptPolicies(e.target.checked)}
-                  style={{ marginTop: '3px' }}
-                />
-                <label htmlFor="modal-policy-agree" style={{ fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>
-                  I confirm that the registrant information is accurate and agree to the ICCTIT 2027 registration terms published by the organizers.
-                </label>
-              </div>
-
-              {/* Submit Buttons */}
-              <div className="modal-footer" style={{ marginTop: '20px', paddingBottom: 0 }}>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="btn btn--outline"
-                  disabled={loading}
-                >
-                  Cancel
-                </button>
+              
                 <button
                   type="submit"
                   className="btn btn--primary"
