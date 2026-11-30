@@ -1,5 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import { env } from '../src/config/env';
 import {
   initialConferenceConfig,
   initialImportantDates,
@@ -117,7 +118,7 @@ async function main() {
   // 6. Seed Default Admin User
   console.log('Seeding Admin User (admin@vit.edu)...');
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@vit.edu';
-  const adminPassword = process.env.ADMIN_PASSWORD || 'Admin@ICCTIT 20272026';
+  const adminPassword = process.env.ADMIN_PASSWORD || env.ADMIN_PASSWORD;
   const passwordHash = await bcrypt.hash(adminPassword, 10);
 
   await prisma.adminUser.upsert({
