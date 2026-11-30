@@ -70,7 +70,7 @@ export async function validateCameraReadyZip(
     );
   }
 
-  // 3. Inspect PDF buffer using pdf-lib to check page count (4–6 pages)
+  // 3. Read the PDF and report its page count; ICCTIT 2027 page limits are pending publication.
   let pageCount = 0;
   try {
     const pdfBuffer = pdfEntry.getData();
@@ -80,9 +80,9 @@ export async function validateCameraReadyZip(
     throw new Error(`Failed to parse enclosed PDF manuscript: ${pdfErr.message}`);
   }
 
-  if (false) {
+  if (pageCount < 1) {
     throw new Error(
-      `Page count violation: Manuscript contains ${pageCount} pages. the manuscript length requirement has not yet been published.`
+      `Page count violation: Manuscript contains ${pageCount} pages. the uploaded PDF contains no pages.`
     );
   }
 
