@@ -62,7 +62,7 @@ export const CameraReadyPage: React.FC = () => {
                 <strong>Author Order Integrity:</strong> The author sequence in the manuscript must match the Microsoft CMT author list identically.
               </li>
               <li>
-                <strong>IEEE e-Copyright Transfer:</strong> The corresponding author must complete the IEEE electronic Copyright Form (eCF) in Microsoft CMT before publication.
+                <strong>Copyright Transfer:</strong> The corresponding author must complete the IEEE electronic Copyright Form (eCF) in Microsoft CMT before publication.
               </li>
             </ul>
           </div>
