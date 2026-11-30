@@ -8,7 +8,7 @@
 
 ## 1. Project Overview & Architectural Highlights
 
-This repository contains the complete, production-grade full-stack web application for the **International Conference on Consumer Technologies and Innovation Transfer (ICCTIT 2027)**. The project features an editorial academic conference UI/UX built around the ICCTIT 2027 conference, paired with a custom **100% Pure Vanilla CSS Design System** (Zero Tailwind CSS, Zero CSS Frameworks).
+This repository contains the full-stack web application for the **International Conference on Consumer Technologies and Innovation Transfer (ICCTIT 2027)**. The project features an editorial academic conference UI/UX built around the ICCTIT 2027 conference, paired with a custom **100% Pure Vanilla CSS Design System** (Zero Tailwind CSS, Zero CSS Frameworks).
 
 ### Key Architectural Pillars:
 1. **Zero Tailwind & Pure Vanilla CSS Design System**: Built with modern CSS Custom Properties (`client/src/styles/tokens.css`), fluid `clamp()` typography, intrinsic responsive CSS Grid / Flexbox layouts, and modular BEM stylesheets.
@@ -20,12 +20,12 @@ This repository contains the complete, production-grade full-stack web applicati
    - Conference overview, theme, dates, and five research tracks.
    - Data-driven research track cards populated from the database, with an initial fallback catalogue for standalone mode.
 3. **ICCTIT 2027 Feature Integration**:
-   - **Live In-App Registration & Tax Calculator**: Registration fee categories: ₹5,500 / ₹6,000 / ₹6,500 / ₹7,000 / ₹9,000 with Razorpay order creation and HMAC verification.
+   - **Online Registration**: Registration fee categories: ₹5,500 / ₹6,000 / ₹6,500 / ₹7,000 / ₹9,000. Razorpay checkout is available only when valid gateway credentials are configured; successful payments are verified against the gateway and receive a PDF payment receipt (not a GST tax invoice).
    - **Full 14-Section IEEE Registration Policy Suite**: No-Show Policy, Substitute Presenter rules, Membership/Student reclassification, Visa Support Letters, and Participant Declarations.
    - **Automated Camera-Ready .zip Pre-Flight Validator (`/camera-ready-submission`)**: Validates camera-ready ZIP package structure; detailed naming and manuscript requirements are pending official instructions.
    - **Accommodation & Travel Guide (`/accommodation`)**: Hotel cards and Pune attraction cards with road distance badges from the VIT Pune Bibwewadi campus and CC photo attributions.
    - **In-App Proposal Portals**: Interactive submission modals for Pre-Conference Tutorials and Special Sessions with automated PDF uploads.
-   - **Author & Admin Consoles**: Lookup registration, download payment receipts, request visa support letters, and review committee proposals.
+   - **Author & Admin Consoles**: Look up registration and submission status, download confirmed payment receipts, and review committee proposals. Visa support letters require organizing-committee verification and are currently handled manually.
 
 ---
 
@@ -34,7 +34,7 @@ This repository contains the complete, production-grade full-stack web applicati
 - **Frontend**: React 18, TypeScript, Vite, TanStack React Query, React Router v6, Lucide React icons.
 - **Styling**: 100% Pure Vanilla CSS with CSS Custom Properties and BEM structure (Zero CSS Frameworks).
 - **Backend**: Node.js, Express.js, TypeScript, Multer, `adm-zip`, `pdf-lib`, Zod validation, JWT authentication.
-- **Database**: PostgreSQL with Prisma ORM + built-in zero-latency in-memory fallback store.
+- **Database**: PostgreSQL with Prisma ORM. Public conference content has limited fallback data for local development; registration, payments, proposals, inquiries, and submissions require durable database storage.
 - **DevOps**: Docker, Docker Compose, Nginx.
 
 ---
@@ -91,8 +91,8 @@ This repository contains the complete, production-grade full-stack web applicati
 ### 1. Clone & Install Dependencies
 ```bash
 # Clone the repository
-git clone https://github.com/Shroojan2076/icscsd-conference-2026-website.git
-cd icscsd-conference-2026-website
+git clone -b agent https://github.com/Shroojan2076/icctit-2027-website.git
+cd icctit-2027-website
 
 # Install root dependencies
 npm install
@@ -112,7 +112,7 @@ Generate a strong JWT secret:
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-Set a unique administrator email and password (at least 12 characters). The database must be running and migrated before seeding. Run `npm run prisma:seed` from the `server` directory to create the administrator account with a bcrypt-hashed password. The configured seed password is synchronized to that account whenever the seed script is run.
+Set a unique administrator email and password (at least 12 characters). Start PostgreSQL, then run `npm run prisma:sync` from the repository root to synchronize the Prisma schema. Run `npm run prisma:seed` from the repository root to create the administrator account with a bcrypt-hashed password. The configured seed password is synchronized to that account whenever the seed script is run.
 
 Admin login requires PostgreSQL to be connected; there is no environment-variable or in-memory fallback login.
 
@@ -138,6 +138,8 @@ Then start the stack:
 ```bash
 docker-compose up --build
 ```
+
+The backend container synchronizes the Prisma schema and runs the idempotent seed before starting the API. Keep the PostgreSQL and uploads Docker volumes persistent.
 
 ## 6. Initial Research Track Catalogue
 
