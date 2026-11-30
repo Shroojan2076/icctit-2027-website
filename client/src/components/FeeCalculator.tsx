@@ -16,7 +16,7 @@ export const FeeCalculator: React.FC<FeeCalculatorProps> = ({
   const [currency] = useState<'INR' | 'USD'>('INR');
   const [participantType, setParticipantType] = useState<'PROFESSIONAL' | 'STUDENT' | 'ATTENDEE'>('PROFESSIONAL');
   const [isIeeeMember, setIsIeeeMember] = useState<boolean>(false);
-  const [coAuthorCount, setCoAuthorCount] = useState<number>(0);
+  const [coAuthorCount] = useState<number>(0);
   const [copied, setCopied] = useState<boolean>(false);
 
   // Match the active tier
@@ -87,18 +87,6 @@ Portal: https://learner.vierp.in`;
                 <span>Indian Registration (INR)</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => setCurrency('USD')}
-                className={`flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border text-sm font-semibold transition ${
-                  currency === 'USD'
-                    ? 'bg-[#0F2942] text-white border-[#0F2942] shadow-sm'
-                    : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'
-                }`}
-              >
-                <DollarSign className="w-4 h-4" />
-                <span>Foreign Author (USD)</span>
-              </button>
             </div>
           </div>
 
