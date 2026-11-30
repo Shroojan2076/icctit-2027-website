@@ -156,7 +156,7 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
         aria-label="Mobile Navigation"
       >
         <div className="mobile-drawer__header">
-          <span style={{ fontWeight: 800, fontSize: '1.1rem' }}>ICSCSD 2026 Menu</span>
+          <span style={{ fontWeight: 800, fontSize: '1.1rem' }}>ICCTIT 2027 Menu</span>
           <button
             type="button"
             onClick={closeMobile}
