@@ -11,8 +11,8 @@ interface TopBarProps {
 export const TopBar: React.FC<TopBarProps> = ({
   ieeeRecordNumber = '67723',
   isbn = '979-8-3315-8953-0',
-  datesText = 'November 25–27, 2026 · VIT, Pune',
-  contactEmail = 'viticscsd@gmail.com'
+  datesText = '29–31 July 2027 · VIT, Pune',
+  contactEmail = ''
 }) => {
   return (
     <div className="topbar">
