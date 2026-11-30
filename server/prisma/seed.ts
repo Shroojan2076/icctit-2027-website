@@ -153,15 +153,14 @@ async function main() {
   }
 
   // 7. Seed Default Admin User
-  console.log('Seeding Admin User (admin@vit.edu)...');
-  const adminEmail = process.env.ADMIN_EMAIL || 'admin@vit.edu';
-  const adminPassword = process.env.ADMIN_PASSWORD || env.ADMIN_PASSWORD;
-  const passwordHash = await bcrypt.hash(adminPassword, 10);
+  console.log('Seeding configured administrator...');
+  const adminEmail = env.ADMIN_EMAIL;
+  const passwordHash = await bcrypt.hash(env.ADMIN_PASSWORD, 12);
 
   await prisma.adminUser.upsert({
     where: { email: adminEmail },
-    // Do not reset an administrator's password every time the seed runs.
-    update: {},
+    // The configured environment credential is authoritative for this seeded account.
+    update: { passwordHash },
     create: {
       email: adminEmail,
       passwordHash,
