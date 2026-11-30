@@ -14,6 +14,7 @@ import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { AboutConferencePage } from './pages/AboutConferencePage';
 import { CallForPapersPage } from './pages/CallForPapersPage';
+import { TracksPage } from './pages/TracksPage';
 import { PublicationPage } from './pages/PublicationPage';
 import { CallForTutorialsPage } from './pages/CallForTutorialsPage';
 import { CallForSpecialSessionsPage } from './pages/CallForSpecialSessionsPage';
@@ -92,7 +93,7 @@ const AppContent: React.FC = () => {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/about-conference" element={<AboutConferencePage />} />
           <Route path="/call-for-papers" element={<CallForPapersPage />} />
-          <Route path="/tracks" element={<CallForPapersPage />} />
+          <Route path="/tracks" element={<TracksPage />} />
           <Route path="/publication" element={<PublicationPage />} />
           <Route path="/call-for-tutorials" element={<CallForTutorialsPage />} />
           <Route path="/call-for-special-sessions" element={<CallForSpecialSessionsPage />} />
