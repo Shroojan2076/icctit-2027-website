@@ -6,7 +6,10 @@ import {
   initialImportantDates,
   initialTracks,
   initialCommitteeMembers,
-  initialRegistrationTiers
+  initialRegistrationTiers,
+  initialHotels,
+  initialAttractions,
+  initialSpeakers
 } from '../src/config/seedData';
 
 const prisma = new PrismaClient();
@@ -18,19 +21,21 @@ async function main() {
   console.log('Seeding ConferenceConfig...');
   await prisma.conferenceConfig.upsert({
     where: { id: 1 },
-    update: initialConferenceConfig,
+    // Conference configuration is administrator-managed after its first creation.
+    update: {},
     create: {
       id: 1,
       ...initialConferenceConfig
     }
   });
 
-  // 2. Clear & Seed Important Dates
-  console.log('Seeding Important Dates...');
-  await prisma.importantDate.deleteMany();
-  for (const dateItem of initialImportantDates) {
-    await prisma.importantDate.create({
-      data: {
+  // 2. Seed Important Dates only when the database has no dates.
+  // Never delete or overwrite content managed through the administrator panel.
+  console.log('Checking Important Dates...');
+  const existingDateCount = await prisma.importantDate.count();
+  if (existingDateCount === 0) {
+    await prisma.importantDate.createMany({
+      data: initialImportantDates.map((dateItem) => ({
         label: dateItem.label,
         dateText: dateItem.dateText,
         isoDate: dateItem.isoDate ? new Date(dateItem.isoDate) : null,
@@ -38,8 +43,10 @@ async function main() {
         category: dateItem.category,
         displayOrder: dateItem.displayOrder,
         isActive: dateItem.isActive
-      }
+      }))
     });
+  } else {
+    console.log(`Preserving ${existingDateCount} existing admin-managed important dates.`);
   }
 
   // 3. Seed the initial Tracks and Topics only for an empty catalogue.
@@ -71,19 +78,15 @@ async function main() {
     console.log(`Preserving ${existingTrackCount} existing admin-managed research tracks.`);
   }
 
-  // 4. Clear & Seed Committee Members
-  console.log(`Seeding ${initialCommitteeMembers.length} Committee Members...`);
-  await prisma.committeeMember.deleteMany();
-  for (const member of initialCommitteeMembers) {
-    await prisma.committeeMember.create({
-      data: {
-        fullName: member.fullName,
-        roleOrAffiliation: member.roleOrAffiliation,
-        category: member.category,
-        categoryLabel: member.categoryLabel,
-        displayOrder: member.displayOrder
-      }
+  // 4. Seed Committee Members only when the database has no committee records.
+  console.log('Checking Committee Members...');
+  const existingCommitteeCount = await prisma.committeeMember.count();
+  if (existingCommitteeCount === 0) {
+    await prisma.committeeMember.createMany({
+      data: initialCommitteeMembers
     });
+  } else {
+    console.log(`Preserving ${existingCommitteeCount} existing admin-managed committee members.`);
   }
 
   // 5. Clear & Seed Registration Tiers
@@ -91,16 +94,8 @@ async function main() {
   for (const tier of initialRegistrationTiers) {
     await prisma.registrationTier.upsert({
       where: { memberCategory: tier.memberCategory },
-      update: {
-        indianFeeDisplay: tier.indianFeeDisplay,
-        indianBaseFeeInr: tier.indianBaseFeeInr,
-        gstPercent: tier.gstPercent,
-        indianTotalFeeInr: tier.indianTotalFeeInr,
-        foreignFeeUsd: tier.foreignFeeUsd,
-        isIeeeMember: tier.isIeeeMember,
-        participantType: tier.participantType,
-        displayOrder: tier.displayOrder
-      },
+      // Existing tier values belong to the administrator; only insert missing tiers.
+      update: {},
       create: {
         memberCategory: tier.memberCategory,
         indianFeeDisplay: tier.indianFeeDisplay,
@@ -115,7 +110,49 @@ async function main() {
     });
   }
 
-  // 6. Seed Default Admin User
+  // 6. Seed Hotels, Attractions and Speakers only when their tables are empty.
+  // These records are editable in the admin CMS after initial setup.
+  const existingHotelCount = await prisma.accommodationHotel.count();
+  if (existingHotelCount === 0) {
+    await prisma.accommodationHotel.createMany({
+      data: initialHotels.map(({ id, ...hotel }) => ({
+        ...hotel,
+        updatedAt: new Date()
+      }))
+    });
+  } else {
+    console.log(`Preserving ${existingHotelCount} existing admin-managed hotels.`);
+  }
+
+  const existingAttractionCount = await prisma.attraction.count();
+  if (existingAttractionCount === 0) {
+    await prisma.attraction.createMany({
+      data: initialAttractions.map(({ id, name, ...attraction }) => ({
+        ...attraction,
+        name,
+        title: name,
+        updatedAt: new Date()
+      }))
+    });
+  } else {
+    console.log(`Preserving ${existingAttractionCount} existing admin-managed attractions.`);
+  }
+
+  const existingSpeakerCount = await prisma.speaker.count();
+  if (existingSpeakerCount === 0) {
+    await prisma.speaker.createMany({
+      data: initialSpeakers.map(({ id, ...speaker }, index) => ({
+        ...speaker,
+        imageUrl: speaker.photoUrl,
+        displayOrder: index,
+        updatedAt: new Date()
+      }))
+    });
+  } else {
+    console.log(`Preserving ${existingSpeakerCount} existing admin-managed speakers.`);
+  }
+
+  // 7. Seed Default Admin User
   console.log('Seeding Admin User (admin@vit.edu)...');
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@vit.edu';
   const adminPassword = process.env.ADMIN_PASSWORD || env.ADMIN_PASSWORD;
@@ -123,7 +160,8 @@ async function main() {
 
   await prisma.adminUser.upsert({
     where: { email: adminEmail },
-    update: { passwordHash },
+    // Do not reset an administrator's password every time the seed runs.
+    update: {},
     create: {
       email: adminEmail,
       passwordHash,
