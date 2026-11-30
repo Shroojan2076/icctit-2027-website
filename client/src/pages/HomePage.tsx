@@ -123,16 +123,16 @@ export const HomePage: React.FC = () => {
               <b>VIT Pune, Bibwewadi</b>
             </div>
             <div>
-              <span>Mode</span>
-              <b>29–31 July 2027</b>
+              <span>Theme</span>
+              <b>Technology Transfer for Consumer Satisfaction</b>
             </div>
             <div>
-              <span>IEEE Record</span>
-              <b>#{config.ieeeRecordNumber}</b>
+              <span>Research Tracks</span>
+              <b>{tracks.length} Tracks</b>
             </div>
             <div>
-              <span>ISBN</span>
-              <b>{config.isbn}</b>
+              <span>Venue</span>
+              <b>Vishwakarma Institute of Technology, Pune</b>
             </div>
             {/* <div>
               <span>Camera-ready</span>
