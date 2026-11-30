@@ -110,17 +110,17 @@ export const AuthorGuidelinesPage: React.FC = () => {
             Submit Your Manuscript to Microsoft CMT
           </h3>
           <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)', maxWidth: '600px', margin: '0 auto 16px' }}>
-            Submit your manuscript to <strong>cmt3.research.microsoft.com/ICCTIT2027</strong> before the hard deadline on <strong>To be announced</strong>.
+            Submit your manuscript to <strong>Microsoft CMT portal (link to be announced)</strong> before the hard deadline on <strong>To be announced</strong>.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
             <a
-              href="https://cmt3.research.microsoft.com/ICCTIT2027"
+              href="/call-for-papers"
               target="_blank"
               rel="noreferrer"
               className="btn btn--gold"
             >
               <Send size={15} />
-              <span>Go to Microsoft CMT Console</span>
+              <span>View Call for Papers</span>
               <ExternalLink size={14} />
             </a>
             <Link to="/camera-ready-submission" className="btn btn--outline" style={{ color: 'var(--color-navy-900)', borderColor: 'var(--color-border-strong)' }}>
