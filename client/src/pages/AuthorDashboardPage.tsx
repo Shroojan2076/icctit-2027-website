@@ -75,7 +75,7 @@ export const AuthorDashboardPage: React.FC = () => {
             Author Portal & Delegate Self-Service
           </h1>
           <p>
-            Look up your registration status, download GST tax invoices, check camera-ready verification status, or generate an official Visa Support Letter.
+            Look up your registration status, download payment receipts, check camera-ready structural review status, or generate an official Visa Support Letter.
           </p>
         </div>
 
@@ -157,18 +157,20 @@ export const AuthorDashboardPage: React.FC = () => {
                           <div>Amount: <strong>{ord.pricing?.currency === 'INR' ? '₹' : '$'}{ord.pricing?.totalPayable}</strong></div>
                           <div>Status: <span style={{ color: 'var(--color-emerald-600)', fontWeight: 800 }}>{ord.status}</span></div>
 
-                          <div style={{ marginTop: '12px' }}>
-                            <a
-                              href={`${API_BASE}/authors/receipt?id=${encodeURIComponent(ord.registrationId)}`}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="btn btn--primary"
-                              style={{ fontSize: '0.75rem', padding: '6px 12px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-                            >
-                              <Download size={13} />
-                              <span>Download Official GST Invoice (PDF)</span>
-                            </a>
-                          </div>
+                          {ord.status === 'PAID' && (
+                            <div style={{ marginTop: '12px' }}>
+                              <a
+                                href={`${API_BASE}/authors/receipt?id=${encodeURIComponent(ord.registrationId)}`}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="btn btn--primary"
+                                style={{ fontSize: '0.75rem', padding: '6px 12px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                              >
+                                <Download size={13} />
+                                <span>Download Payment Receipt (PDF)</span>
+                              </a>
+                            </div>
+                          )}
                         </div>
                       ))}
                     </div>
