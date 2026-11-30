@@ -83,7 +83,7 @@ model RegistrationTier {
   memberCategory    String  @unique
   indianFeeDisplay  String
   indianBaseFeeInr  Int
-  gstPercent        Int     @default(18)
+  gstPercent        Int     @default(0)
   indianTotalFeeInr Int
   foreignFeeUsd     Int
   isIeeeMember      Boolean @default(false)
