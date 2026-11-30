@@ -12,7 +12,7 @@ const app = express();
 // to support both a production deployment and temporary preview deployments.
 const allowedOrigins = env.CORS_ORIGIN
   .split(',')
-  .map((origin) => origin.trim().replace(/\\/$/, ''))
+  .map((origin) => origin.trim().replace(/\/$/, ''))
   .filter(Boolean);
 
 app.use(cors({
