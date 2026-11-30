@@ -71,7 +71,7 @@ export const ContactPage: React.FC = () => {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', lineHeight: '1.6' }}>
                 <div>
                   <strong style={{ color: 'var(--color-navy-950)' }}>Official Conference Inquiries:</strong><br />
-                  <a href="mailto:" style={{ color: 'var(--color-ieee-blue)', fontWeight: 600 }}></a>
+                  <span>Conference contact details will be announced by the organizers.</span>
                 </div>
 
                 <div>
