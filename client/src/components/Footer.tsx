@@ -47,9 +47,9 @@ export const Footer: React.FC = () => {
         <div className="footer-grid">
           {/* Column 1: Conference Overview */}
           <div className="footer-col">
-            <h3>ICSCSD 2026 Overview</h3>
+            <h3>ICCTIT 2027 Overview</h3>
             <p>
-              The <strong>International Conference on Smart Computing for Sustainable Development (ICSCSD-2026)</strong> is a premier international forum organized by BRACT's Vishwakarma Institute of Technology, Pune in technical co-sponsorship with IEEE Pune Section.
+              The <strong>International Conference on Smart Computing for Sustainable Development (ICCTIT 2027)</strong> is a premier international forum organized by BRACT's Vishwakarma Institute of Technology, Pune in technical co-sponsorship with IEEE Pune Section.
             </p>
             <div
               style={{
@@ -137,7 +137,7 @@ export const Footer: React.FC = () => {
       <div className="footer-bottom">
         <div className="container footer-bottom__container">
           <div>
-            © 2026 ICSCSD. All Rights Reserved · Vishwakarma Institute of Technology, Pune & IEEE Pune Section.
+            © 2026 ICCTIT 2027. All Rights Reserved · Vishwakarma Institute of Technology, Pune & IEEE Pune Section.
           </div>
           <div style={{ display: 'flex', gap: '16px' }}>
             <Link to="/registration#policies" style={{ color: 'var(--color-text-muted)' }}>
