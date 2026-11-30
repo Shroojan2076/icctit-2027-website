@@ -34,7 +34,7 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
 
           {/* Brand */}
           <Link to="/" className="navbar__brand">
-            ICSCSD 2026
+            ICCTIT 2027
           </Link>
 
           {/* Desktop Navigation */}
@@ -119,6 +119,11 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
                   className="navbar__dropdown-link"
                   onClick={() => setOpenDropdown(null)}
                 >
+              <span className={`navbar__link ${isActive('/about-conference') || isActive('/call-for-papers') || isActive('/tracks') || isActive('/publication') ? 'navbar__link--active' : ''}`} style={{ cursor: 'pointer' }}>
+                Conference <ChevronDown size={14} />
+              </span>
+              <div className="navbar__dropdown">
+                <Link to="/about-conference" className="navbar__dropdown-link">
                   About Conference
                 </Link>
 
@@ -247,6 +252,9 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
                   Author Portal & Lookup
                 </Link>
               </div>
+                <Link to="/submission "className={`navbar__link ${isActive('/submission') || isActive('/author') || isActive('/author-guidelines') || isActive('/camera-ready-submission') ? 'navbar__link--active' : ''}`} style={{ cursor: 'pointer' }}>
+                  Submission
+                </Link>
             </div>
 
             {/* Registration */}
@@ -383,6 +391,12 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
 
           <Link to="/#about-conference" className="mobile-drawer__link" onClick={closeMobile}>
             About Conference
+          <span className="mobile-drawer__subheading">Conference & Research</span>
+          <Link to="/about-conference" className="mobile-drawer__link" onClick={closeMobile}>
+            About Conference
+          </Link>
+          <Link to="/call-for-papers" className="mobile-drawer__link" onClick={closeMobile}>
+            Call for Papers
           </Link>
 
           <Link to="/tracks" className="mobile-drawer__link" onClick={closeMobile}>

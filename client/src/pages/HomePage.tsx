@@ -158,7 +158,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* AUTHORS */}
-      <section id="authors" className="hp-section">
+      {/* <section id="authors" className="hp-section">
         <div className="hp-wrap">
           <h3 className="hp-t">For authors</h3>
           <p className="hp-sub">
@@ -176,13 +176,13 @@ export const HomePage: React.FC = () => {
                 Open CMT
               </a>
             </div>
-            {/* <div className="hp-st">
+            <div className="hp-st">
               <h4>Camera-ready check</h4>
               <p>
                 Upload ICSCSD2026-ID_&lt;PaperID&gt;.zip with .docx or .tex source files. The paper must be 4–6 pages with under 10% similarity.
               </p>
               <Link to="/camera-ready-submission">Upload zip</Link>
-            </div> */}
+            </div>
             <div className="hp-st">
               <h4>Special sessions &amp; tutorials</h4>
               <p>Send a proposal for a special session or a pre-conference tutorial as a PDF.</p>
@@ -190,7 +190,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* REGISTRATION */}
       <section id="register" className="hp-section hp-section--alt">
