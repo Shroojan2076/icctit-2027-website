@@ -130,7 +130,7 @@ export const staticSpeakers: Speaker[] = [
     bio: "World-renowned scholar in cloud computing, edge intelligence, and sustainable green distributed computing systems.",
     photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
     isKeynote: true,
-    topic: "Smart Computing & Cloud-Edge Continuum for Sustainable Earth"
+    topic: "Consumer Technologies and Innovation Transfer"
   },
   {
     id: 2,
