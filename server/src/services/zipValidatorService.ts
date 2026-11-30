@@ -60,7 +60,7 @@ export async function validateCameraReadyZip(
 
   if (!pdfEntry) {
     throw new Error(
-      'Missing compiled PDF manuscript! Your .zip archive must contain the final compiled IEEE format PDF.'
+      'Missing compiled PDF manuscript! Your .zip archive must contain the final manuscript PDF.'
     );
   }
 
@@ -94,6 +94,6 @@ export async function validateCameraReadyZip(
     sourceFound: true,
     sourceType,
     pageCount,
-    message: `Validation successful! Verified 4–6 page PDF (${pageCount} pages) and ${sourceType} source file.`
+    message: `Structural validation successful. Found PDF (${pageCount} pages) and ${sourceType} source file. Official page and formatting requirements are pending.`
   };
 }
