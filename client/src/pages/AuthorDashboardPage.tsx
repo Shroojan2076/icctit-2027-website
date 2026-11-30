@@ -112,7 +112,7 @@ export const AuthorDashboardPage: React.FC = () => {
                     type="text"
                     required
                     className="form-input"
-                    placeholder="e.g. author@vit.edu or 032 or REG-ICSCSD2026..."
+                    placeholder="e.g. author@vit.edu or 032 or REG-ICCTIT2027..."
                     value={query}
                     onChange={e => setQuery(e.target.value)}
                   />
