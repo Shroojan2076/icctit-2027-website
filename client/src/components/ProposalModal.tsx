@@ -132,7 +132,7 @@ export const ProposalModal: React.FC<ProposalModalProps> = ({
           <div>
             <h3>Submit {proposalType === 'TUTORIAL' ? 'Tutorial' : 'Special Session'} Proposal</h3>
             <span style={{ fontSize: '0.75rem', color: '#93c5fd' }}>
-              ICSCSD 2026 Technical Program Committee In-App Review Portal
+              ICCTIT 2027 Technical Program Committee In-App Review Portal
             </span>
           </div>
           <button
@@ -213,7 +213,7 @@ export const ProposalModal: React.FC<ProposalModalProps> = ({
                     className={`btn ${proposalType === 'TUTORIAL' ? 'btn--primary' : 'btn--outline'}`}
                     style={proposalType !== 'TUTORIAL' ? { color: 'var(--color-navy-900)', borderColor: 'var(--color-border-strong)' } : {}}
                   >
-                    <span>Tutorial (25 Nov 2026)</span>
+                    <span>Tutorial (29 Jul 2027)</span>
                   </button>
                   <button
                     type="button"
@@ -286,7 +286,7 @@ export const ProposalModal: React.FC<ProposalModalProps> = ({
                     <span>Mandatory Rule: At Least 3 Distinct Participating Institutions</span>
                   </div>
                   <p style={{ fontSize: '0.75rem', color: '#92400e', marginBottom: '10px' }}>
-                    Per ICSCSD governance, each special session proposal must represent researchers from 3 or more distinct academic/industrial institutions.
+                    Per ICCTIT 2027 governance, each special session proposal must represent researchers from 3 or more distinct academic/industrial institutions.
                   </p>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
