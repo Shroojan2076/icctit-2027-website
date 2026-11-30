@@ -67,7 +67,7 @@ export const CallForSpecialSessionsPage: React.FC = () => {
             Call for Special Sessions
           </h1>
           <p style={{ color: 'var(--color-border-subtle)', maxWidth: '800px', fontSize: 'var(--text-base)' }}>
-            Special Sessions provide a focused forum on emerging topics within Smart Computing for Sustainable Development. Propose a dedicated session with your academic peers.
+            Special Sessions provide a focused forum for research aligned with the ICCTIT 2027 conference tracks. Propose a dedicated session with your academic peers.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }}>
@@ -79,11 +79,11 @@ export const CallForSpecialSessionsPage: React.FC = () => {
               <span>Submit Special Session Proposal</span>
             </button>
             <a
-              href="mailto:viticscsd@gmail.com?subject=ICCTIT 2027%202026%20Special%20Session%20Proposal"
+              href="/contact"
               className="btn btn--outline"
             >
               <Mail size={15} />
-              <span>Email: viticscsd@gmail.com</span>
+              <span>Contact the organizing committee</span>
             </a>
           </div>
         </div>
@@ -173,7 +173,7 @@ export const CallForSpecialSessionsPage: React.FC = () => {
             Submit Your Special Session Proposal
           </h3>
           <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)', maxWidth: '650px', margin: '0 auto 16px' }}>
-            Proposals can be submitted via the in-app proposal portal, the official TinyURL Google Form (https://tinyurl.com/icscsdcallforspecialsession), or emailed directly to viticscsd@gmail.com.
+            Proposal submission dates and external submission channels will be announced by the organizers.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
             <button
