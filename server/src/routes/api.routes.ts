@@ -24,13 +24,6 @@ import {
 import {
   adminLogin,
   getAdminStats,
-  updateConfig,
-  createDate,
-  updateDate,
-  deleteDate,
-  createTrack,
-  updateTrack,
-  deleteTrack,
   getAdminProposals,
   updateProposalStatus,
   getAdminPaymentVerifications,
@@ -90,17 +83,6 @@ router.put('/admin/config', updateAdminConfig);
 router.post('/admin/content/:resource', createAdminContent);
 router.put('/admin/content/:resource/:id', updateAdminContent);
 router.delete('/admin/content/:resource/:id', deleteAdminContent);
-
-
-// Important Dates management
-router.post('/admin/dates', createDate);
-router.put('/admin/dates/:id', updateDate);
-router.delete('/admin/dates/:id', deleteDate);
-
-// Tracks management
-router.post('/admin/tracks', createTrack);
-router.put('/admin/tracks/:id', updateTrack);
-router.delete('/admin/tracks/:id', deleteTrack);
 
 // Proposal Review
 router.get('/admin/proposals', getAdminProposals);
