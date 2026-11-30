@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import path from 'path';
 import { env } from './config/env';
 import { testDbConnection } from './config/db';
 import apiRoutes from './routes/api.routes';
