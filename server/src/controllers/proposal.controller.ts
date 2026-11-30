@@ -5,18 +5,18 @@ import { prisma } from '../config/db';
 
 const proposalSchema = z.object({
   proposalType: z.enum(['TUTORIAL', 'SPECIAL_SESSION']),
-  title: z.string().min(3, 'Title is required (minimum 3 characters)'),
-  presenterNames: z.string().min(2, 'Presenter / Organizer name(s) required'),
-  presenterEmail: z.string().email('Valid presenter email required'),
-  affiliations: z.string().min(2, 'Affiliations required'),
-  abstract: z.string().min(20, 'Abstract must be at least 20 characters'),
-  objectives: z.string().optional(),
-  intendedAudience: z.string().optional(),
-  outline: z.string().optional(),
-  biography: z.string().optional(),
-  pastAttendeesCount: z.string().optional(),
+  title: z.string().trim().min(3, 'Title is required (minimum 3 characters)').max(250),
+  presenterNames: z.string().trim().min(2, 'Presenter / Organizer name(s) required').max(500),
+  presenterEmail: z.string().trim().email('Valid presenter email required').max(254),
+  affiliations: z.string().trim().min(2, 'Affiliations required').max(1000),
+  abstract: z.string().trim().min(20, 'Abstract must be at least 20 characters').max(12000),
+  objectives: z.string().max(6000).optional(),
+  intendedAudience: z.string().max(2000).optional(),
+  outline: z.string().max(6000).optional(),
+  biography: z.string().max(6000).optional(),
+  pastAttendeesCount: z.string().max(100).optional(),
   speakerWebpageUrl: z.string().url().optional().or(z.literal('')),
-  institutionsList: z.string().optional() // JSON array or comma separated
+  institutionsList: z.string().max(5000).optional() // JSON array or comma separated
 });
 
 export const submitProposal = async (req: Request, res: Response) => {
@@ -47,12 +47,17 @@ export const submitProposal = async (req: Request, res: Response) => {
     let parsedInstitutions: string[] = [];
     if (validatedData.institutionsList) {
       try {
-        parsedInstitutions = JSON.parse(validatedData.institutionsList);
-      } catch {
-        parsedInstitutions = validatedData.institutionsList
-          .split(',')
-          .map(s => s.trim())
-          .filter(Boolean);
+        const parsed: unknown = JSON.parse(validatedData.institutionsList);
+        if (!Array.isArray(parsed) || parsed.some(item => typeof item !== 'string')) {
+          throw new Error('Institution list must be an array of text values.');
+        }
+        parsedInstitutions = parsed.map(item => item.trim()).filter(Boolean);
+      } catch (error) {
+        if (error instanceof Error && error.message === 'Institution list must be an array of text values.') throw error;
+        parsedInstitutions = validatedData.institutionsList.split(',').map(s => s.trim()).filter(Boolean);
+      }
+      if (parsedInstitutions.length > 30) {
+        return res.status(400).json({ success: false, message: 'A proposal may list at most 30 institutions.' });
       }
     }
 
@@ -60,6 +65,7 @@ export const submitProposal = async (req: Request, res: Response) => {
     if (validatedData.proposalType === 'SPECIAL_SESSION') {
       const distinctInstitutions = Array.from(new Set(parsedInstitutions.map(i => i.toLowerCase().trim())));
       if (distinctInstitutions.length < 3) {
+        fs.unlink(req.file.path, () => undefined);
         return res.status(400).json({
           success: false,
           message: 'Governance Rule Violation: Special Session proposals must represent or involve at least three (3) distinct institutions.',
@@ -109,6 +115,7 @@ export const submitProposal = async (req: Request, res: Response) => {
       }
     });
   } catch (error: any) {
+    if (req.file?.path) fs.unlink(req.file.path, () => undefined);
     if (error instanceof z.ZodError) {
       return res.status(400).json({
         success: false,
