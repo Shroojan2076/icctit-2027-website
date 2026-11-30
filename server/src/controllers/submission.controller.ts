@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { validateCameraReadyZip } from '../services/zipValidatorService';
-import { generateVisaSupportLetter, createReceiptPdfBytes } from '../services/pdfGeneratorService';
+import { createReceiptPdfBytes } from '../services/pdfGeneratorService';
 import { prisma } from '../config/db';
 import { Prisma } from '@prisma/client';
 
@@ -59,37 +59,15 @@ export const submitCameraReady = async (req: Request, res: Response) => {
   }
 };
 
-export const requestVisaLetter = async (req: Request, res: Response) => {
-  try {
-    const { fullName, passportNumber, institution, country, paperTitle, paperId } = req.body;
-
-    if (!fullName || !passportNumber || !country) {
-      return res.status(400).json({
-        success: false,
-        message: 'Full Name, Passport Number, and Country are required for official Visa Support Letter issuance.'
-      });
-    }
-
-    const letter = generateVisaSupportLetter({
-      fullName,
-      passportNumber,
-      institution: institution || 'Academic Institution',
-      country,
-      paperTitle: paperTitle || 'ICCTIT 2027 Conference Paper',
-      paperId: paperId || 'N/A'
-    });
-
-    return res.status(200).json({
-      success: true,
-      message: 'ICCTIT 2027 visa support letter generated successfully.',
-      data: letter
-    });
-  } catch (err: any) {
-    return res.status(500).json({
-      success: false,
-      message: err.message || 'Error generating Visa Support Letter.'
-    });
-  }
+export const requestVisaLetter = async (_req: Request, res: Response) => {
+  // An official visa support letter must only be issued after the organizing
+  // committee confirms the delegate's registration and identity. The current
+  // application has no approval workflow for that verification, so never
+  // manufacture a letter or imply that an unverified request was approved.
+  return res.status(503).json({
+    success: false,
+    message: 'Automated visa-letter issuance is not available yet. Please contact the ICCTIT 2027 organizing committee for manual verification and assistance.'
+  });
 };
 
 export const lookupAuthor = async (req: Request, res: Response) => {
