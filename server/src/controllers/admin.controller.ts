@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { z } from 'zod';
-import { prisma, FallbackStore } from '../config/db';
+import { prisma } from '../config/db';
 import { env } from '../config/env';
 
 const loginSchema = z.object({
@@ -14,16 +14,8 @@ export const adminLogin = async (req: Request, res: Response) => {
   try {
     const { email, password } = loginSchema.parse(req.body);
 
-    // Admin authentication must always use a persisted, hashed database credential.
-    // Never authenticate against environment variables or hardcoded fallback credentials.
-    if (!FallbackStore.isDbConnected) {
-      return res.status(503).json({
-        success: false,
-        message: 'Admin authentication is unavailable because the database is not connected.'
-      });
-    }
-
-    const user = await prisma.adminUser.findUnique({ where: { email } });
+    // Admin authentication always uses persisted, hashed database credentials.
+    const user = await prisma.adminUser.findUnique({ where: { email: email.toLowerCase() } });
     const isValid = Boolean(user && await bcrypt.compare(password, user.passwordHash));
 
     if (!isValid || !user) {
@@ -36,8 +28,8 @@ export const adminLogin = async (req: Request, res: Response) => {
     const token = jwt.sign(
       {
         userId: user.id,
-        email,
-        role: 'ADMIN'
+        email: user.email,
+        role: user.role
       },
       env.JWT_SECRET,
       { expiresIn: '7d' }
@@ -49,158 +41,110 @@ export const adminLogin = async (req: Request, res: Response) => {
       token,
       user: {
         id: user.id,
-        email,
-        role: 'ADMIN'
+        email: user.email,
+        role: user.role
       }
     });
   } catch (error: any) {
     if (error instanceof z.ZodError) {
       return res.status(400).json({ success: false, message: 'Invalid credentials format' });
     }
-    return res.status(500).json({ success: false, message: error.message || 'Login failed' });
+    console.error('Admin login failed:', error);
+    return res.status(503).json({ success: false, message: 'Admin authentication is temporarily unavailable.' });
   }
 };
 
-export const getAdminStats = async (req: Request, res: Response) => {
+export const getAdminStats = async (_req: Request, res: Response) => {
   try {
-    let proposalCount = FallbackStore.proposals.length;
-    let tutorialProposals = FallbackStore.proposals.filter(p => p.proposalType === 'TUTORIAL').length;
-    let specialSessionProposals = FallbackStore.proposals.filter(p => p.proposalType === 'SPECIAL_SESSION').length;
-    let verificationCount = FallbackStore.paymentVerifications.length;
-    let verifiedCount = FallbackStore.paymentVerifications.filter(p => p.verified).length;
-    let tracksCount = FallbackStore.tracks.length;
-    let committeeCount = FallbackStore.committeeMembers.length;
-
-    if (FallbackStore.isDbConnected) {
-      try {
-        const [pCount, tutCount, specCount, vCount, vDoneCount, tCount, cCount] = await Promise.all([
-          prisma.proposalSubmission.count(),
-          prisma.proposalSubmission.count({ where: { proposalType: 'TUTORIAL' } }),
-          prisma.proposalSubmission.count({ where: { proposalType: 'SPECIAL_SESSION' } }),
-          prisma.paymentVerification.count(),
-          prisma.paymentVerification.count({ where: { verified: true } }),
-          prisma.track.count(),
-          prisma.committeeMember.count()
-        ]);
-        proposalCount = pCount;
-        tutorialProposals = tutCount;
-        specialSessionProposals = specCount;
-        verificationCount = vCount;
-        verifiedCount = vDoneCount;
-        tracksCount = tCount;
-        committeeCount = cCount;
-      } catch (err) {
-        console.warn('DB stats failed, using fallback:', (err as Error).message);
-      }
-    }
-
+    const [proposalCount, tutorialProposals, specialSessionProposals, verificationCount, verifiedCount, tracksCount, committeeCount] = await Promise.all([
+      prisma.proposalSubmission.count(),
+      prisma.proposalSubmission.count({ where: { proposalType: 'TUTORIAL' } }),
+      prisma.proposalSubmission.count({ where: { proposalType: 'SPECIAL_SESSION' } }),
+      prisma.paymentVerification.count(),
+      prisma.paymentVerification.count({ where: { verified: true } }),
+      prisma.track.count(),
+      prisma.committeeMember.count()
+    ]);
     return res.json({
       success: true,
-      data: {
-        proposalCount,
-        tutorialProposals,
-        specialSessionProposals,
-        verificationCount,
-        verifiedCount,
-        tracksCount,
-        committeeCount,
-        isDbConnected: FallbackStore.isDbConnected
-      }
+      data: { proposalCount, tutorialProposals, specialSessionProposals, verificationCount, verifiedCount, tracksCount, committeeCount, isDbConnected: true }
     });
-  } catch (error: any) {
-    return res.status(500).json({ success: false, message: error.message });
+  } catch (error) {
+    console.error('Admin statistics query failed:', error);
+    return res.status(503).json({ success: false, message: 'Dashboard statistics are temporarily unavailable.' });
   }
 };
 
 export const getAdminProposals = async (req: Request, res: Response) => {
+  const filters = z.object({
+    status: z.enum(['SUBMITTED', 'UNDER_REVIEW', 'APPROVED', 'REJECTED']).optional(),
+    type: z.enum(['TUTORIAL', 'SPECIAL_SESSION']).optional()
+  }).safeParse(req.query);
+  if (!filters.success) return res.status(400).json({ success: false, message: 'Invalid proposal filters.' });
+
   try {
-    const { status, type } = req.query;
-
-    if (FallbackStore.isDbConnected) {
-      const where: any = {};
-      if (status) where.status = status;
-      if (type) where.proposalType = type;
-
-      const proposals = await prisma.proposalSubmission.findMany({
-        where,
-        orderBy: { createdAt: 'desc' }
-      });
-      return res.json({ success: true, data: proposals });
-    }
-
-    let results = [...FallbackStore.proposals];
-    if (status) results = results.filter(p => p.status === status);
-    if (type) results = results.filter(p => p.proposalType === type);
-
-    return res.json({ success: true, data: results });
-  } catch (error: any) {
-    return res.status(500).json({ success: false, message: error.message });
+    const proposals = await prisma.proposalSubmission.findMany({
+      where: {
+        ...(filters.data.status ? { status: filters.data.status } : {}),
+        ...(filters.data.type ? { proposalType: filters.data.type } : {})
+      },
+      orderBy: { createdAt: 'desc' }
+    });
+    return res.json({ success: true, data: proposals });
+  } catch (error) {
+    console.error('Admin proposal query failed:', error);
+    return res.status(503).json({ success: false, message: 'Proposal records are temporarily unavailable.' });
   }
 };
 
 export const updateProposalStatus = async (req: Request, res: Response) => {
+  const id = z.coerce.number().int().positive().safeParse(req.params.id);
+  const body = z.object({ status: z.enum(['SUBMITTED', 'UNDER_REVIEW', 'APPROVED', 'REJECTED']) }).safeParse(req.body);
+  if (!id.success || !body.success) {
+    return res.status(400).json({ success: false, message: 'A valid proposal ID and status are required.' });
+  }
+
   try {
-    const id = Number(req.params.id);
-    const { status } = req.body;
-
-    if (FallbackStore.isDbConnected) {
-      const updated = await prisma.proposalSubmission.update({
-        where: { id },
-        data: { status }
-      });
-      return res.json({ success: true, message: `Proposal status updated to ${status}`, data: updated });
-    }
-
-    const index = FallbackStore.proposals.findIndex(p => p.id === id);
-    if (index !== -1) {
-      FallbackStore.proposals[index].status = status;
-      FallbackStore.proposals[index].updatedAt = new Date();
-      return res.json({ success: true, message: `Proposal status updated to ${status}`, data: FallbackStore.proposals[index] });
-    }
-
-    return res.status(404).json({ success: false, message: 'Proposal not found' });
+    const updated = await prisma.proposalSubmission.update({
+      where: { id: id.data },
+      data: { status: body.data.status }
+    });
+    return res.json({ success: true, message: `Proposal status updated to ${body.data.status}`, data: updated });
   } catch (error: any) {
-    return res.status(500).json({ success: false, message: error.message });
+    if (error?.code === 'P2025') return res.status(404).json({ success: false, message: 'Proposal not found.' });
+    console.error('Proposal status update failed:', error);
+    return res.status(503).json({ success: false, message: 'Proposal status could not be updated right now.' });
   }
 };
 
-// Payment Verifications Review
-export const getAdminPaymentVerifications = async (req: Request, res: Response) => {
+export const getAdminPaymentVerifications = async (_req: Request, res: Response) => {
   try {
-    if (FallbackStore.isDbConnected) {
-      const verifications = await prisma.paymentVerification.findMany({
-        orderBy: { createdAt: 'desc' }
-      });
-      return res.json({ success: true, data: verifications });
-    }
-
-    return res.json({ success: true, data: FallbackStore.paymentVerifications });
-  } catch (error: any) {
-    return res.status(500).json({ success: false, message: error.message });
+    const verifications = await prisma.paymentVerification.findMany({
+      orderBy: { createdAt: 'desc' }
+    });
+    return res.json({ success: true, data: verifications });
+  } catch (error) {
+    console.error('Admin payment-verification query failed:', error);
+    return res.status(503).json({ success: false, message: 'Payment verification records are temporarily unavailable.' });
   }
 };
 
 export const toggleVerificationStatus = async (req: Request, res: Response) => {
+  const id = z.coerce.number().int().positive().safeParse(req.params.id);
+  const body = z.object({ verified: z.boolean() }).safeParse(req.body);
+  if (!id.success || !body.success) {
+    return res.status(400).json({ success: false, message: 'A valid verification ID and boolean status are required.' });
+  }
+
   try {
-    const id = Number(req.params.id);
-    const { verified } = req.body;
-
-    if (FallbackStore.isDbConnected) {
-      const updated = await prisma.paymentVerification.update({
-        where: { id },
-        data: { verified: Boolean(verified) }
-      });
-      return res.json({ success: true, message: `Payment verification status set to ${verified}`, data: updated });
-    }
-
-    const index = FallbackStore.paymentVerifications.findIndex(p => p.id === id);
-    if (index !== -1) {
-      FallbackStore.paymentVerifications[index].verified = Boolean(verified);
-      return res.json({ success: true, message: `Payment verification status set to ${verified}`, data: FallbackStore.paymentVerifications[index] });
-    }
-
-    return res.status(404).json({ success: false, message: 'Verification record not found' });
+    const updated = await prisma.paymentVerification.update({
+      where: { id: id.data },
+      data: { verified: body.data.verified }
+    });
+    return res.json({ success: true, message: `Payment verification status set to ${body.data.verified}`, data: updated });
   } catch (error: any) {
-    return res.status(500).json({ success: false, message: error.message });
+    if (error?.code === 'P2025') return res.status(404).json({ success: false, message: 'Verification record not found.' });
+    console.error('Payment verification update failed:', error);
+    return res.status(503).json({ success: false, message: 'Payment verification could not be updated right now.' });
   }
 };
