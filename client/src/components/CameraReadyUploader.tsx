@@ -63,12 +63,7 @@ export const CameraReadyUploader: React.FC = () => {
       return;
     }
 
-    if (similarityIndex >= 10) {
-      setErrorMsg(`IEEE Compliance Violation: Plagiarism similarity index must be strictly below 10%. Your entered similarity is ${similarityIndex}%.`);
-      return;
-    }
-
-    const expectedZipName = `a ZIP filename containing Paper ID ${cmtPaperId.trim()}`;
+        const expectedZipName = `a ZIP filename containing Paper ID ${cmtPaperId.trim()}`;
     if (!file.name.toLowerCase().includes(cmtPaperId.trim().toLowerCase())) {
       setErrorMsg(`Filename warning: Your zip file is "${file.name}". Please include the paper ID in the ZIP filename. The expected format is "${expectedZipName}". Please rename your zip archive to match this pattern.`);
       return;
@@ -127,7 +122,7 @@ export const CameraReadyUploader: React.FC = () => {
             <div>Enclosed Manuscript PDF: <strong>{validationResult.pdfFilename}</strong></div>
             <div>Verified Page Count: <strong style={{ color: 'var(--color-emerald-600)' }}>{validationResult.pageCount} Pages</strong></div>
             <div>Source Type: <strong>{validationResult.sourceFormat} Source</strong></div>
-            <div>Copyright Status: <strong style={{ color: 'var(--color-emerald-600)' }}>Enabled in CMT Console</strong></div>
+            <div>Copyright Status: <strong style={{ color: 'var(--color-emerald-600)' }}>To be announced</strong></div>
           </div>
 
           <button
@@ -193,7 +188,7 @@ export const CameraReadyUploader: React.FC = () => {
 
             <div className="form-group" style={{ marginBottom: 0 }}>
               <label className="form-label form-label--required">
-                Similarity Index (% must be &lt; 10%)
+                Similarity Index (if required by official instructions)
               </label>
               <input
                 type="number"
@@ -204,7 +199,7 @@ export const CameraReadyUploader: React.FC = () => {
                 onChange={e => setSimilarityIndex(Number(e.target.value))}
                 required
               />
-              <div className="form-hint">Per Turnitin / iThenticate report.</div>
+              <div className="form-hint">Only enter this if requested in the official instructions.</div>
             </div>
           </div>
 
@@ -247,7 +242,7 @@ export const CameraReadyUploader: React.FC = () => {
           <div className="alert-box alert-box--info" style={{ marginTop: 0, marginBottom: '20px' }}>
             <Info size={18} style={{ flexShrink: 0 }} />
             <div style={{ fontSize: '0.78rem' }}>
-              <strong>Required Zip Contents:</strong> (1) Compiled 4–6 page IEEE PDF, (2) Original editable Word (.docx) or LaTeX source files, (3) Similarity report PDF (&lt;10%), (4) High-resolution figures. Do NOT include page numbers or headers/footers in the source.
+              <strong>Required Zip Contents:</strong> The exact required archive contents and manuscript requirements will be published in the official camera-ready instructions.
             </div>
           </div>
 
