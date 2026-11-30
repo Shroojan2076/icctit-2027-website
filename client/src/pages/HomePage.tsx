@@ -216,16 +216,16 @@ export const HomePage: React.FC = () => {
               <b>Published INR registration fees</b>
             </div>
             <div>
-              <span>Co-author add-on</span>
-              <b>₹{data!.coAuthorAddonFeeInr.toLocaleString('en-IN')}</b>
+              <span>Additional charges</span>
+              <b>To be announced</b>
             </div>
             <div>
-              <span>Convenience fee</span>
-              <b>2%</b>
+              <span>Payment channel</span>
+              <b>To be announced</b>
             </div>
             <div>
-              <span>Payment</span>
-              <b>Razorpay</b>
+              <span>Tax details</span>
+              <b>To be announced</b>
             </div>
           </div>
         </div>
