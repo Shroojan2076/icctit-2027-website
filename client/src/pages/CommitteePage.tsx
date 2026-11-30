@@ -86,7 +86,7 @@ export const CommitteePage: React.FC<CommitteePageProps> = ({
               margin: '8px 0 0'
             }}
           >
-            Distinguished professors, research directors, institutional deans, and academic leaders guiding ICSCSD 2026.
+            Distinguished professors, research directors, institutional deans, and academic leaders guiding ICCTIT 2027.
           </p>
 
         </div>
