@@ -91,12 +91,12 @@ export const HomePage: React.FC = () => {
             <small>Research areas</small>
           </div>
           <div>
-            <b>Hybrid Mode</b>
-            <small>On campus &amp; online</small>
+            <b>Conference Theme</b>
+            <small>Technology transfer for consumer satisfaction</small>
           </div>
           <div>
-            <b>IEEE Xplore</b>
-            <small>Indexed proceedings</small>
+            <b>VIT Pune</b>
+            <small>29–31 July 2027</small>
           </div>
         </div>
       </div>
@@ -123,7 +123,7 @@ export const HomePage: React.FC = () => {
             </div>
             <div>
               <span>Mode</span>
-              <b>Hybrid</b>
+              <b>29–31 July 2027</b>
             </div>
             <div>
               <span>IEEE Record</span>
@@ -135,7 +135,7 @@ export const HomePage: React.FC = () => {
             </div>
             {/* <div>
               <span>Camera-ready</span>
-              <b>4–6 pages</b>
+              <b>Five Tracks</b>
             </div> */}
           </div>
         </div>
@@ -179,7 +179,7 @@ export const HomePage: React.FC = () => {
             <div className="hp-st">
               <h4>Camera-ready check</h4>
               <p>
-                Upload ICCTIT2027-ID_&lt;PaperID&gt;.zip with .docx or .tex source files. The paper must be 4–6 pages with under 10% similarity.
+                Camera-ready file formats, page limits, and similarity requirements will be announced in the official author instructions.
               </p>
               <Link to="/camera-ready-submission">Upload zip</Link>
             </div>
@@ -198,7 +198,7 @@ export const HomePage: React.FC = () => {
           <div>
             <h3 className="hp-t">Registration</h3>
             <p className="hp-sub">
-              The registration page calculates your total live: base fee, 9% CGST, 9% SGST, the ₹{data!.coAuthorAddonFeeInr.toLocaleString('en-IN')} co-author add-on and a 2% convenience fee. Pay securely through Razorpay, then download your GST tax invoice or request a visa support letter.
+              The registration page lists the five published ICCTIT 2027 fee categories. Payment instructions and applicable tax details will be confirmed before registration opens.
             </p>
             <div className="hp-cta">
               <Link className="hp-btn hp-btn--p" to="/registration">
@@ -212,7 +212,7 @@ export const HomePage: React.FC = () => {
           <div className="hp-facts">
             <div>
               <span>Taxes</span>
-              <b>9% CGST + 9% SGST</b>
+              <b>Published INR registration fees</b>
             </div>
             <div>
               <span>Co-author add-on</span>
