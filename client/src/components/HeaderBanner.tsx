@@ -1,5 +1,5 @@
 import React from 'react';
-import { VitLogo, BractLogo, IeeeLogo } from './LogoSvg';
+import { VitLogo, BractLogo } from './LogoSvg';
 import { Calendar, Award, ExternalLink } from 'lucide-react';
 
 interface HeaderBannerProps {
@@ -29,12 +29,9 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 font-medium text-emerald-400">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              IEEE Technical Co-Sponsorship (Pune Section)
+              Technology Transfer for Consumer Satisfaction
             </span>
-            <span className="hidden sm:inline text-slate-400">•</span>
-            <span className="hidden sm:inline text-slate-300 font-mono">Record #{ieeeRecordNumber}</span>
-            <span className="hidden md:inline text-slate-400">•</span>
-            <span className="hidden md:inline text-slate-300 font-mono">ISBN: {isbn}</span>
+            
           </div>
           <div className="flex items-center gap-4 text-slate-300">
             <a
@@ -88,11 +85,6 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
               ({shortName})
             </div>
 
-            {/* IEEE Record Badge */}
-            <div className="inline-block bg-slate-100 hover:bg-slate-200/80 transition px-3 py-1 rounded-md border border-slate-300/80 text-xs text-slate-700 font-mono">
-              (IEEE conference Record #{ieeeRecordNumber} &nbsp;|&nbsp; ISBN: {isbn})
-            </div>
-
             {/* Host Institute Hierarchy */}
             <div className="pt-1">
               <h2 className="text-sm sm:text-base font-bold text-slate-800">
@@ -111,18 +103,9 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
               </div>
             </div>
           </div>
-
-          {/* Right Column: IEEE & IEEE Pune Section Sponsor Logos */}
-          <div className="lg:col-span-3 flex flex-col items-center lg:items-end justify-center gap-3">
-            <div className="bg-white p-2.5 rounded-xl border border-slate-200 shadow-xs flex flex-col items-center">
-              <IeeeLogo className="h-10 sm:h-12 w-auto" />
-              <span className="text-[10px] text-slate-500 font-medium mt-1">
-                IEEE Pune Section Co-Sponsorship
-              </span>
-            </div>
-            <div className="flex items-center gap-2 text-[11px] text-slate-500">
-              <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-              <span>Hybrid Mode (Online / Offline)</span>
+          <div className="lg:col-span-3 flex items-center justify-center lg:justify-end">
+            <div className="max-w-[220px] text-center lg:text-right text-sm font-semibold text-[#00629B]">
+              Technology Transfer for Consumer Satisfaction
             </div>
           </div>
 
