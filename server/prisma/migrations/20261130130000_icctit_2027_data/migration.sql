@@ -15,6 +15,8 @@ SET
   "tutorialFormUrl" = '',
   "specialSessionUrl" = '',
   "reviewerFormUrl" = '',
+  "authorGuidelinesUrl" = '',
+  "cmtAcknowledgment" = '',
   "aboutConference" = ARRAY[
     'ICCTIT 2027 — the International Conference on Consumer Technologies and Innovation Transfer — brings together researchers, academicians, engineers, entrepreneurs, and industry professionals to advance consumer technologies and translate engineering innovation into real-world impact.',
     'Theme: Technology Transfer for Consumer Satisfaction: Bridging Engineering Innovation and Real-World Impact.',
