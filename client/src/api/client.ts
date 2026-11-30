@@ -431,3 +431,46 @@ export const lookupAuthorApi = async (query: string) => {
   return data.data;
 };
 
+
+export interface AdminContentResponse {
+  config: import('../types').ConferenceConfig | null;
+  dates: import('../types').ImportantDate[];
+  tracks: import('../types').Track[];
+  committee: import('../types').CommitteeMember[];
+  tiers: import('../types').RegistrationTier[];
+  speakers: import('../types').Speaker[];
+  hotels: import('../types').AccommodationHotel[];
+  attractions: import('../types').Attraction[];
+}
+
+const adminRequest = async (path: string, options: RequestInit = {}) => {
+  const token = getAdminToken();
+  const response = await fetch(`${API_BASE}/admin${path}`, {
+    ...options,
+    headers: {
+      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      Authorization: `Bearer ${token}`,
+      ...options.headers
+    }
+  });
+  const json = await response.json();
+  if (!response.ok || !json.success) throw new Error(json.message || 'Administrator request failed.');
+  return json;
+};
+
+export const fetchAdminContent = async (): Promise<AdminContentResponse> => {
+  const result = await adminRequest('/content');
+  return result.data;
+};
+
+export const saveAdminConfig = (config: Record<string, unknown>) =>
+  adminRequest('/config', { method: 'PUT', body: JSON.stringify(config) });
+
+export const createAdminContent = (resource: string, data: Record<string, unknown>) =>
+  adminRequest(`/content/${resource}`, { method: 'POST', body: JSON.stringify(data) });
+
+export const updateAdminContent = (resource: string, id: number, data: Record<string, unknown>) =>
+  adminRequest(`/content/${resource}/${id}`, { method: 'PUT', body: JSON.stringify(data) });
+
+export const deleteAdminContent = (resource: string, id: number) =>
+  adminRequest(`/content/${resource}/${id}`, { method: 'DELETE' });
