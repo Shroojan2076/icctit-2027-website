@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Calendar, ExternalLink } from 'lucide-react';
+import { Calendar, ExternalLink } from 'lucide-react';
 
 interface TopBarProps {
   ieeeRecordNumber?: string;
@@ -18,11 +18,6 @@ export const TopBar: React.FC<TopBarProps> = ({
     <div className="topbar">
       <div className="container topbar__container">
         <div className="topbar__left">
-          <a href={`mailto:${contactEmail}`} className="topbar__link">
-            <Mail size={13} />
-            <span>{contactEmail}</span>
-          </a>
-          <span style={{ opacity: 0.4 }}>|</span>
           <a
             href="https://www.vit.edu"
             target="_blank"
@@ -38,14 +33,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             <Calendar size={13} />
             <span>{datesText}</span>
           </span>
-          <span style={{ opacity: 0.4 }}>|</span>
-          <span className="topbar__meta">
-            IEEE Record #{ieeeRecordNumber}
-          </span>
-          <span style={{ opacity: 0.4 }}>|</span>
-          <span className="topbar__meta">
-            ISBN: {isbn}
-          </span>
+
         </div>
       </div>
     </div>
