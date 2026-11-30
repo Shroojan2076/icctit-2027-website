@@ -9,7 +9,7 @@ export function generateReceiptPdf({
 }: any) {
   // Returns formatted invoice metadata and static downloadable receipt URL
   return {
-    invoiceNumber: `INV-ICCTIT 2027-${String(registrationId).padStart(4, '0')}`,
+    invoiceNumber: `INV-ICCTIT2027-${String(registrationId).padStart(4, '0')}`,
     issueDate: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
     registrant: fullName,
     email,
