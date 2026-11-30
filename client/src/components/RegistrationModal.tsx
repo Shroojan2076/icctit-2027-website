@@ -167,7 +167,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         key: orderRes.keyId,
         amount: orderRes.amount, // in paise (e.g. 902700 for ₹9,027.00)
         currency: orderRes.currency || 'INR',
-        name: 'ICSCSD 2026 — VIT Pune',
+        name: 'ICCTIT 2027 — VIT Pune',
         description: `Registration: ${pricing.categoryLabel || category}`,
         image: '/favicon.svg',
         order_id: orderRes.razorpayOrderId,
@@ -240,7 +240,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         {/* Modal Header */}
         <div className="modal-header">
           <div>
-            <h3>ICSCSD 2026 Registration Checkout</h3>
+            <h3>ICCTIT 2027 Registration Checkout</h3>
             {/* <span style={{ fontSize: '0.75rem', color: '#93c5fd' }}>
               IEEE Record #67723 · Razorpay Secure Gateway
             </span> */}
