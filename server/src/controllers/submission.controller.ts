@@ -1,7 +1,8 @@
 import { Request, Response } from 'express';
 import { validateCameraReadyZip } from '../services/zipValidatorService';
 import { generateVisaSupportLetter, generateReceiptPdf } from '../services/pdfGeneratorService';
-import { FallbackStore } from '../config/db';
+import { prisma } from '../config/db';
+import { Prisma } from '@prisma/client';
 
 export const submitCameraReady = async (req: Request, res: Response) => {
   try {
@@ -27,24 +28,22 @@ export const submitCameraReady = async (req: Request, res: Response) => {
     //
     const validationResult = await validateCameraReadyZip(req.file.path, req.file.originalname);
 
-    const submissionRecord = {
-      id: FallbackStore.cameraReadySubmissions.length + 1,
-      cmtPaperId,
-      registrationNumber: registrationNumber || 'PENDING',
-      authors: authors || '',
-      sourceFormat: sourceFormat || validationResult.sourceType,
-      similarityIndex: simIndexNum,
-      zipFilename: req.file.originalname,
-      zipPath: `/uploads/submissions/${req.file.filename}`,
-      pdfFilename: validationResult.pdfFilename,
-      pageCount: validationResult.pageCount,
-      validationResult,
-      status: 'VERIFIED',
-      ecfStatus: 'COMPLETED',
-      submittedAt: new Date()
-    };
-
-    FallbackStore.cameraReadySubmissions.unshift(submissionRecord);
+    const submissionRecord = await prisma.cameraReadySubmission.create({
+      data: {
+        cmtPaperId: cmtPaperId.trim(),
+        registrationNumber: registrationNumber || null,
+        authors: authors || null,
+        sourceFormat: sourceFormat || validationResult.sourceType,
+        similarityIndex: simIndexNum,
+        zipFilename: req.file.originalname,
+        zipPath: `/uploads/submissions/${req.file.filename}`,
+        pdfFilename: validationResult.pdfFilename,
+        pageCount: validationResult.pageCount,
+        validationResult: validationResult as unknown as Prisma.InputJsonValue,
+        status: 'STRUCTURE_CHECKED',
+        ecfStatus: 'PENDING_OFFICIAL_REVIEW'
+      }
+    });
 
     return res.status(201).json({
       success: true,
@@ -103,7 +102,7 @@ export const lookupAuthor = async (req: Request, res: Response) => {
     const q = query.toLowerCase().trim();
 
     // Check payment verifications (VIERP/Paytm)
-    const matchedVerifications = FallbackStore.paymentVerifications.filter(
+    const [matchedVerifications, matchedRazorpay, matchedSubmissions] = await Promise.all([\n      prisma.paymentVerification.findMany({\n        where: { OR: [\n          { email: { contains: q, mode: 'insensitive' } },\n          { cmtPaperId: { contains: q, mode: 'insensitive' } },\n          { paytmTransactionId: { contains: q, mode: 'insensitive' } }\n        ] }, orderBy: { createdAt: 'desc' }, take: 50\n      }),\n      prisma.razorpayOrder.findMany({\n        where: { OR: [\n          { email: { contains: q, mode: 'insensitive' } },\n          { cmtPaperId: { contains: q, mode: 'insensitive' } },\n          { registrationId: { contains: q, mode: 'insensitive' } }\n        ] }, orderBy: { createdAt: 'desc' }, take: 50\n      }),\n      prisma.cameraReadySubmission.findMany({\n        where: { OR: [\n          { cmtPaperId: { contains: q, mode: 'insensitive' } },\n          { registrationNumber: { contains: q, mode: 'insensitive' } }\n        ] }, orderBy: { submittedAt: 'desc' }, take: 50\n      })\n    ]);\n\n    /* legacy in-memory lookup removed */\n    const unusedVerifications = FallbackStore.paymentVerifications.filter(
       p =>
         (p.email && p.email.toLowerCase().includes(q)) ||
         (p.cmtPaperId && p.cmtPaperId.toLowerCase().includes(q)) ||
