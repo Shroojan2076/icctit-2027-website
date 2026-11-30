@@ -61,7 +61,7 @@ export const RegistrationPage: React.FC = () => {
       id: 1,
       title: '1. Author Registration Requirements',
       content:
-        'To be included in the ICCTIT 2027 Conference Program and submitted to IEEE Xplore, at least one author of each accepted paper must complete author registration by To be announced. The registered author name, affiliation, and Microsoft CMT Paper ID must match the accepted manuscript record exactly. Each registration covers publication of one accepted paper (4–6 pages). An electronic copyright form (eCF) must be submitted through Microsoft CMT.'
+        'Registration and publication requirements, paper limits, submission platform, and deadlines will be announced in the official author instructions.'
     },
     {
       id: 2,
@@ -79,7 +79,7 @@ export const RegistrationPage: React.FC = () => {
       id: 4,
       title: '4. IEEE No-Show Policy',
       content:
-        'IEEE policy mandates live presentation of all accepted technical papers by an author or co-author. Any accepted paper that is not presented during its scheduled technical session will be officially designated as a "No-Show". No-show papers will be excluded from the conference proceedings and will NOT be submitted to the IEEE Xplore Digital Library. No refund of registration fees will be granted under any circumstance for no-show papers.'
+        'IEEE policy mandates live presentation of all accepted technical papers by an author or co-author. Any accepted paper that is not presented during its scheduled technical session will be officially designated as a "No-Show". No-show papers will be excluded from the conference proceedings and will NOT be submitted to the the designated publication venue Digital Library. No refund of registration fees will be granted under any circumstance for no-show papers.'
     },
     {
       id: 5,
@@ -103,7 +103,7 @@ export const RegistrationPage: React.FC = () => {
       id: 8,
       title: '8. Registration Transfer & Corrections',
       content:
-        'Registrations are non-transferable to other papers or individuals except with written consent from the Conference Secretariat. Correction requests regarding author names, paper titles, or affiliation details on certificates must be submitted before 15 October 2026. No changes will be entertained once IEEE proceedings metadata is locked.'
+        'Registrations are non-transferable to other papers or individuals except with written consent from the Conference Secretariat. Correction deadlines will be announced with the registration instructions. No changes will be entertained once IEEE proceedings metadata is locked.'
     },
     {
       id: 9,
@@ -121,7 +121,7 @@ export const RegistrationPage: React.FC = () => {
       id: 11,
       title: '11. Payment & GST Invoice Conditions',
       content:
-        'All Indian rupee payments are subject to statutory Goods and Services Tax (GST) at 18% (split as 9% CGST + 9% SGST). Delegates requiring institutional GST tax invoices must supply their organization’s 15-digit GSTIN and legal billing address at checkout. Invoices once issued cannot be amended retroactively.'
+        'Tax treatment for the published registration fees will be clarified before payment opens. Delegates requiring institutional GST tax invoices must supply their organization’s 15-digit GSTIN and legal billing address at checkout. Invoices once issued cannot be amended retroactively.'
     },
     {
       id: 12,
@@ -139,7 +139,7 @@ export const RegistrationPage: React.FC = () => {
       id: 14,
       title: '14. Participant Declaration',
       content:
-        'By completing registration through the Razorpay gateway or VIERP portal, the registrant declares that: (1) The manuscript represents original work, (2) All authors approved submission, (3) Plagiarism is strictly <10%, (4) The paper will be presented live, (5) Non-refundable fee terms are accepted, and (6) IEEE Xplore terms and conditions are binding.'
+        'By completing registration through the Razorpay gateway or VIERP portal, the registrant declares that: (1) The manuscript represents original work, (2) All authors approved submission, (3) Plagiarism is strictly <10%, (4) The paper will be presented live, (5) Non-refundable fee terms are accepted, and (6) the designated publication venue terms and conditions are binding.'
     }
   ];
 
@@ -147,7 +147,7 @@ export const RegistrationPage: React.FC = () => {
   const steps = [
     { num: 1, title: 'Choose Category', desc: 'Select appropriate IEEE or Non-Member category based on credentials.' },
     { num: 2, title: 'Enter Paper ID', desc: 'Provide Microsoft CMT Paper ID, paper title, and registrant details.' },
-    { num: 3, title: 'Review Tax & Fees', desc: 'Verify itemized breakdown: Base Fee + 18% GST + Co-Author add-on.' },
+    { num: 3, title: 'Review Tax & Fees', desc: 'Verify itemized breakdown: Base Fee + GST (not specified) + Co-Author add-on.' },
     { num: 4, title: 'Accept Policies', desc: 'Acknowledge the IEEE No-Show Policy and Registration Declaration.' },
     { num: 5, title: 'Execute Payment', desc: 'Pay securely via integrated Razorpay gateway or VIT VIERP portal.' },
     { num: 6, title: 'Download Invoice', desc: 'Save your GST Tax Invoice and official payment confirmation receipt.' },
@@ -161,7 +161,7 @@ export const RegistrationPage: React.FC = () => {
       <section className="section section--dark" style={{ paddingBlock: 'var(--space-10)' }}>
         <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {/* <span className="badge badge--primary" style={{ alignSelf: 'flex-start' }}>
-            IEEE Conference Record #67723 · Registration Portal
+            ICCTIT 2027 Registration Portal
           </span> */}
           <h1 style={{ fontSize: 'var(--text-3xl)', color: '#ffffff' }}>
             Conference Registration & Fee Matrix
@@ -195,7 +195,7 @@ export const RegistrationPage: React.FC = () => {
                 Registration Fee Schedule
               </h2>
               {/* <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-                All Indian author fees include statutory 18% GST (9% CGST + 9% SGST)
+                Published registration fees (INR)
               </span> */}
             </div>
           </div>
@@ -206,7 +206,7 @@ export const RegistrationPage: React.FC = () => {
                 <tr>
                   <th>Member Category</th>
                   <th style={{ textAlign: 'center' }}>Indian Base Fee</th>
-                  <th style={{ textAlign: 'center' }}>18% GST</th>
+                  <th style={{ textAlign: 'center' }}>GST (not specified)</th>
                   <th style={{ textAlign: 'center' }}>Total Indian Fee</th>
                   <th style={{ textAlign: 'center' }}>Foreign Author Fee</th>
                   <th style={{ textAlign: 'center' }}></th>
@@ -215,12 +215,12 @@ export const RegistrationPage: React.FC = () => {
               <tbody>
                 <tr>
                   <td>
-                    <strong>Professional Member (non-IEEE)</strong>
+                    <strong>Non-IEEE Academic Professional</strong>
                   </td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>₹8,000</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", color: 'var(--color-text-muted)' }}>₹1,440</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 800, color: 'var(--color-navy-950)' }}>₹9,440</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 700, color: 'var(--color-emerald-600)' }}>$120</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>₹6,000</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", color: 'var(--color-text-muted)' }}>—</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 800, color: 'var(--color-navy-950)' }}>₹6,000</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 700, color: 'var(--color-emerald-600)' }}>—</td>
                   <td style={{ textAlign: 'center' }}>
                     <button
                       type="button"
@@ -235,13 +235,13 @@ export const RegistrationPage: React.FC = () => {
 
                 <tr style={{ backgroundColor: 'var(--color-ieee-blue-light)' }}>
                   <td>
-                    <strong>Professional Member (IEEE Member)</strong>
+                    <strong>IEEE Academic Professional</strong>
                     <span className="badge badge--primary" style={{ marginLeft: '8px', fontSize: '0.65rem' }}>IEEE Discount</span>
                   </td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>₹7,500</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", color: 'var(--color-text-muted)' }}>₹1,350</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 800, color: 'var(--color-ieee-blue)' }}>₹8,850</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 700, color: 'var(--color-emerald-600)' }}>$110</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>₹5,500</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", color: 'var(--color-text-muted)' }}>—</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 800, color: 'var(--color-ieee-blue)' }}>₹5,500</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 700, color: 'var(--color-emerald-600)' }}>—</td>
                   <td style={{ textAlign: 'center' }}>
                     <button
                       type="button"
@@ -256,12 +256,12 @@ export const RegistrationPage: React.FC = () => {
 
                 <tr>
                   <td>
-                    <strong>Student (non-IEEE)</strong>
+                    <strong>Non-IEEE Student</strong>
                   </td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>₹7,000</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", color: 'var(--color-text-muted)' }}>₹1,260</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 800, color: 'var(--color-navy-950)' }}>₹8,260</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 700, color: 'var(--color-emerald-600)' }}>$100</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>₹6,000</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", color: 'var(--color-text-muted)' }}>—</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 800, color: 'var(--color-navy-950)' }}>₹6,000</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 700, color: 'var(--color-emerald-600)' }}>—</td>
                   <td style={{ textAlign: 'center' }}>
                     <button
                       type="button"
@@ -276,13 +276,13 @@ export const RegistrationPage: React.FC = () => {
 
                 <tr style={{ backgroundColor: 'var(--color-ieee-blue-light)' }}>
                   <td>
-                    <strong>Student (IEEE Member)</strong>
+                    <strong>IEEE Student</strong>
                     <span className="badge badge--primary" style={{ marginLeft: '8px', fontSize: '0.65rem' }}>IEEE Student Discount</span>
                   </td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>₹6,500</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", color: 'var(--color-text-muted)' }}>₹1,170</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 800, color: 'var(--color-ieee-blue)' }}>₹7,670</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 700, color: 'var(--color-emerald-600)' }}>$90</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>₹5,500</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", color: 'var(--color-text-muted)' }}>—</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 800, color: 'var(--color-ieee-blue)' }}>₹5,500</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 700, color: 'var(--color-emerald-600)' }}>—</td>
                   <td style={{ textAlign: 'center' }}>
                     <button
                       type="button"
@@ -297,12 +297,12 @@ export const RegistrationPage: React.FC = () => {
 
                 <tr>
                   <td>
-                    <strong>Attendee (Non-Author)</strong>
+                    <strong>Industry</strong>
                   </td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>₹3,500</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", color: 'var(--color-text-muted)' }}>₹630</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 800, color: 'var(--color-navy-950)' }}>₹4,130</td>
-                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 700, color: 'var(--color-emerald-600)' }}>$80</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif" }}>₹9,000</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", color: 'var(--color-text-muted)' }}>—</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 800, color: 'var(--color-navy-950)' }}>₹9,000</td>
+                  <td style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontWeight: 700, color: 'var(--color-emerald-600)' }}>—</td>
                   <td style={{ textAlign: 'center' }}>
                     <button
                       type="button"
@@ -322,7 +322,7 @@ export const RegistrationPage: React.FC = () => {
           <div className="alert-box alert-box--warning" style={{ marginTop: '16px', marginBottom: 0 }}>
             <AlertCircle size={20} style={{ flexShrink: 0 }} />
             <div>
-              <strong>Accompanying Co-Author Add-On Rule:</strong> ₹2,500 (+ 18% GST where applicable) additional charge for any accompanying co-author attending the conference in person.
+              <strong>Accompanying Co-Author Add-On Rule:</strong> No separate co-author add-on fee has been specified.
             </div>
           </div>
         </div>
@@ -358,7 +358,7 @@ export const RegistrationPage: React.FC = () => {
                 Official VIT Pune VIERP ERP Payment Instructions (Paytm Gateway)
               </h3>
               <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-                Alternative registration pathway retained from legacy ICCTIT 2027 VIT ERP system
+                VIT ERP payment details are subject to confirmation.
               </span>
             </div>
           </div>
@@ -482,7 +482,7 @@ export const RegistrationPage: React.FC = () => {
               Registration Policies & Compliance Suite (14 Sections)
             </h3>
             {/* <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)' }}>
-              Please review all official policies governing author registration, no-shows, IEEE Xplore submission, taxes, and code of conduct.
+              Please review all official policies governing author registration, no-shows, the designated publication venue submission, taxes, and code of conduct.
             </p> */}
           </div>
 
