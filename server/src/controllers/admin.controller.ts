@@ -14,33 +14,19 @@ export const adminLogin = async (req: Request, res: Response) => {
   try {
     const { email, password } = loginSchema.parse(req.body);
 
-    let isValid = false;
-    let userId = 1;
-
-    if (FallbackStore.isDbConnected) {
-      try {
-        const user = await prisma.adminUser.findUnique({ where: { email } });
-        if (user) {
-          const match = await bcrypt.compare(password, user.passwordHash);
-          if (match) {
-            isValid = true;
-            userId = user.id;
-          }
-        }
-      } catch (dbErr) {
-        console.warn('DB login check error:', (dbErr as Error).message);
-      }
+    // Admin authentication must always use a persisted, hashed database credential.
+    // Never authenticate against environment variables or hardcoded fallback credentials.
+    if (!FallbackStore.isDbConnected) {
+      return res.status(503).json({
+        success: false,
+        message: 'Admin authentication is unavailable because the database is not connected.'
+      });
     }
 
-    // Default fallback credentials check
-    if (!isValid) {
-      if (email.toLowerCase() === env.ADMIN_EMAIL.toLowerCase() && password === env.ADMIN_PASSWORD) {
-        isValid = true;
-        userId = 1;
-      }
-    }
+    const user = await prisma.adminUser.findUnique({ where: { email } });
+    const isValid = Boolean(user && await bcrypt.compare(password, user.passwordHash));
 
-    if (!isValid) {
+    if (!isValid || !user) {
       return res.status(401).json({
         success: false,
         message: 'Invalid email or password.'
@@ -62,7 +48,7 @@ export const adminLogin = async (req: Request, res: Response) => {
       message: 'Admin login successful',
       token,
       user: {
-        id: userId,
+        id: user.id,
         email,
         role: 'ADMIN'
       }
