@@ -4,17 +4,14 @@ import { CO_AUTHOR_ADDON_FEE_INR } from '../config/seedData';
 
 export const getBootstrap = async (req: Request, res: Response) => {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+
   try {
     const [config, dates, tracks, committee, registrationTiers, hotels, attractions, speakers] = await withDbRetry(() =>
       Promise.all([
         prisma.conferenceConfig.findFirst({ where: { id: 1 } }),
         prisma.importantDate.findMany({ where: { isActive: true }, orderBy: { displayOrder: 'asc' } }),
         prisma.track.findMany({
-          include: {
-            topics: {
-              orderBy: { displayOrder: 'asc' }
-            }
-          },
+          include: { topics: { orderBy: { displayOrder: 'asc' } } },
           orderBy: { trackNumber: 'asc' }
         }),
         prisma.committeeMember.findMany({ orderBy: { displayOrder: 'asc' } }),
@@ -25,47 +22,33 @@ export const getBootstrap = async (req: Request, res: Response) => {
       ])
     );
 
-    FallbackStore.isDbConnected = true;
+    if (!config) {
+      return res.status(503).json({
+        success: false,
+        message: 'Conference content has not been initialized. Please run the database seed.'
+      });
+    }
 
+    FallbackStore.isDbConnected = true;
+    // Empty tables are valid admin-managed content; do not repopulate them with fallback records.
     return res.json({
       success: true,
       data: {
-        config: config || FallbackStore.config,
-        dates: dates.length > 0 ? dates : FallbackStore.importantDates,
-        tracks,
-        committee: committee.length > 0 ? committee : FallbackStore.committeeMembers,
-        registrationTiers: registrationTiers.length > 0 ? registrationTiers : FallbackStore.registrationTiers,
-        hotels: hotels.length > 0 ? hotels : FallbackStore.hotels,
-        attractions: attractions.length > 0 ? attractions : FallbackStore.attractions,
-        speakers: speakers.length > 0 ? speakers : FallbackStore.speakers,
+        config, dates, tracks, committee, registrationTiers, hotels, attractions, speakers,
         coAuthorAddonFeeInr: CO_AUTHOR_ADDON_FEE_INR,
         coAuthorAddonFeeUsd: 40,
         isDbConnected: true
       }
     });
   } catch (error) {
-    console.warn('Bootstrap fallback triggered:', (error as Error).message);
+    FallbackStore.isDbConnected = false;
+    console.error('Bootstrap database query failed:', error);
+    return res.status(503).json({
+      success: false,
+      message: 'Conference content is temporarily unavailable because the database could not be reached.'
+    });
   }
-
-  // Standalone / Fallback response with 100% complete seed data
-  return res.json({
-    success: true,
-    data: {
-      config: FallbackStore.config,
-      dates: FallbackStore.importantDates,
-      tracks: FallbackStore.tracks,
-      committee: FallbackStore.committeeMembers,
-      registrationTiers: FallbackStore.registrationTiers,
-      hotels: FallbackStore.hotels,
-      attractions: FallbackStore.attractions,
-      speakers: FallbackStore.speakers,
-      coAuthorAddonFeeInr: CO_AUTHOR_ADDON_FEE_INR,
-      coAuthorAddonFeeUsd: 40,
-      isDbConnected: false
-    }
-  });
 };
-
 export const submitContactInquiry = async (req: Request, res: Response) => {
   try {
     const { name, email, subject, message } = req.body;
