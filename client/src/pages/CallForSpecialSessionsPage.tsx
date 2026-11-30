@@ -14,7 +14,7 @@ export const CallForSpecialSessionsPage: React.FC = () => {
       badge: 'Promotion'
     },
     {
-      rule: 'Once a Special Session proposal is approved, session chairs will invite papers for the session and handle the review process along with ICSCSD Team.',
+      rule: 'Once a Special Session proposal is approved, session chairs will invite papers for the session and handle the review process along with ICCTIT 2027 Team.',
       badge: 'Review Process'
     },
     {
@@ -42,11 +42,11 @@ export const CallForSpecialSessionsPage: React.FC = () => {
       badge: 'Dedicated Track'
     },
     {
-      rule: 'The final decision for acceptance will be taken by the ICSCSD Technical Program Committee based on recommendations provided by Special Session organizers.',
+      rule: 'The final decision for acceptance will be taken by the ICCTIT 2027 Technical Program Committee based on recommendations provided by Special Session organizers.',
       badge: 'TPC Oversight'
     },
     {
-      rule: 'The papers are required to meet the same standards as ICSCSD papers.',
+      rule: 'The papers are required to meet the same standards as ICCTIT 2027 papers.',
       badge: 'IEEE Quality Standard'
     },
     {
@@ -79,7 +79,7 @@ export const CallForSpecialSessionsPage: React.FC = () => {
               <span>Submit Special Session Proposal</span>
             </button>
             <a
-              href="mailto:viticscsd@gmail.com?subject=ICSCSD%202026%20Special%20Session%20Proposal"
+              href="mailto:viticscsd@gmail.com?subject=ICCTIT 2027%202026%20Special%20Session%20Proposal"
               className="btn btn--outline"
             >
               <Mail size={15} />
