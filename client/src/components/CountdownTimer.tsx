@@ -7,8 +7,8 @@ interface CountdownTimerProps {
 }
 
 export const CountdownTimer: React.FC<CountdownTimerProps> = ({
-  targetDate = '2026-08-30T23:59:59Z',
-  deadlineLabel = 'Submission (Hard) Deadline: 30th August 2026'
+  targetDate = '2027-07-29T09:00:00+05:30',
+  deadlineLabel = 'ICCTIT 2027 Conference Begins: 29 July 2027'
 }) => {
   const [timeLeft, setTimeLeft] = useState<{
     days: number;
