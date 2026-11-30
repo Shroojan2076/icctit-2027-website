@@ -9,7 +9,7 @@ export function generateReceiptPdf({
 }: any) {
   // Returns formatted invoice metadata and static downloadable receipt URL
   return {
-    invoiceNumber: `INV-ICSCSD-2026-${String(registrationId).padStart(4, '0')}`,
+    invoiceNumber: `INV-ICCTIT 2027-${String(registrationId).padStart(4, '0')}`,
     issueDate: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
     registrant: fullName,
     email,
@@ -31,7 +31,7 @@ export function generateVisaSupportLetter({
   paperId
 }: any) {
   return {
-    letterRef: `VISA-ICSCSD2026-${Date.now()}`,
+    letterRef: `VISA-ICCTIT2027-${Date.now()}`,
     issueDate: new Date().toLocaleDateString('en-GB'),
     delegateName: fullName,
     passportNumber,
@@ -39,7 +39,7 @@ export function generateVisaSupportLetter({
     country,
     paperTitle,
     paperId,
-    conferenceDates: "November 25–27, 2026",
+    conferenceDates: "29–31 July 2027",
     venue: "Vishwakarma Institute of Technology (VIT), Bibwewadi, Pune, India",
     organizerSignatory: "Dr. Rajesh Jalnekar (General Chair, Director VIT Pune)",
     status: "ISSUED"
