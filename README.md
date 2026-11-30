@@ -17,15 +17,15 @@ This repository contains the complete, production-grade full-stack web applicati
    - Multi-logo Institutional Branding Banner (`.brand-header`) with BRACT, VIT Pune, NAAC A++, and IEEE Pune Section logos.
    - Sticky Dropdown Navigation (`.navbar`) with mobile slide-over drawer and backdrop blur.
    - Live 4-box dynamic Hero Countdown widget ticking to `2027-07-29T09:00:00+05:30`.
-   - 4-metric highlight strip (Flagship 2026, dynamically managed research tracks, Hybrid Mode, publication arrangements to be announced).
+   - Conference overview, theme, dates, and five research tracks.
    - Data-driven research track cards populated from the database, with an initial fallback catalogue for standalone mode.
 3. **Full IEEE ICBDS & ICCTIT 2027 Feature Integration**:
-   - **Live In-App Registration & Tax Calculator**: Real-time breakdown of Base Fee + 9% CGST + 9% SGST + ₹2,500 Co-Author add-on + 2% Convenience Fee with Razorpay order creation and HMAC verification.
+   - **Live In-App Registration & Tax Calculator**: Registration fee categories: ₹5,500 / ₹6,000 / ₹6,500 / ₹7,000 / ₹9,000 with Razorpay order creation and HMAC verification.
    - **Full 14-Section IEEE Registration Policy Suite**: No-Show Policy, Substitute Presenter rules, Membership/Student reclassification, Visa Support Letters, and Participant Declarations.
-   - **Automated Camera-Ready .zip Pre-Flight Validator (`/camera-ready-submission`)**: Inspects `ICCTIT2027-ID_<PaperID>.zip` using `adm-zip` and `pdf-lib` to verify editable source files (.docx / .tex) and strictly enforce the **4–6 page limit**.
+   - **Automated Camera-Ready .zip Pre-Flight Validator (`/camera-ready-submission`)**: Validates camera-ready ZIP package structure; detailed naming and manuscript requirements are pending official instructions.
    - **Accommodation & Travel Guide (`/accommodation`)**: Hotel cards and Pune attraction cards with road distance badges from the VIT Pune Bibwewadi campus and CC photo attributions.
    - **In-App Proposal Portals**: Interactive submission modals for Pre-Conference Tutorials and Special Sessions with automated PDF uploads.
-   - **Author & Admin Consoles**: Lookup registration, download GST tax invoices, request visa support letters, and review committee proposals.
+   - **Author & Admin Consoles**: Lookup registration, download payment receipts, request visa support letters, and review committee proposals.
 
 ---
 
@@ -91,8 +91,8 @@ This repository contains the complete, production-grade full-stack web applicati
 ### 1. Clone & Install Dependencies
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/icscsd-2026.git
-cd icscsd-2026
+git clone https://github.com/Shroojan2076/icscsd-conference-2026-website.git
+cd icscsd-conference-2026-website
 
 # Install root dependencies
 npm install
@@ -155,8 +155,8 @@ Initial fallback tracks:
 
 ## 7. Submission & Review System
 
-- **Microsoft CMT Submission**: [To be announced](https://cmt3.research.microsoft.com/ICCTIT2027)
-- **Camera-Ready Validation**: Automated package validator checking 4–6 page limit, IEEE Word/LaTeX sources, and <10% similarity index.
+- **Microsoft CMT Submission**: To be announced
+- **Camera-Ready Validation**: Automated package validator checking package structure; page, formatting, and similarity rules are to be announced.
 
 ---
 
