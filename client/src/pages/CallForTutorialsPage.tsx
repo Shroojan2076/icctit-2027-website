@@ -32,7 +32,7 @@ export const CallForTutorialsPage: React.FC = () => {
             Call For Tutorials (Pre-Conference)
           </h1>
           <p style={{ color: 'var(--color-border-subtle)', maxWidth: '800px', fontSize: 'var(--text-base)' }}>
-            ICSCSD 2026 invites proposals for high-quality, hands-on, and conceptual tutorials addressing fundamental and emerging topics in Smart Computing and Sustainable Development.
+            ICCTIT 2027 invites proposals for high-quality, hands-on, and conceptual tutorials addressing fundamental and emerging topics in Smart Computing and Sustainable Development.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }}>
@@ -44,11 +44,11 @@ export const CallForTutorialsPage: React.FC = () => {
               <span>Submit Tutorial Proposal via Portal</span>
             </button>
             <a
-              href="mailto:viticscsd@gmail.com?subject=ICSCSD%202026%20Tutorial%20Submission"
+              href="mailto:?subject=ICCTIT 2027%202026%20Tutorial%20Submission"
               className="btn btn--outline"
             >
               <Mail size={15} />
-              <span>Email: viticscsd@gmail.com</span>
+              <span>Email: </span>
             </a>
           </div>
         </div>
@@ -81,7 +81,7 @@ export const CallForTutorialsPage: React.FC = () => {
               <Calendar size={14} style={{ color: 'var(--color-text-muted)' }} />
             </div>
             <div className="timeline-card__label">Tutorial Day at VIT Pune</div>
-            <div className="timeline-card__date">25 Nov 2026</div>
+            <div className="timeline-card__date">29 Jul 2027</div>
           </div>
         </div>
 
@@ -94,7 +94,7 @@ export const CallForTutorialsPage: React.FC = () => {
             </h2>
           </div>
           <p className="policy-card__body" style={{ marginBottom: '16px' }}>
-            ICSCSD 2026 invites proposals from research institutes, industries, and premier academic institutes. Proposals should cover the following points:
+            ICCTIT 2027 invites proposals from research institutes, industries, and premier academic institutes. Proposals should cover the following points:
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '12px' }}>
@@ -125,7 +125,7 @@ export const CallForTutorialsPage: React.FC = () => {
               <h3 className="policy-card__title">Formatting & Submission</h3>
             </div>
             <p className="policy-card__body">
-              The proposal should not exceed <strong>4–5 pages</strong> in 1.5 line spacing, Times New Roman 12pt font. Submit as a single PDF via our integrated in-app proposal form or email to <strong>viticscsd@gmail.com</strong> with subject "ICSCSD 2026 Tutorial Submission".
+              The proposal should not exceed <strong>4–5 pages</strong> in 1.5 line spacing, Times New Roman 12pt font. Submit as a single PDF via our integrated in-app proposal form or email to <strong></strong> with subject "ICCTIT 2027 Tutorial Submission".
             </p>
           </div>
         </div>
