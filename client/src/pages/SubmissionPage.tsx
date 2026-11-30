@@ -97,7 +97,7 @@ export const SubmissionPage: React.FC = () => {
             <div className="submission-hero-decoration submission-decoration-one" />
             <div className="submission-hero-decoration submission-decoration-two" />
             <div className="submission-hero-mark">
-              <span>ICSCSD</span>
+              <span>ICCTIT 2027</span>
               <strong>2026</strong>
               <small>RESEARCH · INNOVATION · SUSTAINABILITY</small>
             </div>
