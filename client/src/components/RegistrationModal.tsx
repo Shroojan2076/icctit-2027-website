@@ -44,7 +44,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [cmtPaperId, setCmtPaperId] = useState('');
   const [paperTitle, setPaperTitle] = useState('');
   const [ieeeNumber, setIeeeNumber] = useState('');
-  const [acceptPolicies, setAcceptPolicies] = useState(false);
 
   // Pricing state
   const [pricing, setPricing] = useState<{
@@ -127,11 +126,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
     if (category.includes('IEEE') && !ieeeNumber.trim()) {
       setErrorMsg('IEEE Membership Number is required for IEEE discount tier.');
-      return;
-    }
-
-    if (!acceptPolicies) {
-      setErrorMsg('Please read and agree to the IEEE No-Show Policy and Registration Terms.');
       return;
     }
 
