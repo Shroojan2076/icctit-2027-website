@@ -8,9 +8,21 @@ import { errorHandler } from './middlewares/error.middleware';
 
 const app = express();
 
-// Middlewares
+// Allow the configured Vercel origin(s). Multiple origins can be comma-separated
+// to support both a production deployment and temporary preview deployments.
+const allowedOrigins = env.CORS_ORIGIN
+  .split(',')
+  .map((origin) => origin.trim().replace(/\\/$/, ''))
+  .filter(Boolean);
+
 app.use(cors({
-  origin: '*', // Allow all during dev/demo, can restrict to env.CORS_ORIGIN
+  origin: (origin, callback) => {
+    // Requests without an Origin header (health checks, server-to-server) are allowed.
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`Origin ${origin} is not allowed by CORS.`));
+  },
   credentials: true
 }));
 
