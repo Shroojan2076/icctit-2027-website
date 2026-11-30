@@ -13,8 +13,8 @@ interface InstitutionalHeaderProps {
 export const InstitutionalHeader: React.FC<InstitutionalHeaderProps> = ({
   conferenceName = "International Conference on Consumer Technologies and Innovation Transfer",
   shortName = 'ICCTIT 2027',
-  ieeeRecordNumber = '67723',
-  isbn = '979-8-3315-8953-0',
+  ieeeRecordNumber = '',
+  isbn = '',
   instituteSubtitle = "Hosted by BRACT's Vishwakarma Institute of Technology, Pune (Autonomous Institute Affiliated to Savitribai Phule Pune University · NAAC 'A++' Accredited)"
 }) => {
   return (
