@@ -21,7 +21,7 @@ export const HomePage: React.FC = () => {
   const tracks = data!.tracks;
   const targetMs = config.startDate
     ? new Date(config.startDate).getTime()
-    : new Date('2026-11-25T09:00:00+05:30').getTime();
+    : new Date('2027-07-29T09:00:00+05:30').getTime();
 
   const [timeLeft, setTimeLeft] = useState(() => computeTimeLeft(targetMs));
 
@@ -43,12 +43,12 @@ export const HomePage: React.FC = () => {
           <div className="hp-meta">
             <span>📅 {config.conferenceDatesText}</span>
             <span>📍 VIT Pune, Bibwewadi Campus</span>
-            <span>🌐 Hybrid (In-Person &amp; Online)</span>
+            <span>Vishwakarma Institute of Technology, Pune</span>
           </div>
           <div className="hp-cta">
             <a
               className="hp-btn hp-btn--p"
-              href={config.cmtSubmissionUrl}
+              href={config.cmtSubmissionUrl || "/call-for-papers"}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -84,7 +84,7 @@ export const HomePage: React.FC = () => {
         <div className="hp-wrap">
           <div>
             <b>Flagship 2027</b>
-            <small>Annual IEEE-sponsored event</small>
+            <small>Consumer technology and innovation transfer</small>
           </div>
           <div>
             <b>{tracks.length} Tracks</b>
