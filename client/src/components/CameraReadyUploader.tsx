@@ -68,9 +68,9 @@ export const CameraReadyUploader: React.FC = () => {
       return;
     }
 
-    const expectedZipName = `ICCTIT2027-ID_${cmtPaperId.trim()}.zip`;
+    const expectedZipName = `a ZIP filename containing Paper ID ${cmtPaperId.trim()}`;
     if (!file.name.toLowerCase().includes(cmtPaperId.trim().toLowerCase())) {
-      setErrorMsg(`Filename warning: Your zip file is "${file.name}". The required IEEE packaging format is "${expectedZipName}". Please rename your zip archive to match this pattern.`);
+      setErrorMsg(`Filename warning: Your zip file is "${file.name}". Please include the paper ID in the ZIP filename. The expected format is "${expectedZipName}". Please rename your zip archive to match this pattern.`);
       return;
     }
 
@@ -240,7 +240,7 @@ export const CameraReadyUploader: React.FC = () => {
               {file ? file.name : 'Click to browse or drop your .zip archive here'}
             </div>
             <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
-              {file ? `${(file.size / (1024 * 1024)).toFixed(2)} MB · Ready to Validate` : 'Package naming requirement: ICCTIT2027-ID_<PaperID>.zip (Max 50MB)'}
+              {file ? `${(file.size / (1024 * 1024)).toFixed(2)} MB · Ready to Validate` : 'ZIP archive must include the CMT Paper ID in its filename (Max 50MB)'}
             </div>
           </div>
 
