@@ -39,6 +39,21 @@ const createOrderSchema = z.object({
   paperTitle: z.string().trim().max(300).optional().default(''),
   ieeeMembershipNumber: z.string().trim().max(80).optional().default(''),
   coAuthorCount: z.coerce.number().int().min(0).max(5).default(0)
+}).superRefine((input, ctx) => {
+  if (input.category !== 'ATTENDEE' && !input.cmtPaperId.trim()) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['cmtPaperId'],
+      message: 'Microsoft CMT Paper ID is required for author registration.'
+    });
+  }
+  if (input.category.includes('IEEE') && !input.ieeeMembershipNumber.trim()) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ['ieeeMembershipNumber'],
+      message: 'IEEE membership number is required for IEEE member registration.'
+    });
+  }
 });
 
 const razorpayVerificationSchema = z.object({
