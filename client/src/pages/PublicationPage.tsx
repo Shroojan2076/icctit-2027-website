@@ -29,7 +29,7 @@ export const PublicationPage: React.FC = () => {
 
   <div className="policy-card__body">
     <p>
-      All accepted, registered, and presented papers at <strong>ICSCSD 2026</strong>
+      All accepted, registered, and presented papers at <strong>ICCTIT 2027</strong>
       will be submitted for consideration for inclusion in the
       <strong> IEEE Xplore Digital Library</strong> (IEEE Conference Record
       <strong> #67723</strong>, ISBN: <strong>979-8-3315-8953-0</strong>),
