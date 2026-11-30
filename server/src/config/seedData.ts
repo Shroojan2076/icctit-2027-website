@@ -74,7 +74,7 @@ export const initialConferenceConfig: SeedConfig = {
   endDate: "2027-07-31T18:00:00.000Z",
   cmtSubmissionUrl: "",
   cmtGuidelinesUrl: "",
-  authorGuidelinesUrl: "https://www.ieee.org/conferences/publishing/templates.html",
+  authorGuidelinesUrl: "",
   contactEmail: "",
   tutorialFormUrl: "",
   specialSessionUrl: "",
@@ -93,7 +93,7 @@ export const initialConferenceConfig: SeedConfig = {
     "With a strong focus on socio-economic upliftment, the Vishwakarma Group has played a pivotal role in empowering individuals and communities by providing quality education and skill development opportunities. The group operates with a philosophy of entrepreneurial independence, allowing its institutions to thrive while leveraging synergies for collective growth.",
     "As VIT Pune continues to embrace new technologies and pedagogical advancements, it remains committed to producing competent, ethical, and industry-ready engineers who contribute to national and global progress. The institute stands as a beacon of excellence, shaping the future of engineering education and innovation."
   ],
-  cmtAcknowledgment: "The Microsoft CMT service was used for managing the peer-reviewing process for this conference. This service was provided for free by Microsoft and they bore all expenses, including costs for Azure cloud services as well as for software development and support."
+  cmtAcknowledgment: ""
 };
 
 export const initialImportantDates: SeedImportantDate[] = [
@@ -835,7 +835,7 @@ export const initialSpeakers = [
     bio: "World-renowned scholar in cloud computing, edge intelligence, and sustainable green distributed computing systems.",
     photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
     isKeynote: true,
-    topic: "Smart Computing & Cloud-Edge Continuum for Sustainable Earth"
+    topic: "Consumer Technologies and Innovation Transfer"
   },
   {
     id: 2,
