@@ -5,16 +5,16 @@ export interface PricingParams {
   paymentChannel?: 'RAZORPAY' | 'VIERP_PAYTM';
 }
 
-export const ICSCSD_FEE_MATRIX: Record<string, { INR: number; USD: number; label: string }> = {
-  PROFESSIONAL_NON_IEEE: { INR: 8000, USD: 120, label: "Professional Member (non-IEEE)" },
-  PROFESSIONAL_IEEE: { INR: 7500, USD: 110, label: "Professional Member (IEEE Member)" },
-  STUDENT_NON_IEEE: { INR: 7000, USD: 100, label: "Student (non-IEEE)" },
-  STUDENT_IEEE: { INR: 6500, USD: 90, label: "Student (IEEE)" },
-  ATTENDEE: { INR: 3500, USD: 80, label: "Attendee (Non-Author)" }
+export const ICCTIT_FEE_MATRIX: Record<string, { INR: number; USD: number; label: string }> = {
+  STUDENT_IEEE: { INR: 5500, USD: 0, label: "IEEE Student" },
+  STUDENT_NON_IEEE: { INR: 6000, USD: 0, label: "Non-IEEE Student" },
+  PROFESSIONAL_IEEE: { INR: 6500, USD: 0, label: "IEEE Academic Professional" },
+  PROFESSIONAL_NON_IEEE: { INR: 7000, USD: 0, label: "Non-IEEE Academic Professional" },
+  INDUSTRY: { INR: 9000, USD: 0, label: "Industry" }
 };
 
-export const CO_AUTHOR_FEE_INR = 2500;
-export const CO_AUTHOR_FEE_USD = 40;
+export const CO_AUTHOR_FEE_INR = 0;
+export const CO_AUTHOR_FEE_USD = 0;
 
 export function calculateRegistrationPricing({
   category,
@@ -22,44 +22,33 @@ export function calculateRegistrationPricing({
   coAuthorCount = 0,
   paymentChannel = 'RAZORPAY'
 }: PricingParams) {
-  // Normalize category key if passed as plain label
-  let key = category;
-  if (!ICSCSD_FEE_MATRIX[key]) {
-    for (const [k, v] of Object.entries(ICSCSD_FEE_MATRIX)) {
-      if (v.label.toLowerCase() === category.toLowerCase()) {
-        key = k;
-        break;
-      }
-    }
+  const normalized = category.trim().toLowerCase();
+  const aliases: Record<string, string> = {
+    "student (ieee)": "STUDENT_IEEE",
+    "ieee student": "STUDENT_IEEE",
+    "student (non-ieee)": "STUDENT_NON_IEEE",
+    "non-ieee student": "STUDENT_NON_IEEE",
+    "professional member (ieee member)": "PROFESSIONAL_IEEE",
+    "ieee academic professional": "PROFESSIONAL_IEEE",
+    "professional member (non-ieee)": "PROFESSIONAL_NON_IEEE",
+    "non-ieee academic professional": "PROFESSIONAL_NON_IEEE",
+    "industry": "INDUSTRY",
+    "attendee": "INDUSTRY"
+  };
+  const key = ICCTIT_FEE_MATRIX[category] ? category : aliases[normalized];
+  if (!key) throw new Error('Please select a valid ICCTIT 2027 registration category.');
+  const tier = ICCTIT_FEE_MATRIX[key];
+  if (delegateType === 'INTERNATIONAL_USD') {
+    throw new Error('International registration pricing has not been provided for ICCTIT 2027.');
   }
-
-  const tier = ICSCSD_FEE_MATRIX[key] || ICSCSD_FEE_MATRIX.PROFESSIONAL_NON_IEEE;
-  const currency = delegateType === 'INDIAN_INR' ? 'INR' : 'USD';
-  const baseAmount = tier[currency];
-  const coAuthorAmount = currency === 'INR' ? coAuthorCount * CO_AUTHOR_FEE_INR : coAuthorCount * CO_AUTHOR_FEE_USD;
-  const subtotal = baseAmount + coAuthorAmount;
-
-  // 18% GST split as 9% CGST + 9% SGST for INR delegates
-  const cgstAmount = currency === 'INR' ? +(subtotal * 0.09).toFixed(2) : 0;
-  const sgstAmount = currency === 'INR' ? +(subtotal * 0.09).toFixed(2) : 0;
-  const totalWithGst = +(subtotal + cgstAmount + sgstAmount).toFixed(2);
-
-  // 2% Razorpay convenience fee when paying via integrated Razorpay checkout
+  const currency = 'INR';
+  const baseAmount = tier.INR;
+  const coAuthorAmount = 0;
+  const subtotal = baseAmount;
+  const cgstAmount = 0;
+  const sgstAmount = 0;
+  const totalWithGst = subtotal;
   const convenienceFee = paymentChannel === 'RAZORPAY' ? +(totalWithGst * 0.02).toFixed(2) : 0;
   const totalPayable = +(totalWithGst + convenienceFee).toFixed(2);
-
-  return {
-    categoryKey: key,
-    categoryLabel: tier.label,
-    currency,
-    baseAmount,
-    coAuthorCount,
-    coAuthorAmount,
-    subtotal,
-    cgstAmount,
-    sgstAmount,
-    totalWithGst,
-    convenienceFee,
-    totalPayable
-  };
+  return { categoryKey: key, categoryLabel: tier.label, currency, baseAmount, coAuthorCount: 0, coAuthorAmount, subtotal, cgstAmount, sgstAmount, totalWithGst, convenienceFee, totalPayable };
 }
