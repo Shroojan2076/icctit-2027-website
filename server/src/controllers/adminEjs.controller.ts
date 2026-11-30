@@ -427,7 +427,7 @@ export const createTierItem = async (req: Request, res: Response) => {
   try {
     const b = req.body;
     const base = Number(b.indianBaseFeeInr) || 0;
-    const gst = Number(b.gstPercent) || 18;
+    const gst = b.gstPercent !== undefined && b.gstPercent !== '' ? Number(b.gstPercent) : 0;
     const total = Number(b.indianTotalFeeInr) || Math.round(base * (1 + gst / 100));
     await prisma.registrationTier.create({
       data: {
@@ -452,7 +452,7 @@ export const updateTierItem = async (req: Request, res: Response) => {
   try {
     const b = req.body;
     const base = Number(b.indianBaseFeeInr) || 0;
-    const gst = Number(b.gstPercent) || 18;
+    const gst = b.gstPercent !== undefined && b.gstPercent !== '' ? Number(b.gstPercent) : 0;
     const total = Number(b.indianTotalFeeInr) || Math.round(base * (1 + gst / 100));
     await prisma.registrationTier.update({
       where: { id: Number(req.params.id) },
