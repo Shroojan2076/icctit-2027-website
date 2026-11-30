@@ -478,7 +478,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               {/* Live Dynamic Tax Breakdown Box */}
               <div className="tax-breakdown-box">
                 <div style={{ fontWeight: 700, fontSize: 'var(--text-sm)', color: 'var(--color-navy-950)', marginBottom: '8px' }}>
-                  Itemized Fee & Tax Breakdown (GST & Gateway Compliance)
+                  Registration Fee Breakdown
                 </div>
                 <table className="tax-table" style={{ width: '100%', fontSize: '0.84rem' }}>
                   <tbody>
@@ -490,7 +490,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     </tr>
                     {pricing.coAuthorCount > 0 && (
                       <tr>
-                        <td>Co-Author Add-On ({pricing.coAuthorCount} × {pricing.currency === 'INR' ? '₹2,500' : '$40'}):</td>
+                        <td>Co-Author Add-On (not specified):</td>
                         <td style={{ textAlign: 'right', fontFamily: 'var(--font-mono)' }}>
                           {pricing.currency === 'INR' ? '₹' : '$'}{pricing.coAuthorAmount.toLocaleString('en-IN')}
                         </td>
@@ -505,13 +505,13 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                           </td>
                         </tr>
                         <tr>
-                          <td>CGST (9%):</td>
+                          <td>Tax (not specified):</td>
                           <td style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--color-text-secondary)' }}>
                             ₹{pricing.cgstAmount.toLocaleString('en-IN')}
                           </td>
                         </tr>
                         <tr>
-                          <td>SGST (9%):</td>
+                          
                           <td style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', color: 'var(--color-text-secondary)' }}>
                             ₹{pricing.sgstAmount.toLocaleString('en-IN')}
                           </td>
