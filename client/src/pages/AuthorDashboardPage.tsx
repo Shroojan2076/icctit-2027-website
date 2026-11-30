@@ -209,10 +209,10 @@ export const AuthorDashboardPage: React.FC = () => {
                         <div key={idx} style={{ backgroundColor: 'var(--color-bg-secondary)', padding: '16px', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border-subtle)', fontFamily: 'var(--font-mono)', fontSize: '0.82rem', lineHeight: '1.8' }}>
                           <div>Paper ID: <strong>{s.cmtPaperId}</strong></div>
                           <div>Archive File: <strong>{s.zipFilename}</strong></div>
-                          <div>Verified Page Count: <strong style={{ color: 'var(--color-emerald-600)' }}>{s.pageCount} Pages</strong></div>
+                          <div>PDF Page Count: <strong>{s.pageCount} Pages</strong></div>
                           <div>Source Format: <strong>{s.sourceFormat}</strong></div>
-                          <div>Similarity Index: <strong>{s.similarityIndex}% (&lt;10% compliant)</strong></div>
-                          <div>Status: <span style={{ color: 'var(--color-emerald-600)', fontWeight: 700 }}>VERIFIED FOR IEEE XPLORE</span></div>
+                          <div>Similarity Check: <strong>Not evaluated by structural validation</strong></div>
+                          <div>Status: <span style={{ color: 'var(--color-accent-gold)', fontWeight: 700 }}>{s.status === 'STRUCTURE_CHECKED' ? 'STRUCTURE CHECKED — PENDING OFFICIAL REVIEW' : s.status}</span></div>
                         </div>
                       ))}
                     </div>
