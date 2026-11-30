@@ -192,7 +192,7 @@ Portal: https://learner.vierp.in`;
               {matchedTier?.memberCategory}
             </div>
             <div className="text-xs text-slate-400 mb-4">
-              {currency === 'INR' ? 'Indian Author Tier (with 18% GST included)' : 'Foreign Author International Tier'}
+              Published ICCTIT 2027 registration fee (INR)
             </div>
 
             {/* Price Line Items */}
@@ -206,16 +206,16 @@ Portal: https://learner.vierp.in`;
 
               {currency === 'INR' && (
                 <div className="flex justify-between text-slate-300">
-                  <span>Goods & Services Tax (18% GST):</span>
-                  <span className="font-mono font-semibold">₹{gstAmount.toLocaleString('en-IN')}</span>
+                  <span>Tax treatment:</span>
+                  <span className="font-mono font-semibold">To be announced</span>
                 </div>
               )}
 
               {coAuthorCount > 0 && (
                 <div className="flex justify-between text-emerald-300">
-                  <span>Co-Author Add-on ({coAuthorCount} × {currency === 'INR' ? '₹2,500' : '$30'}):</span>
+                  <span>Additional co-author fee:</span>
                   <span className="font-mono font-semibold">
-                    {currency === 'INR' ? `+₹${coAuthorFeeTotal.toLocaleString('en-IN')}` : `+$${coAuthorFeeTotal}`}
+                    Not specified
                   </span>
                 </div>
               )}
@@ -229,7 +229,7 @@ Portal: https://learner.vierp.in`;
               </div>
               <div className="text-right">
                 <span className="text-2xl sm:text-3xl font-extrabold text-white font-mono tracking-tight">
-                  {currency === 'INR' ? `₹${grandTotal.toLocaleString('en-IN')}` : `$${grandTotal}`}
+                  ₹{grandTotal.toLocaleString('en-IN')}
                 </span>
               </div>
             </div>
