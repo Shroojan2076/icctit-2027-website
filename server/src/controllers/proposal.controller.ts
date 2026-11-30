@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { z } from 'zod';
+import fs from 'fs';
 import { prisma } from '../config/db';
 
 const proposalSchema = z.object({
@@ -25,6 +26,19 @@ export const submitProposal = async (req: Request, res: Response) => {
         success: false,
         message: 'A PDF proposal document is required (max 10MB).'
       });
+    }
+
+    const pdfSignature = Buffer.alloc(5);
+    const fd = fs.openSync(req.file.path, 'r');
+    let bytesRead = 0;
+    try {
+      bytesRead = fs.readSync(fd, pdfSignature, 0, 5, 0);
+    } finally {
+      fs.closeSync(fd);
+    }
+    if (bytesRead !== 5 || pdfSignature.toString('ascii') !== '%PDF-') {
+      fs.unlink(req.file.path, () => undefined);
+      return res.status(400).json({ success: false, message: 'The uploaded document is not a valid PDF file.' });
     }
 
     const validatedData = proposalSchema.parse(req.body);
