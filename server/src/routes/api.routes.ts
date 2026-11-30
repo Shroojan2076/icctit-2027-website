@@ -37,6 +37,7 @@ import {
   toggleVerificationStatus
 } from '../controllers/admin.controller';
 import { authenticateAdmin } from '../middlewares/auth.middleware';
+import { getAdminContent, updateAdminConfig, createAdminContent, updateAdminContent, deleteAdminContent } from '../controllers/adminContent.controller';
 import { uploadProposalPdf, uploadZip } from '../middlewares/upload.middleware';
 
 const router = Router();
@@ -84,9 +85,12 @@ router.use('/admin', authenticateAdmin);
 
 // Dashboard stats
 router.get('/admin/stats', getAdminStats);
+router.get('/admin/content', getAdminContent);
+router.put('/admin/config', updateAdminConfig);
+router.post('/admin/content/:resource', createAdminContent);
+router.put('/admin/content/:resource/:id', updateAdminContent);
+router.delete('/admin/content/:resource/:id', deleteAdminContent);
 
-// Config update
-router.put('/admin/config', updateConfig);
 
 // Important Dates management
 router.post('/admin/dates', createDate);
