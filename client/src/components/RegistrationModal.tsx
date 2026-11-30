@@ -450,32 +450,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   </div> */}
                 </div>
               )}
-
-              {/* Accompanying Co-Author Add-On */}
-              <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '12px', alignItems: 'center', marginBottom: '16px' }}>
-                <div>
-                  <label className="form-label">Accompanying Co-Authors Count</label>
-                  <div className="form-hint">
-                    No additional co-author fee is listed in the published registration schedule.
-                  </div>
-                </div>
-                <div>
-                  <select
-                    className="form-select"
-                    value={coAuthorCount}
-                    onChange={e => setCoAuthorCount(Number(e.target.value))}
-                  >
-                    <option value={0}>0 (Primary Author Only)</option>
-                    <option value={1}>1 Co-Author (+₹0)</option>
-                    <option value={2}>2 Co-Authors (+₹0)</option>
-                    <option value={3}>3 Co-Authors (+₹0)</option>
-                    <option value={4}>4 Co-Authors (+₹0)</option>
-                    <option value={5}>5 Co-Authors (+₹0)</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Live Dynamic Tax Breakdown Box */}
+              {/* The published ICCTIT 2027 fee is shown without unconfirmed add-ons. */}
+              {/* Live Registration Fee Breakdown */}
               <div className="tax-breakdown-box">
                 <div style={{ fontWeight: 700, fontSize: 'var(--text-sm)', color: 'var(--color-navy-950)', marginBottom: '8px' }}>
                   Registration Fee Breakdown
