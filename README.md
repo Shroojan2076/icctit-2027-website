@@ -105,7 +105,7 @@ npm --prefix server install
 ### 2. Configure Environment Variables
 Create `server/.env` based on `server/.env.example`:
 ```bash
-cp server/.env.example server/.env
+Copy `server/.env.example` to `server/.env`, then replace every placeholder with your own local values. Never commit `server/.env`.
 ```
 
 Default configuration:
@@ -137,7 +137,7 @@ npm run dev
 
 To spin up the entire stack using Docker Compose:
 ```bash
-docker-compose up --build
+Create a root-level `.env` containing `POSTGRES_PASSWORD`, `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` (and optionally `CORS_ORIGIN` and Razorpay keys), then run:\n```bash\ndocker-compose up --build
 ```
 
 ## 6. Initial Research Track Catalogue
