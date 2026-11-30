@@ -8,12 +8,12 @@ export const CameraReadyPage: React.FC = () => {
       <div className="container">
         {/* Page Header */}
         <div className="section-header">
-          <span className="badge badge--primary">IEEE Conference Record #67723</span>
+          <span className="badge badge--primary">ICCTIT 2027</span>
           <h1 style={{ fontSize: 'var(--text-3xl)', color: 'var(--color-navy-950)', marginTop: '8px' }}>
             Camera-Ready Manuscript Submission
           </h1>
           <p>
-            Submit your final peer-reviewed, compliant camera-ready paper package and transfer electronic IEEE copyright (eCF) for inclusion in IEEE Xplore.
+            Submit your final peer-reviewed, compliant camera-ready paper package and transfer electronic IEEE copyright (eCF) for inclusion in the designated publication venue.
           </p>
         </div>
 
@@ -35,7 +35,7 @@ export const CameraReadyPage: React.FC = () => {
             </h3>
             <ul style={{ paddingLeft: '18px', fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)', display: 'flex', flexDirection: 'column', gap: '8px', lineHeight: '1.6' }}>
               <li>
-                <strong>Strict 4–6 Page Limit:</strong> Manuscripts must be a minimum of 4 pages and a maximum of 6 pages in standard IEEE two-column format. Papers with 3 pages or 7+ pages will be rejected automatically.
+                <strong>Strict 4–6 Page Limit:</strong> Follow the manuscript length and formatting requirements that will be published in the official author instructions.
               </li>
               <li>
                 <strong>Editable Source Files:</strong> Provide editable Microsoft Word (.docx/.doc) or LaTeX (.tex + .bib + style files). Do NOT convert a PDF back into Word.
@@ -96,11 +96,10 @@ export const CameraReadyPage: React.FC = () => {
           </div>
           <div className="policy-card__body">
             <p style={{ marginBottom: '10px' }}>
-              To ensure error-free compilation into the IEEE proceedings, your camera-ready bundle must be packaged according to this convention:
+              To ensure error-free compilation into the IEEE proceedings, your camera-ready bundle must be packaged using the file-naming convention that will be provided in the official camera-ready instructions:
             </p>
             <div style={{ backgroundColor: 'var(--color-bg-secondary)', padding: '12px 16px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--color-border-subtle)', fontFamily: 'var(--font-mono)', fontSize: '0.82rem', marginBottom: '12px' }}>
-              <div>Folder Name: <strong>ICCTIT2027-ID_&lt;PaperID&gt;</strong> (e.g. <code>ICCTIT2027-ID_042</code>)</div>
-              <div>Archive Filename: <strong>ICCTIT2027-ID_&lt;PaperID&gt;.zip</strong> (e.g. <code>ICCTIT2027-ID_042.zip</code>)</div>
+              <div>Package naming instructions: <strong>To be announced</strong></div>
             </div>
             <p>
               <strong>Enclosed files must include:</strong> (1) The compiled manuscript PDF, (2) Original editable source files (Word or LaTeX), (3) Plagiarism similarity report PDF, and (4) High-resolution image assets.
