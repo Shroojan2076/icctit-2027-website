@@ -19,14 +19,14 @@ model ConferenceConfig {
   startDate           DateTime @default(dbgenerated("'2027-07-29 09:00:00'::timestamp without time zone"))
   endDate             DateTime @default(dbgenerated("'2027-07-31 18:00:00'::timestamp without time zone"))
   cmtSubmissionUrl    String   @default("")
-  cmtGuidelinesUrl    String   @default("https://cmt3.research.microsoft.com/ICSCSD2026")
+  cmtGuidelinesUrl    String   @default("")
   authorGuidelinesUrl String   @default("")
   contactEmail        String   @default("")
   tutorialFormUrl     String   @default("")
   specialSessionUrl   String   @default("")
   reviewerFormUrl     String   @default("")
-  vierpStudentUrl     String   @default("https://learner.vierp.in")
-  vierpExternalUrl    String   @default("https://learner.vierp.in/events")
+  vierpStudentUrl     String   @default("")
+  vierpExternalUrl    String   @default("")
   aboutConference     String[]
   aboutInstitute      String[]
   cmtAcknowledgment   String
