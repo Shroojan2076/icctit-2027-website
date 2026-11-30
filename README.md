@@ -8,7 +8,7 @@
 
 ## 1. Project Overview & Architectural Highlights
 
-This repository contains the complete, production-grade full-stack web application for the **International Conference on Consumer Technologies and Innovation Transfer (ICCTIT 2027)**. The project features an editorial academic conference UI/UX inspired by IEEE ICBDS-2026, paired with a custom **100% Pure Vanilla CSS Design System** (Zero Tailwind CSS, Zero CSS Frameworks).
+This repository contains the complete, production-grade full-stack web application for the **International Conference on Consumer Technologies and Innovation Transfer (ICCTIT 2027)**. The project features an editorial academic conference UI/UX built around the ICCTIT 2027 conference, paired with a custom **100% Pure Vanilla CSS Design System** (Zero Tailwind CSS, Zero CSS Frameworks).
 
 ### Key Architectural Pillars:
 1. **Zero Tailwind & Pure Vanilla CSS Design System**: Built with modern CSS Custom Properties (`client/src/styles/tokens.css`), fluid `clamp()` typography, intrinsic responsive CSS Grid / Flexbox layouts, and modular BEM stylesheets.
@@ -19,7 +19,7 @@ This repository contains the complete, production-grade full-stack web applicati
    - Live 4-box dynamic Hero Countdown widget ticking to `2027-07-29T09:00:00+05:30`.
    - Conference overview, theme, dates, and five research tracks.
    - Data-driven research track cards populated from the database, with an initial fallback catalogue for standalone mode.
-3. **Full IEEE ICBDS & ICCTIT 2027 Feature Integration**:
+3. **ICCTIT 2027 Feature Integration**:
    - **Live In-App Registration & Tax Calculator**: Registration fee categories: ₹5,500 / ₹6,000 / ₹6,500 / ₹7,000 / ₹9,000 with Razorpay order creation and HMAC verification.
    - **Full 14-Section IEEE Registration Policy Suite**: No-Show Policy, Substitute Presenter rules, Membership/Student reclassification, Visa Support Letters, and Participant Declarations.
    - **Automated Camera-Ready .zip Pre-Flight Validator (`/camera-ready-submission`)**: Validates camera-ready ZIP package structure; detailed naming and manuscript requirements are pending official instructions.
