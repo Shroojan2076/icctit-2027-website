@@ -16,11 +16,11 @@ export async function validateCameraReadyZip(
   zipFilePathOrBuffer: string | Buffer,
   originalFilename: string
 ): Promise<ZipValidationResult> {
-  // 1. Verify filename pattern: ICSCSD2026-ID_<PaperID>.zip
-  const match = originalFilename.match(/^ICSCSD2026-ID_([A-Za-z0-9_-]+)\.zip$/i);
+  // 1. Verify filename pattern: ICCTIT2027-ID_<PaperID>.zip
+  const match = originalFilename.match(/^ICCTIT2027-ID_([A-Za-z0-9_-]+)\.zip$/i);
   if (!match) {
     throw new Error(
-      `Invalid package filename format: "${originalFilename}". Must strictly follow: ICSCSD2026-ID_<PaperID>.zip (e.g. ICSCSD2026-ID_042.zip)`
+      `Invalid package filename format: "${originalFilename}". Must strictly follow: ICCTIT2027-ID_<PaperID>.zip (e.g. ICCTIT2027-ID_042.zip)`
     );
   }
 
@@ -82,7 +82,7 @@ export async function validateCameraReadyZip(
 
   if (pageCount < 4 || pageCount > 6) {
     throw new Error(
-      `Page count violation: Manuscript contains ${pageCount} pages. ICSCSD 2026 IEEE guidelines strictly require between 4 and 6 pages.`
+      `Page count violation: Manuscript contains ${pageCount} pages. ICCTIT 2027 IEEE guidelines strictly require between 4 and 6 pages.`
     );
   }
 
