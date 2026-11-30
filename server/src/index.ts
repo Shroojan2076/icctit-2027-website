@@ -1,17 +1,11 @@
 import express from 'express';
 import cors from 'cors';
-import path from 'path';
 import { env } from './config/env';
 import { testDbConnection } from './config/db';
 import apiRoutes from './routes/api.routes';
-import adminEjsRoutes from './routes/adminEjs.routes';
 import { errorHandler } from './middlewares/error.middleware';
 
 const app = express();
-
-// Backend-only EJS view engine for Admin CMS
-app.set('view engine', 'ejs');
-app.set('views', path.join(process.cwd(), 'src', 'views'));
 
 // Middlewares
 app.use(cors({
@@ -33,9 +27,6 @@ app.get('/api/health', (req, res) => {
     timestamp: new Date().toISOString()
   });
 });
-
-// Backend-only Admin EJS Console
-app.use('/admin', adminEjsRoutes);
 
 // API Routes
 app.use('/api', apiRoutes);
