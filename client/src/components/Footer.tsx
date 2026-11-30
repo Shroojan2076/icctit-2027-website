@@ -66,8 +66,8 @@ export const Footer: React.FC = () => {
               }}
             >
               <div>IEEE Conference Record: <strong>#{config.ieeeRecordNumber}</strong></div>
-              <div>IEEE Xplore ISBN: <strong>{config.isbn}</strong></div>
-              <div>Mode: <strong>Hybrid (In-Person & Online)</strong></div>
+              
+              <div>Theme: <strong>Technology Transfer for Consumer Satisfaction</strong></div>
             </div>
           </div>
 
@@ -137,7 +137,7 @@ export const Footer: React.FC = () => {
       <div className="footer-bottom">
         <div className="container footer-bottom__container">
           <div>
-            © 2027 ICCTIT 2027. All Rights Reserved · Vishwakarma Institute of Technology, Pune & IEEE Pune Section.
+            © 2027 ICCTIT 2027. All Rights Reserved · Vishwakarma Institute of Technology, Pune.
           </div>
           <div style={{ display: 'flex', gap: '16px' }}>
             <Link to="/registration#policies" style={{ color: 'var(--color-text-muted)' }}>
