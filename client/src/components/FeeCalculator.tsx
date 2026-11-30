@@ -13,10 +13,10 @@ export const FeeCalculator: React.FC<FeeCalculatorProps> = ({
   coAuthorAddonFeeInr = 0,
   onSelectTier
 }) => {
-  const [currency] = useState<'INR' | 'USD'>('INR');
+  const [currency, setCurrency] = useState<'INR' | 'USD'>('INR');
   const [participantType, setParticipantType] = useState<'PROFESSIONAL' | 'STUDENT' | 'ATTENDEE'>('PROFESSIONAL');
   const [isIeeeMember, setIsIeeeMember] = useState<boolean>(false);
-  const [coAuthorCount] = useState<number>(0);
+  const [coAuthorCount, setCoAuthorCount] = useState<number>(0);
   const [copied, setCopied] = useState<boolean>(false);
 
   // Match the active tier
