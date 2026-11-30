@@ -21,7 +21,7 @@ export const CameraReadyPage: React.FC = () => {
         <div className="alert-box alert-box--warning" style={{ marginBottom: 'var(--space-8)' }}>
           <AlertTriangle size={22} style={{ flexShrink: 0 }} />
           <div>
-            <strong>Hard Deadline for Camera-Ready Submission: 15 September 2026.</strong><br />
+            <strong>Hard Deadline for Camera-Ready Submission: To be announced.</strong><br />
             Authors must incorporate all reviewer comments received in their Microsoft CMT Author Console prior to compiling their final manuscript bundle.
           </div>
         </div>
@@ -99,8 +99,8 @@ export const CameraReadyPage: React.FC = () => {
               To ensure error-free compilation into the IEEE proceedings, your camera-ready bundle must be packaged according to this convention:
             </p>
             <div style={{ backgroundColor: 'var(--color-bg-secondary)', padding: '12px 16px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--color-border-subtle)', fontFamily: 'var(--font-mono)', fontSize: '0.82rem', marginBottom: '12px' }}>
-              <div>Folder Name: <strong>ICSCSD2026-ID_&lt;PaperID&gt;</strong> (e.g. <code>ICSCSD2026-ID_042</code>)</div>
-              <div>Archive Filename: <strong>ICSCSD2026-ID_&lt;PaperID&gt;.zip</strong> (e.g. <code>ICSCSD2026-ID_042.zip</code>)</div>
+              <div>Folder Name: <strong>ICCTIT2027-ID_&lt;PaperID&gt;</strong> (e.g. <code>ICCTIT2027-ID_042</code>)</div>
+              <div>Archive Filename: <strong>ICCTIT2027-ID_&lt;PaperID&gt;.zip</strong> (e.g. <code>ICCTIT2027-ID_042.zip</code>)</div>
             </div>
             <p>
               <strong>Enclosed files must include:</strong> (1) The compiled manuscript PDF, (2) Original editable source files (Word or LaTeX), (3) Plagiarism similarity report PDF, and (4) High-resolution image assets.
