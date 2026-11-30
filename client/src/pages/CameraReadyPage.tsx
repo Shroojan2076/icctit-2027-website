@@ -35,7 +35,7 @@ export const CameraReadyPage: React.FC = () => {
             </h3>
             <ul style={{ paddingLeft: '18px', fontSize: 'var(--text-xs)', color: 'var(--color-text-secondary)', display: 'flex', flexDirection: 'column', gap: '8px', lineHeight: '1.6' }}>
               <li>
-                <strong>Strict 4–6 Page Limit:</strong> Follow the manuscript length and formatting requirements that will be published in the official author instructions.
+                <strong>Manuscript Requirements:</strong> Follow the manuscript length and formatting requirements that will be published in the official author instructions.
               </li>
               <li>
                 <strong>Editable Source Files:</strong> Provide editable Microsoft Word (.docx/.doc) or LaTeX (.tex + .bib + style files). Do NOT convert a PDF back into Word.
