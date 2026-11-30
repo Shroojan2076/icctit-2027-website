@@ -16,7 +16,7 @@ export const SpeakersPage: React.FC = () => {
             Keynote Speakers & Invited Luminaries
           </h1>
           <p>
-            Meet the international researchers, academic pioneers, and industry thought leaders delivering keynote addresses at ICSCSD 2026.
+            Meet the international researchers, academic pioneers, and industry thought leaders delivering keynote addresses at ICCTIT 2027.
           </p>
         </div>
 
