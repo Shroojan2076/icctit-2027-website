@@ -1,6 +1,6 @@
 # ICCTIT 2027 — International Conference on Consumer Technologies and Innovation Transfer
 ### Hosted by Vishwakarma Institute of Technology (VIT), Pune
-### Technically Sponsored by IEEE Pune Section
+### Hosted by Vishwakarma Institute of Technology, Pune
 
 **Dates**: 29–31 July 2027 | **Venue**: VIT Pune (Bibwewadi Campus)
 
@@ -14,7 +14,7 @@ This repository contains the complete, production-grade full-stack web applicati
 1. **Zero Tailwind & Pure Vanilla CSS Design System**: Built with modern CSS Custom Properties (`client/src/styles/tokens.css`), fluid `clamp()` typography, intrinsic responsive CSS Grid / Flexbox layouts, and modular BEM stylesheets.
 2. **Authoritative IEEE Academic UI/UX**:
    - Institutional Top Utility Strip (`.topbar`) with conference identifiers.
-   - Multi-logo Institutional Branding Banner (`.brand-header`) with BRACT, VIT Pune, NAAC A++, and IEEE Pune Section logos.
+   - Multi-logo Institutional Branding Banner (`.brand-header`) with BRACT, VIT Pune, NAAC A++, logos for the host institute.
    - Sticky Dropdown Navigation (`.navbar`) with mobile slide-over drawer and backdrop blur.
    - Live 4-box dynamic Hero Countdown widget ticking to `2027-07-29T09:00:00+05:30`.
    - Conference overview, theme, dates, and five research tracks.
