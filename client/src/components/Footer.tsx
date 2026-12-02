@@ -37,9 +37,9 @@ export const Footer: React.FC = () => {
             <div className="footer-partners-bar__item footer-partners-bar__item--dark">
               <VitLogo style={{ height: '34px', width: 'auto', maxHeight: '34px' }} />
             </div>
-            <div className="footer-partners-bar__item footer-partners-bar__item--light">
+            {/* <div className="footer-partners-bar__item footer-partners-bar__item--light">
               <IeeeLogo style={{ height: '34px', width: 'auto', maxHeight: '34px' }} />
-            </div>
+            </div> */}
           </div>
         </div>
 

@@ -68,8 +68,8 @@ export const initialConferenceConfig: SeedConfig = {
   ieeeRecordNumber: "",
   isbn: "",
   instituteName: "Vishwakarma Institute of Technology, Pune",
-  instituteSubtitle: "(Autonomous Institute affiliated to Savitribai Phule Pune University)",
-  conferenceDatesText: "29th to 31st July 2027",
+  instituteSubtitle: "Vishwakarma Institute of Technology Pune\n(Autonomous Institute affiliated to Savitribai Phule Pune University)",
+  conferenceDatesText: "29th July to 31st July 2027",
   startDate: "2027-07-29T09:00:00.000Z",
   endDate: "2027-07-31T18:00:00.000Z",
   cmtSubmissionUrl: "",
@@ -84,7 +84,7 @@ export const initialConferenceConfig: SeedConfig = {
   aboutConference: [
     "ICCTIT 2027 — the International Conference on Consumer Technologies and Innovation Transfer — brings together researchers, academicians, engineers, entrepreneurs, and industry professionals to advance consumer technologies and translate engineering innovation into real-world impact.",
     "Theme: Technology Transfer for Consumer Satisfaction: Bridging Engineering Innovation and Real-World Impact.",
-    "The conference takes place from 29–31 July 2027 at Vishwakarma Institute of Technology, Pune, and welcomes research across artificial intelligence and agentic technologies; smart consumer electronics, IoT and connected technologies; immersive technologies, human-computer interaction and extended reality; sustainable engineering and smart manufacturing; and emerging consumer technologies, cybersecurity and technology commercialization."
+    "The conference takes place from 29th July to 31 July 2027 at Vishwakarma Institute of Technology, Pune, and welcomes research across artificial intelligence and agentic technologies; smart consumer electronics, IoT and connected technologies; immersive technologies, human-computer interaction and extended reality; sustainable engineering and smart manufacturing; and emerging consumer technologies, cybersecurity and technology commercialization."
   ],
   aboutInstitute: [
     "Vishwakarma Institute of Technology (VIT), Pune, established in 1983, is a premier autonomous institute that has consistently been at the forefront of technical education in India. Affiliated permanently to Savitribai Phule Pune University, VIT has built a reputation for academic excellence, industry-oriented learning, and cutting-edge research. The institute has been accredited with an 'A++' Grade by the National Assessment and Accreditation Council (NAAC) and all its programs are accredited by the National Board of Accreditation (NBA), reinforcing its commitment to delivering high-quality education.",
@@ -99,7 +99,7 @@ export const initialConferenceConfig: SeedConfig = {
 export const initialImportantDates: SeedImportantDate[] = [
   {
     label: "ICCTIT 2027 Conference Dates",
-    dateText: "29–31 July 2027",
+    dateText: "29th July to 31 July 2027",
     isoDate: "2027-07-29T09:00:00.000Z",
     extendedText: null,
     category: "CONFERENCE",

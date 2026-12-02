@@ -477,7 +477,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   <CreditCard size={16} />
                   <span>{loading ? 'Processing Order...' : `Proceed to Razorpay Payment (${pricing.currency === 'INR' ? '₹' : '$'}${pricing.totalPayable})`}</span>
                 </button>
-              </div>
             </form>
           )}
         </div>
