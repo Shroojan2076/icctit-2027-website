@@ -44,7 +44,7 @@ export const HomePage: React.FC = () => {
           <div className="hp-meta">
             <span>📅 {config.conferenceDatesText}</span>
             <span>📍 VIT Pune, Bibwewadi Campus</span>
-            <span>Vishwakarma Institute of Technology, Pune</span>
+            {/* <span>Vishwakarma Institute of Technology, Pune</span> */}
           </div>
           <div className="hp-cta">
             <a

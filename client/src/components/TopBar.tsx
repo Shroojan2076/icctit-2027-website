@@ -6,7 +6,7 @@ interface TopBarProps {
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
-  datesText = '29–31 July 2027 · VIT, Pune',
+  datesText = '29st July to 31 July 2027 · VIT, Pune',
 }) => {
   return (
     <div className="topbar">

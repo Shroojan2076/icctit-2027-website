@@ -102,7 +102,9 @@
 }
 
 .brand-header__title {
-  font-size: clamp(1.1rem, 0.95rem + 1vw, 1.55rem);
+  /* font-size: clamp(1.1rem, 0.95rem + 1vw, 1.55rem); */
+  font-size: clamp(1.27rem, 1.1rem + 1.155vw, 1.79rem);
+
   color: #101828;
   font-weight: 800;
   line-height: 1.25;
@@ -111,7 +113,9 @@
 }
 
 .brand-header__short-name {
-  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.15rem);
+  font-size: clamp(1.27rem, 1.1rem + 1.155vw, 1.79rem);
+
+  /* font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.15rem); */
   font-weight: 800;
   color: #d97706;
   letter-spacing: 0.02em;
@@ -122,9 +126,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #475467;
+  font-size: 1rem;
+  font-weight: 1000;
+  color: #0C2B68;
   margin-top: 2px;
 }
 
@@ -135,10 +139,11 @@
 }
 
 .brand-header__subtitle {
-  font-size: clamp(0.78rem, 0.74rem + 0.2vw, 0.875rem);
+  white-space: pre-line;
+  font-size: clamp(0.95rem, 0.74rem + 0.2vw, 0.875rem);
   color: #475467;
   font-style: italic;
-  font-weight: 500;
+  font-weight: 700;
   max-width: 760px;
   line-height: 1.45;
 }

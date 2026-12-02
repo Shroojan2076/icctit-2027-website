@@ -168,7 +168,7 @@ export const staticFallbackData: BootstrapResponse = {
     isbn: "",
     instituteName: "Vishwakarma Institute of Technology, Pune",
     instituteSubtitle: "(Autonomous Institute affiliated to Savitribai Phule Pune University)",
-    conferenceDatesText: "29th to 31st July 2027",
+    conferenceDatesText: "29th July to 31st July 2027",
     startDate: "2027-07-29T09:00:00.000Z",
     endDate: "2027-07-31T18:00:00.000Z",
     cmtSubmissionUrl: "",
@@ -182,7 +182,7 @@ export const staticFallbackData: BootstrapResponse = {
     vierpExternalUrl: "https://learner.vierp.in/events",
 aboutConference: [
   "The International Conference on Consumer Technologies and Innovation Transfer (ICCTIT 2027) brings together researchers, academicians, practitioners, and industry professionals to explore advances in consumer technologies and the pathways that translate research into practical innovation.",
-  "Theme: Technology Transfer for Consumer Satisfaction: Bridging Engineering Innovation and Real-World Impact.",\n  "The conference encourages interdisciplinary exchange across the five published ICCTIT 2027 research tracks.",
+  "Theme: Technology Transfer for Consumer Satisfaction: Bridging Engineering Innovation and Real-World Impact.\n The conference encourages interdisciplinary exchange across the five published ICCTIT 2027 research tracks.",
   "Through research presentations, expert discussions, and opportunities for collaboration, ICCTIT 2027 aims to connect emerging ideas with real-world needs and foster partnerships between academia and industry."
 ],
 

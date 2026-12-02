@@ -119,7 +119,7 @@ export const AboutPage: React.FC = () => {
         </section>
 
         {/* Section 3: About IEEE Pune Section */}
-        <section id="ieee-pune" className="policy-card" style={{ borderLeft: '4px solid var(--color-emerald-600)' }}>
+        {/* <section id="ieee-pune" className="policy-card" style={{ borderLeft: '4px solid var(--color-emerald-600)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '16px' }}>
             <img
               className="about-institution__logo"
@@ -173,7 +173,7 @@ export const AboutPage: React.FC = () => {
               <ExternalLink size={14} />
             </a>
           </div>
-        </section>
+        </section> */}
       </div>
     </div>
   );

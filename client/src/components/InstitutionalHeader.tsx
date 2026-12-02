@@ -40,7 +40,7 @@ export const InstitutionalHeader: React.FC<InstitutionalHeaderProps> = ({
             ({shortName})
           </div>
 
-          <div className="brand-header__overline"><span>29–31 July 2027 · VIT Pune</span></div>
+          <div className="brand-header__overline"><span>29th July to 31 July 2027</span></div>
 
           <div className="brand-header__divider" aria-hidden="true" />
 

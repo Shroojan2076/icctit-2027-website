@@ -18,8 +18,8 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
   ieeeRecordNumber = "",
   isbn = "",
   instituteName = "Vishwakarma Institute of Technology, Pune",
-  instituteSubtitle = "(Autonomous Institute affiliated to Savitribai Phule Pune University)",
-  conferenceDatesText = "29th to 31st July 2027"
+  // instituteSubtitle = "(Autonomous Institute affiliated to Savitribai Phule Pune University)",
+  conferenceDatesText = "29th July to 31st July 2027" 
 }) => {
   return (
     <header className="w-full bg-gradient-to-b from-white via-slate-50 to-slate-100/90 border-b border-slate-200">
@@ -90,9 +90,9 @@ export const HeaderBanner: React.FC<HeaderBannerProps> = ({
               <h2 className="text-sm sm:text-base font-bold text-slate-800">
                 {instituteName}
               </h2>
-              <p className="text-xs text-slate-500 font-medium">
+              {/* <p className="text-xs text-slate-500 font-medium">
                 {instituteSubtitle}
-              </p>
+              </p> */}
             </div>
 
             {/* Date Pill */}
