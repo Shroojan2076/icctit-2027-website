@@ -167,7 +167,7 @@ export const staticFallbackData: BootstrapResponse = {
     ieeeRecordNumber: "",
     isbn: "",
     instituteName: "Vishwakarma Institute of Technology, Pune",
-    instituteSubtitle: "(Autonomous Institute affiliated to Savitribai Phule Pune University)",
+    instituteSubtitle: "Vishwakarma Institute Of Technology Pune (Autonomous Institute affiliated to Savitribai Phule Pune University)",
     conferenceDatesText: "29th July to 31st July 2027",
     startDate: "2027-07-29T09:00:00.000Z",
     endDate: "2027-07-31T18:00:00.000Z",
