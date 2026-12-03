@@ -54,13 +54,9 @@ export const SubmissionPage: React.FC = () => {
       <section className="submission-hero" id="submission-home">
         <div className="submission-container">
           <div className="submission-hero-content">
-            <span className="submission-eyebrow submission-hero-eyebrow">
-              {config.shortName} · AUTHOR INFORMATION
-            </span>
-
-            <h2>
+            <h1>
               Paper <span>Submission</span>
-            </h2>
+            </h1>
 
             <p className="submission-hero-description">
               Researchers, academicians, and industry professionals are
@@ -92,16 +88,6 @@ export const SubmissionPage: React.FC = () => {
               </a>
             </div>
           </div>
-
-          <div className="submission-hero-side" aria-hidden="true">
-            <div className="submission-hero-decoration submission-decoration-one" />
-            <div className="submission-hero-decoration submission-decoration-two" />
-            <div className="submission-hero-mark">
-              <span>ICCTIT 2027</span>
-              <strong>2026</strong>
-              <small>RESEARCH · INNOVATION · SUSTAINABILITY</small>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -109,7 +95,6 @@ export const SubmissionPage: React.FC = () => {
       <section className="submission-section" id="submission-overview">
         <div className="submission-container">
           <div className="submission-section-heading">
-            <span className="submission-eyebrow">01 · GETTING STARTED</span>
             <h2>Submission Overview</h2>
             <p>
               Everything authors need to know before submitting their
@@ -156,7 +141,6 @@ export const SubmissionPage: React.FC = () => {
       >
         <div className="submission-container">
           <div className="submission-section-heading">
-            <span className="submission-eyebrow">02 · HOW IT WORKS</span>
             <h2>Paper Submission Process</h2>
             <p>
               Follow these steps to complete your initial research paper
@@ -232,7 +216,6 @@ export const SubmissionPage: React.FC = () => {
       >
         <div className="submission-container">
           <div className="submission-section-heading">
-            <span className="submission-eyebrow">03 · BEFORE YOU SUBMIT</span>
             <h2>Submission Guidelines</h2>
             <p>
               Keep these important manuscript preparation requirements in
@@ -332,9 +315,6 @@ export const SubmissionPage: React.FC = () => {
       >
         <div className="submission-container">
           <div className="submission-section-heading">
-            <span className="submission-eyebrow">
-              04 · MANUSCRIPT PREPARATION
-            </span>
             <h2>Paper Templates</h2>
             <p>
               Access the official IEEE conference manuscript template
@@ -347,11 +327,7 @@ export const SubmissionPage: React.FC = () => {
               <div className="submission-template-icon">W</div>
 
               <div className="submission-template-content">
-                <span className="submission-card-label">
-                  MICROSOFT WORD
-                </span>
-
-                <h3>IEEE Word Template</h3>
+<h3>IEEE Word Template</h3>
 
                 <p>
                   Use the IEEE conference paper template to prepare and
@@ -373,9 +349,7 @@ export const SubmissionPage: React.FC = () => {
               <div className="submission-template-icon">T</div>
 
               <div className="submission-template-content">
-                <span className="submission-card-label">LATEX</span>
-
-                <h3>IEEE LaTeX Template</h3>
+<h3>IEEE LaTeX Template</h3>
 
                 <p>
                   Access IEEE LaTeX resources and formatting instructions
@@ -408,7 +382,6 @@ export const SubmissionPage: React.FC = () => {
       >
         <div className="submission-container">
           <div className="submission-section-heading">
-            <span className="submission-eyebrow">05 · EVALUATION</span>
             <h2>Review & Acceptance Process</h2>
             <p>
               Understand the general steps that follow your initial paper
@@ -453,7 +426,6 @@ export const SubmissionPage: React.FC = () => {
       >
         <div className="submission-container">
           <div className="submission-section-heading">
-            <span className="submission-eyebrow">06 · NEXT STEPS</span>
             <h2>After Your Paper Is Accepted</h2>
             <p>
               Explore the next steps and instructions for accepted authors.
@@ -465,11 +437,7 @@ export const SubmissionPage: React.FC = () => {
               <div className="submission-next-step-icon">01</div>
 
               <div>
-                <span className="submission-card-label">
-                  FINAL MANUSCRIPT
-                </span>
-
-                <h3>Camera-Ready Submission</h3>
+<h3>Camera-Ready Submission</h3>
 
                 <p>
                   Prepare your final manuscript by addressing reviewer
@@ -490,11 +458,7 @@ export const SubmissionPage: React.FC = () => {
               <div className="submission-next-step-icon">02</div>
 
               <div>
-                <span className="submission-card-label">
-                  AUTHOR PARTICIPATION
-                </span>
-
-                <h3>Author Registration</h3>
+<h3>Author Registration</h3>
 
                 <p>
                   Review the applicable registration categories, fees,
@@ -518,7 +482,6 @@ export const SubmissionPage: React.FC = () => {
       <section className="submission-section" id="submission-faq">
         <div className="submission-container">
           <div className="submission-section-heading">
-            <span className="submission-eyebrow">07 · HELP CENTRE</span>
             <h2>Frequently Asked Questions</h2>
             <p>
               Find answers to common questions about the paper submission
@@ -573,12 +536,6 @@ export const SubmissionPage: React.FC = () => {
       >
         <div className="submission-container">
           <div className="submission-contact-box">
-            <div className="submission-contact-icon" aria-hidden="true">
-              ?
-            </div>
-
-            <span className="submission-eyebrow">NEED ASSISTANCE?</span>
-
             <h2>Contact the Organizing Committee</h2>
 
             <p>
