@@ -13,8 +13,8 @@ interface HeaderBannerProps {
 }
 
 export const HeaderBanner: React.FC<HeaderBannerProps> = ({
-  conferenceName = "International Conference on Consumer Technologies and Innovation Transfer",
-  shortName = "ICCTIT 2027",
+  conferenceName = "International Conference on Smart Consumer Innovations and Technology Applications",
+  shortName = "ICSCITA 2027",
   ieeeRecordNumber = "",
   isbn = "",
   instituteName = "Vishwakarma Institute of Technology, Pune",

@@ -100,14 +100,15 @@
 
 .hp-home .hp-hero h1 {
   font-family: inherit;
-  font-size: clamp(36px, 6vw, 68px);
+  font-size: clamp(24px, 3.8vw, 46px);
   line-height: 1.1;
   font-weight: 800;
   letter-spacing: -1.5px;
   margin: 26px 0 22px;
-  max-width: 15em;
+  max-width: 100%;
   color: var(--ink);
 }
+
 
 .hp-home .hp-hero h1 em {
   font-style: normal;
