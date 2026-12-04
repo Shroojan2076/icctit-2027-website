@@ -113,14 +113,14 @@ export const Footer: React.FC = () => {
               </span>
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 19px', alignItems: 'center', margin: '0 0 var(--space-2)' }}>
-              {config.contactEmail && (
+              {/* {config.contactEmail && ( */}
                 <span style={{ display: 'inline-flex', gap: '6px', alignItems: 'center' }}>
                   <Mail size={16} style={{ color: 'var(--color-accent-gold)', flexShrink: 0 }} />
                   <a href={`mailto:${config.contactEmail}`} style={{ color: 'var(--color-border-strong)' }}>
                     icscita@gmail.com
                   </a>
                 </span>
-              )}
+              {/* )} */}
               {/* <span style={{ display: 'inline-flex', gap: '6px', alignItems: 'center' }}>
                 <ExternalLink size={16} style={{ color: 'var(--color-accent-gold)', flexShrink: 0 }} />
                 <a href="https://www.vit.edu" target="_blank" rel="noreferrer" style={{ color: 'var(--color-border-strong)' }}>
