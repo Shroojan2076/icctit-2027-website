@@ -34,32 +34,35 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
           {/* Desktop Nav Items with Pure CSS Hover Dropdowns */}
           <div className="navbar__nav">
             {/* Home */}
-            <div className="navbar__item">
+            {/* <div className="navbar__item">
               <Link
                 to="/"
                 className={`navbar__link ${isActive('/') ? 'navbar__link--active' : ''}`}
               >
                 Home
               </Link>
-            </div>
+            </div> */}
 
             {/* About ▾ */}
-            <div className="navbar__item">
+            {/* <div className="navbar__item">
               <Link
                 to="/about"
                 className={`navbar__link ${isActive('/about') ? 'navbar__link--active' : ''}`}
               >
                 About
               </Link>
-            </div>
+            </div> */}
 
             {/* Conference ▾ */}
-            <div className="navbar__item">
+            {/* <div className="navbar__item">
               <Link 
               to="/about-conference" 
               className={`navbar__link ${isActive('/about-conference') || isActive('/call-for-papers') || isActive('/tracks') || isActive('/publication') ? 'navbar__link--active' : ''}`}>
                 Conference
-              </Link>
+              </Link> */}
+
+
+
               {/* <div className="navbar__dropdown">
                 <Link to="/about-conference" className="navbar__dropdown-link">
                   About Conference
@@ -77,44 +80,44 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
             </div>
 
             {/* Committee ▾ */}
-            <div className="navbar__item">
+            {/* <div className="navbar__item">
               <Link
                 to="/committee"
                 className={`navbar__link ${isActive('/committee') || isActive('/advisory-board') ? 'navbar__link--active' : ''}`}
               >
                 Committee
               </Link>
-            </div>
+            </div> */}
 
             {/* Authors ▾ */}
-            <div className="navbar__item">
+            {/* <div className="navbar__item">
                 <Link to="/submission "className={`navbar__link ${isActive('/submission') || isActive('/author') || isActive('/author-guidelines') || isActive('/camera-ready-submission') ? 'navbar__link--active' : ''}`} style={{ cursor: 'pointer' }}>
                   Submission
                 </Link>
-            </div>
+            </div> */}
 
             {/* Registration */}
-            <div className="navbar__item">
+            {/* <div className="navbar__item">
               <Link
                 to="/registration"
                 className={`navbar__link ${isActive('/registration') ? 'navbar__link--active' : ''}`}
               >
                 Registration
               </Link>
-            </div>
+            </div> */}
 
             {/* Accommodation & Travel */}
-            <div className="navbar__item">
+            {/* <div className="navbar__item">
               <Link
                 to="/accommodation"
                 className={`navbar__link ${isActive('/accommodation') ? 'navbar__link--active' : ''}`}
               >
                 Accommodation & Travel
               </Link>
-            </div>
+            </div> */}
 
             {/* Contact */}
-            <div className="navbar__item">
+            {/* <div className="navbar__item">
               <Link
                 to="/contact"
                 className={`navbar__link ${isActive('/contact') ? 'navbar__link--active' : ''}`}
@@ -122,13 +125,12 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
                 Contact
               </Link>
             </div>
-          </div>
+          </div> */}
 
           {/* Right Action: Register CTA Button */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Link to="/call-for-papers" className="navbar__cta-btn">
               <span>Call for Papers</span>
-              <ArrowRight size={13} />
             </Link>
 
             {/* Mobile Hamburger Button */}

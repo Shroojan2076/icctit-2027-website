@@ -31,9 +31,9 @@ export const Footer: React.FC = () => {
             Organizing Institute & Technical Co-Sponsors
           </span>
           <div className="footer-partners-bar__logos">
-            <div className="footer-partners-bar__item footer-partners-bar__item--light">
+            {/* <div className="footer-partners-bar__item footer-partners-bar__item--light">
               <BractLogo style={{ height: '34px', width: 'auto', maxHeight: '34px' }} />
-            </div>
+            </div> */}
             <div className="footer-partners-bar__item footer-partners-bar__item--dark">
               <VitLogo style={{ height: '34px', width: 'auto', maxHeight: '34px' }} />
             </div>
@@ -47,9 +47,9 @@ export const Footer: React.FC = () => {
         <div className="footer-grid">
           {/* Column 1: Conference Overview */}
           <div className="footer-col">
-            <h3>ICCTIT 2027 Overview</h3>
+            <h3>ICSCITA 2027 Overview</h3>
             <p>
-              The <strong>International Conference on Consumer Technologies and Innovation Transfer (ICCTIT 2027)</strong> is organized by Vishwakarma Institute of Technology, Pune. Its theme is “Technology Transfer for Consumer Satisfaction: Bridging Engineering Innovation and Real-World Impact.”
+              The <strong>International Conference on Smart Consumer Innovations and Technology Applications (ICSCITA 2027)</strong> is organized by Vishwakarma Institute of Technology, Pune. Its theme is “Technology Transfer for Consumer Satisfaction: Bridging Engineering Innovation and Real-World Impact.”
             </p>
             <div
               style={{
@@ -65,7 +65,7 @@ export const Footer: React.FC = () => {
                 color: 'var(--color-emerald-50)'
               }}
             >
-              {config.ieeeRecordNumber && <div>IEEE Conference Record: <strong>#{config.ieeeRecordNumber}</strong></div>}
+              {/* {config.ieeeRecordNumber && <div>IEEE Conference Record: <strong>#{config.ieeeRecordNumber}</strong></div>} */}
               
               <div>Theme: <strong>Technology Transfer for Consumer Satisfaction</strong></div>
             </div>
@@ -104,7 +104,7 @@ export const Footer: React.FC = () => {
 
           {/* Column 2 (formerly Column 3): Host Institute & Secretariat */}
           <div className="footer-col">
-            <h3>Host Institute & Secretariat</h3>
+            <h3>Venue & Host Institute</h3>
             <p style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', margin: '0 0 var(--space-2)' }}>
               <MapPin size={18} style={{ color: 'var(--color-accent-gold)', flexShrink: 0, marginTop: '2px' }} />
               <span>
@@ -117,20 +117,20 @@ export const Footer: React.FC = () => {
                 <span style={{ display: 'inline-flex', gap: '6px', alignItems: 'center' }}>
                   <Mail size={16} style={{ color: 'var(--color-accent-gold)', flexShrink: 0 }} />
                   <a href={`mailto:${config.contactEmail}`} style={{ color: 'var(--color-border-strong)' }}>
-                    {config.contactEmail}
+                    icscita@gmail.com
                   </a>
                 </span>
               )}
-              <span style={{ display: 'inline-flex', gap: '6px', alignItems: 'center' }}>
+              {/* <span style={{ display: 'inline-flex', gap: '6px', alignItems: 'center' }}>
                 <ExternalLink size={16} style={{ color: 'var(--color-accent-gold)', flexShrink: 0 }} />
                 <a href="https://www.vit.edu" target="_blank" rel="noreferrer" style={{ color: 'var(--color-border-strong)' }}>
                   www.vit.edu
                 </a>
-              </span>
+              </span> */}
             </div>
-            <div style={{ marginTop: '8px', fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>
+            {/* <div style={{ marginTop: '8px', fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>
               Acknowledge: {config.cmtAcknowledgment}
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
