@@ -22,9 +22,9 @@ export const InstitutionalHeader: React.FC<InstitutionalHeaderProps> = ({
       <div className="container brand-header__grid">
         {/* Left Logo Cluster: VIT Pune (New header logo) */}
         <div className="brand-header__logo-left">
-          <div className="brand-header__logo-card brand-header__logo-card--light">
+          {/* <div className="brand-header__logo-card brand-header__logo-card--light">
             <VitLogo src="/vit-header-logo.png" className="h-14 w-auto" />
-          </div>
+          </div> */}
           {/* <div className="brand-header__logo-card brand-header__logo-card--light">
             <BractLogo className="h-9 w-auto" />
           </div> */}
@@ -42,11 +42,11 @@ export const InstitutionalHeader: React.FC<InstitutionalHeaderProps> = ({
 
           <div className="brand-header__overline"><span>29th July to 31 July 2027</span></div>
 
-          <div className="brand-header__divider" aria-hidden="true" />
+          {/* <div className="brand-header__divider" aria-hidden="true" /> */}
 
-          <p className="brand-header__subtitle">
+          {/* <p className="brand-header__subtitle">
             {instituteSubtitle}
-          </p>
+          </p> */}
         </div>
 
         <div className="brand-header__logo-right" aria-hidden="true" />

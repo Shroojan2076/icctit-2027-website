@@ -63,8 +63,8 @@ export interface SeedRegistrationTier {
 }
 
 export const initialConferenceConfig: SeedConfig = {
-  conferenceName: "International Conference on Consumer Technologies and Innovation Transfer",
-  shortName: "ICCTIT 2027",
+  conferenceName: "International Conference on Smart Consumer Innovations and Technology Applications",
+  shortName: "ICSCITA 2027",
   ieeeRecordNumber: "",
   isbn: "",
   instituteName: "Vishwakarma Institute of Technology, Pune",
@@ -123,7 +123,7 @@ export const initialTracks: SeedTrack[] = [
   },
   {
     trackNumber: 2,
-    title: "Smart Consumer Electronics, IoT and Connected Technologies",
+    title: "IoT and Connected Technologies",
     slug: "consumer-electronics-iot",
     iconName: "Cpu",
     topics: [
@@ -147,26 +147,28 @@ export const initialTracks: SeedTrack[] = [
   },
   {
     trackNumber: 4,
-    title: "Sustainable Engineering and Smart Manufacturing",
+    title: "Smart Consumer technologies for Agricuture and Supply Chain Mangement",
     slug: "sustainable-engineering-manufacturing",
     iconName: "Building2",
     topics: [
-      "Industry 4.0 and Industry 5.0",
-      "Digital Twins and Predictive Maintenance",
-      "Green Manufacturing and Circular Economy",
-      "Renewable Energy and Sustainable Engineering"
+      " AI and Machine Learning for Precision Agriculture",
+      "Smart Farming, Agricultural IoT and Autonomous System",
+      "Crop Monitoring, Disease Detection and Yield Prediction",
+      "Smart Irrigation and Sustainable Agricultural Practices",
+      "Intelligent Consumer Food Supply Chain and Logistics Management",
+      "Blockchain, Traceability and Transparency in Agricultural Supply Chains"
     ]
   },
   {
     trackNumber: 5,
-    title: "Emerging Consumer Technologies, Cybersecurity and Technology Commercialization",
+    title: "Emerging Consumer Technologies, Sustainability and Innovation",
     slug: "consumer-tech-cybersecurity-commercialization",
     iconName: "ShieldCheck",
     topics: [
       "Blockchain and Decentralized Technologies",
       "Cybersecurity, Privacy and Trustworthy Computing",
-      "Sustainable Consumer Technologies",
-      "Technology Transfer, Innovation and Commercialization"
+      "Sustainable Consumer Technologies and Green Computing",
+      "Technology Transfer, Innovation and Sustainable Development"
     ]
   }
 ];

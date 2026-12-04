@@ -38,7 +38,7 @@ export const HomePage: React.FC = () => {
         <div className="hp-wrap">
           {/* <span className="hp-pill">IEEE Conference Record #{config.ieeeRecordNumber}</span> */}
           <h1>
-            International Conference on <em>Consumer Technologies</em> and Innovation Transfer
+            International Conference on <em>Smart Consumer Innovations</em> and Technology Applications
           </h1>
           <p className="hp-sub">Technology Transfer for Consumer Satisfaction: Bridging Engineering Innovation and Real-World Impact.</p>
           <div className="hp-meta">

@@ -162,8 +162,8 @@ export const staticFallbackData: BootstrapResponse = {
   attractions: staticAttractions,
   speakers: staticSpeakers,
   config: {
-    conferenceName: "International Conference on Consumer Technologies and Innovation Transfer",
-    shortName: "ICCTIT 2027",
+    conferenceName: "International Conference on Smart Consumer Innovations and Technology Applications",
+    shortName: "ICSCITA 2027 ",
     ieeeRecordNumber: "",
     isbn: "",
     instituteName: "Vishwakarma Institute of Technology, Pune",
@@ -255,27 +255,27 @@ aboutInstitute: [
     {
       id: 4,
       trackNumber: 4,
-      title: "Sustainable Engineering and Smart Manufacturing",
+      title: "Smart Consumer technologies for Agricuture and Supply Chain Mangement",
       slug: "sustainable-engineering-manufacturing",
       iconName: "Building2",
       topics: [
-        { id: 13, trackId: 4, topicText: "Industry 4.0 and Industry 5.0", displayOrder: 1 },
-        { id: 14, trackId: 4, topicText: "Digital Twins and Predictive Maintenance", displayOrder: 2 },
-        { id: 15, trackId: 4, topicText: "Green Manufacturing and Circular Economy", displayOrder: 3 },
-        { id: 16, trackId: 4, topicText: "Renewable Energy and Sustainable Engineering", displayOrder: 4 }
+        { id: 13, trackId: 4, topicText: "AI and Machine Learning for Precision Agriculture", displayOrder: 1 },
+        { id: 14, trackId: 4, topicText: "Smart Farming, Agricultural IoT and Autonomous Systems", displayOrder: 2 },
+        { id: 15, trackId: 4, topicText: "Crop Monitoring, Disease Detection and Yield Prediction", displayOrder: 3 },
+        { id: 16, trackId: 4, topicText: " Smart Irrigation and Sustainable Agricultural Practices", displayOrder: 4 }
       ]
     },
     {
       id: 5,
       trackNumber: 5,
-      title: "Emerging Consumer Technologies, Cybersecurity and Technology Commercialization",
+      title: "Emerging Consumer Technologies, Sustainability and Innovation",
       slug: "consumer-tech-cybersecurity-commercialization",
       iconName: "ShieldCheck",
       topics: [
         { id: 17, trackId: 5, topicText: "Blockchain and Decentralized Technologies", displayOrder: 1 },
         { id: 18, trackId: 5, topicText: "Cybersecurity, Privacy and Trustworthy Computing", displayOrder: 2 },
-        { id: 19, trackId: 5, topicText: "Sustainable Consumer Technologies", displayOrder: 3 },
-        { id: 20, trackId: 5, topicText: "Technology Transfer, Innovation and Commercialization", displayOrder: 4 }
+        { id: 19, trackId: 5, topicText: "Sustainable Consumer Technologies and Green Computing", displayOrder: 3 },
+        { id: 20, trackId: 5, topicText: "Technology Transfer, Innovation and Sustainable Development", displayOrder: 4 }
       ]
     }
   ],
