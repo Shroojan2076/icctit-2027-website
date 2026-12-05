@@ -199,7 +199,7 @@ export const HomePage: React.FC = () => {
           <div>
             <h3 className="hp-t">Registration</h3>
             <p className="hp-sub">
-              The registration page lists the five published ICCTIT 2027 fee categories. Payment instructions and applicable tax details will be confirmed before registration opens.
+              The registration page lists the five published ICSCITA 2027 fee categories. Payment instructions and applicable tax details will be confirmed before registration opens.
             </p>
             <div className="hp-cta">
               <Link className="hp-btn hp-btn--p" to="/registration">
