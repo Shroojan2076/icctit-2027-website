@@ -28,7 +28,7 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
       <nav className="navbar" role="navigation" aria-label="Main Navigation">
         <div className="container navbar__container">
           <Link to="/" className="navbar__brand">
-            ICCTIT 2027
+            ICSCITA 2027
           </Link>
 
           {/* Desktop Nav Items with Pure CSS Hover Dropdowns */}
@@ -134,25 +134,25 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
             </Link>
 
             {/* Mobile Hamburger Button */}
-            <button
+            {/* <button
               type="button"
               className="navbar__hamburger"
               aria-label="Toggle Mobile Menu"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+            </button> */}
           </div>
         </div>
       </nav>
 
       {/* Mobile Drawer Backdrop */}
-      <div
+      {/* <div
         className={`mobile-drawer-backdrop ${mobileMenuOpen ? 'mobile-drawer-backdrop--open' : ''}`}
         onClick={closeMobile}
       />
 
-      {/* Mobile Slide-Over Drawer */}
+      {/* Mobile Slide-Over Drawer *
       <aside
         className={`mobile-drawer ${mobileMenuOpen ? 'mobile-drawer--open' : ''}`}
         aria-label="Mobile Navigation"
@@ -235,7 +235,7 @@ export const StickyNavbar: React.FC<StickyNavbarProps> = ({ onOpenQuickRegister 
             Admin Console (TPC & Finance)
           </Link>
         </nav>
-      </aside>
+      </aside> */}
     </>
   );
 };

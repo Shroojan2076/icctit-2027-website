@@ -163,7 +163,7 @@ export const staticFallbackData: BootstrapResponse = {
   speakers: staticSpeakers,
   config: {
     conferenceName: "International Conference on Smart Consumer Innovations and Technology Applications",
-    shortName: "ICSCITA 2027 ",
+    shortName: "ICSCITA 2027",
     ieeeRecordNumber: "",
     isbn: "",
     instituteName: "Vishwakarma Institute of Technology, Pune",
@@ -181,9 +181,9 @@ export const staticFallbackData: BootstrapResponse = {
     vierpStudentUrl: "https://learner.vierp.in",
     vierpExternalUrl: "https://learner.vierp.in/events",
 aboutConference: [
-  "The International Conference on Consumer Technologies and Innovation Transfer (ICCTIT 2027) brings together researchers, academicians, practitioners, and industry professionals to explore advances in consumer technologies and the pathways that translate research into practical innovation.",
-  "Theme: Technology Transfer for Consumer Satisfaction: Bridging Engineering Innovation and Real-World Impact.\n The conference encourages interdisciplinary exchange across the five published ICCTIT 2027 research tracks.",
-  "Through research presentations, expert discussions, and opportunities for collaboration, ICCTIT 2027 aims to connect emerging ideas with real-world needs and foster partnerships between academia and industry."
+  "International Conference on Smart Consumer Innovations and Technology Applications (ICSCITA 2027) brings together researchers, academicians, practitioners, and industry professionals to explore advances in consumer technologies and the pathways that translate research into practical innovation.",
+  "Theme: Technology Transfer for Consumer Satisfaction: Bridging Engineering Innovation and Real-World Impact.\n The conference encourages interdisciplinary exchange across the five published ICSCITA 2027 research tracks.",
+  "Through research presentations, expert discussions, and opportunities for collaboration, ICSCITA 2027 aims to connect emerging ideas with real-world needs and foster partnerships between academia and industry."
 ],
 
 

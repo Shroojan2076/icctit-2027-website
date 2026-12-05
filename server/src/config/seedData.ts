@@ -82,10 +82,10 @@ export const initialConferenceConfig: SeedConfig = {
   vierpStudentUrl: "https://learner.vierp.in",
   vierpExternalUrl: "https://learner.vierp.in/events",
   aboutConference: [
-    "ICCTIT 2027 — the International Conference on Consumer Technologies and Innovation Transfer — brings together researchers, academicians, engineers, entrepreneurs, and industry professionals to advance consumer technologies and translate engineering innovation into real-world impact.",
-    "Theme: Technology Transfer for Consumer Satisfaction: Bridging Engineering Innovation and Real-World Impact.",
-    "The conference takes place from 29th July to 31 July 2027 at Vishwakarma Institute of Technology, Pune, and welcomes research across artificial intelligence and agentic technologies; smart consumer electronics, IoT and connected technologies; immersive technologies, human-computer interaction and extended reality; sustainable engineering and smart manufacturing; and emerging consumer technologies, cybersecurity and technology commercialization."
-  ],
+  "International Conference on Smart Consumer Innovations and Technology Applications (ICSCITA 2027) brings together researchers, academicians, practitioners, and industry professionals to explore advances in consumer technologies and the pathways that translate research into practical innovation.",
+  "Theme: Technology Transfer for Consumer Satisfaction: Bridging Engineering Innovation and Real-World Impact.\n The conference encourages interdisciplinary exchange across the five published ICSCITA 2027 research tracks.",
+  "Through research presentations, expert discussions, and opportunities for collaboration, ICSCITA 2027 aims to connect emerging ideas with real-world needs and foster partnerships between academia and industry."
+],
   aboutInstitute: [
     "Vishwakarma Institute of Technology (VIT), Pune, established in 1983, is a premier autonomous institute that has consistently been at the forefront of technical education in India. Affiliated permanently to Savitribai Phule Pune University, VIT has built a reputation for academic excellence, industry-oriented learning, and cutting-edge research. The institute has been accredited with an 'A++' Grade by the National Assessment and Accreditation Council (NAAC) and all its programs are accredited by the National Board of Accreditation (NBA), reinforcing its commitment to delivering high-quality education.",
     "VIT offers 12 undergraduate programs, along with postgraduate and doctoral research opportunities, ensuring a holistic academic environment. Over the past four decades, the institute has evolved into a center of excellence, fostering innovation, entrepreneurship, and technological advancements. Its unique educational approach integrates internships, project-based learning, engineering design, and innovation, preparing students to meet the challenges of modern industries and society.",
@@ -98,7 +98,7 @@ export const initialConferenceConfig: SeedConfig = {
 
 export const initialImportantDates: SeedImportantDate[] = [
   {
-    label: "ICCTIT 2027 Conference Dates",
+    label: "ICSCITA 2027 Conference Dates",
     dateText: "29th July to 31 July 2027",
     isoDate: "2027-07-29T09:00:00.000Z",
     extendedText: null,
